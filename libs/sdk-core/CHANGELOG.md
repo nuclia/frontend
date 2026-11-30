@@ -1,9 +1,10 @@
-# 1.34.1 (unreleased)
+# 1.34.1 (2026-11-30)
 
 ### Improvements
 
 - Support sitemap Sync service
 - Add methods to retrieve the list of data projects
+- Add utilities around AI models
 
 # 1.34.0 (2026-11-09)
 

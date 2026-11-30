@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { isGeminiPriorityModel, UserKeysComponent, UserKeysForm } from '@flaps/common';
+import { UserKeysComponent, UserKeysForm } from '@flaps/common';
 import { FeaturesService, NavigationService, SDKService, Zone } from '@flaps/core';
 import {
   ModalRef,
@@ -12,7 +12,7 @@ import {
   PaTogglesModule,
 } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
-import { AssumeRole, ModelConfiguration, ModelConfigurationCreation } from '@nuclia/core';
+import { AssumeRole, isGeminiPriorityModel, ModelConfiguration, ModelConfigurationCreation } from '@nuclia/core';
 import { ExpandableTextareaComponent } from '@nuclia/sistema';
 import { combineLatest, defer, filter, forkJoin, map, of, shareReplay, startWith, switchMap, take } from 'rxjs';
 

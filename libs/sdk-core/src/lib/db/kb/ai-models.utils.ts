@@ -1,4 +1,4 @@
-import { getSubSchema, LearningConfigurations, LearningConfigurationSchema } from '@nuclia/core';
+import { getSubSchema, LearningConfigurations, LearningConfigurationSchema } from '../db.models';
 
 const DEPRECATED_MODELS = new Set(['chatgpt-azure-3']);
 

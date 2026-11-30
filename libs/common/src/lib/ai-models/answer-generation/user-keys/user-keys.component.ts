@@ -17,14 +17,16 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {
   getLearningConfigPropType,
   getSubSchema,
+  isGeminiPriorityModel,
+  keyProviders,
   LearningConfigurationSchema,
+  stripGeminiPrioritySuffix,
   type LearningConfigurationOption,
   type LearningConfigurationProperty,
   type LearningConfigurations,
 } from '@nuclia/core';
 import { ExpandableTextareaComponent, InfoCardComponent } from '@nuclia/sistema';
 import { Subject, takeUntil } from 'rxjs';
-import { isGeminiPriorityModel, keyProviders, stripGeminiPrioritySuffix } from '../../ai-models.utils';
 
 export type UserKeysForm = FormGroup<{
   enabled: FormControl<boolean>;

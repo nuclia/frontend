@@ -16,6 +16,7 @@ import {
 } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import {
+  isGeminiPriorityModel,
   LearningConfigurationOption,
   RAGStrategy,
   RagStrategyName,
@@ -25,7 +26,6 @@ import {
 import { InfoCardComponent, NsiSkeletonComponent, SisModalService, SpinnerComponent } from '@nuclia/sistema';
 import { catchError, last, Observable, of, switchMap, take, timer } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { isGeminiPriorityModel } from '../../ai-models';
 import { SearchWidgetService } from '../../search-widget';
 import { RemiScoreDisplayComponent } from '../remi-score-display';
 import {

@@ -11,11 +11,15 @@ import {
   PaTogglesModule,
 } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
-import { GenerativeProviders, LearningConfigurations, WritableKnowledgeBox } from '@nuclia/core';
+import {
+  GenerativeProviders,
+  LearningConfigurations,
+  removeDeprecatedModels,
+  WritableKnowledgeBox,
+} from '@nuclia/core';
 import { InfoCardComponent } from '@nuclia/sistema';
 import { filter, forkJoin, map, of, Subject, take } from 'rxjs';
 import { catchError, switchMap, takeUntil, tap } from 'rxjs/operators';
-import { removeDeprecatedModels } from './ai-models.utils';
 import { AnonymizationComponent } from './anonymization/anonymization.component';
 import { AnswerGenerationComponent } from './answer-generation/answer-generation.component';
 import { ExtractionComponent } from './extraction/extraction.component';

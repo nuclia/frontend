@@ -1,24 +1,24 @@
 import { inject, Injectable } from '@angular/core';
 import { renderMarkdown, SDKService } from '@flaps/core';
 import { ModalConfig, ModalRef, ModalService } from '@guillotinaweb/pastanaga-angular';
-import { BehaviorSubject, forkJoin, Observable, of, switchMap, take, tap } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 import {
   Ask,
   ChatOptions,
   GenerativeProvider,
   IErrorResponse,
+  isGeminiPriorityModel,
   ModelInfo,
   NUCLIA_STANDARD_SEARCH_CONFIG,
   Prompts,
   TokenConsumption,
   Widget,
 } from '@nuclia/core';
-import { LoadingDialogComponent } from './loading-dialog';
+import { BehaviorSubject, forkJoin, Observable, of, switchMap, take, tap } from 'rxjs';
 import { catchError, filter, map } from 'rxjs/operators';
 import { SearchWidgetService } from '../search-widget';
-import { isGeminiPriorityModel } from '../ai-models';
+import { LoadingDialogComponent } from './loading-dialog';
 import { GENERATIVE_MODEL_KEY, RequestConfig, RequestConfigAndQueries, ResultEntry } from './rag-lab.models';
-import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
   providedIn: 'root',
