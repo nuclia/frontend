@@ -46,7 +46,6 @@ import {
   DEFAULT_SEARCH_BOX_CONFIG,
   GenerativeProviders,
   LearningConfigurations,
-  removeDeprecatedModels,
   SearchConfig,
   Widget,
   WritableKnowledgeBox,
@@ -291,7 +290,7 @@ export class SearchConfigurationComponent implements OnInit, OnDestroy {
             map(
               ([schema, config, providers]) =>
                 ({
-                  schema: removeDeprecatedModels(schema),
+                  schema,
                   config,
                   providers,
                 }) as {

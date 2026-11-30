@@ -11,12 +11,7 @@ import {
   PaTogglesModule,
 } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
-import {
-  GenerativeProviders,
-  LearningConfigurations,
-  removeDeprecatedModels,
-  WritableKnowledgeBox,
-} from '@nuclia/core';
+import { GenerativeProviders, LearningConfigurations, WritableKnowledgeBox } from '@nuclia/core';
 import { InfoCardComponent } from '@nuclia/sistema';
 import { filter, forkJoin, map, of, Subject, take } from 'rxjs';
 import { catchError, switchMap, takeUntil, tap } from 'rxjs/operators';
@@ -101,7 +96,7 @@ export class AiModelsComponent implements OnInit {
       )
       .subscribe(({ kbConfig, learningSchema, providers }) => {
         this.kbConfigBackup = kbConfig;
-        this.learningConfigurations = removeDeprecatedModels(learningSchema);
+        this.learningConfigurations = learningSchema;
         this.providers = providers;
         this.cdr.markForCheck();
       });
