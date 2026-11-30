@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, OnDestroy } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PaButtonModule, PaTextFieldModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LearningConfigurationOption } from '@nuclia/core';
+import { convertEnumProperties, keyProviders, LearningConfigurationOption } from '@nuclia/core';
 import {
   ExpandableTextareaComponent,
   InfoCardComponent,
@@ -12,7 +12,6 @@ import {
 } from '@nuclia/sistema';
 import { filter, of, Subject, take } from 'rxjs';
 import { catchError, switchMap, takeUntil, tap } from 'rxjs/operators';
-import { convertEnumProperties, keyProviders } from '../ai-models.utils';
 import { LearningConfigurationDirective } from '../learning-configuration.directive';
 import { ModelSelectorComponent } from './model-selector/model-selector.component';
 import { UserKeysComponent, UserKeysForm } from './user-keys/user-keys.component';

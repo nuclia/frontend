@@ -1,16 +1,16 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { SisToastService } from '@nuclia/sistema';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { combineLatest, filter, forkJoin, map, shareReplay, Subject, switchMap, take, takeUntil, tap } from 'rxjs';
-import { ManagerStore } from '../../../../manager.store';
 import { CommonModule } from '@angular/common';
-import { OptionModel, PaButtonModule, PaTextFieldModule } from '@guillotinaweb/pastanaga-angular';
-import { RegionalAccountService } from '../../../regional-account.service';
-import { ZoneService } from '../../../../manage-zones/zone.service';
-import { ModelType } from '@nuclia/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { UserKeysComponent, UserKeysForm } from '@flaps/common';
 import { SDKService } from '@flaps/core';
-import { convertEnumProperties, UserKeysComponent, UserKeysForm } from '@flaps/common';
+import { OptionModel, PaButtonModule, PaTextFieldModule } from '@guillotinaweb/pastanaga-angular';
+import { convertEnumProperties, ModelType } from '@nuclia/core';
+import { SisToastService } from '@nuclia/sistema';
+import { combineLatest, filter, forkJoin, map, shareReplay, Subject, switchMap, take, takeUntil, tap } from 'rxjs';
+import { ZoneService } from '../../../../manage-zones/zone.service';
+import { ManagerStore } from '../../../../manager.store';
+import { RegionalAccountService } from '../../../regional-account.service';
 
 @Component({
   imports: [CommonModule, PaButtonModule, PaTextFieldModule, ReactiveFormsModule, UserKeysComponent],

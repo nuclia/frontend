@@ -20,12 +20,12 @@ import {
   DataResidencyStatus,
   GenerativeProvider,
   GenerativeProviders,
+  isGeminiPriorityModel,
   LearningConfigurations,
   ModelInfo,
 } from '@nuclia/core';
 import { SisToastService } from '@nuclia/sistema';
 import { map, shareReplay } from 'rxjs';
-import { isGeminiPriorityModel } from '../../ai-models.utils';
 
 @Component({
   selector: 'stf-model-selector',

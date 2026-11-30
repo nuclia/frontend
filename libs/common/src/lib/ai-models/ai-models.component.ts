@@ -15,7 +15,6 @@ import { GenerativeProviders, LearningConfigurations, WritableKnowledgeBox } fro
 import { InfoCardComponent } from '@nuclia/sistema';
 import { filter, forkJoin, map, of, Subject, take } from 'rxjs';
 import { catchError, switchMap, takeUntil, tap } from 'rxjs/operators';
-import { removeDeprecatedModels } from './ai-models.utils';
 import { AnonymizationComponent } from './anonymization/anonymization.component';
 import { AnswerGenerationComponent } from './answer-generation/answer-generation.component';
 import { ExtractionComponent } from './extraction/extraction.component';
@@ -97,7 +96,7 @@ export class AiModelsComponent implements OnInit {
       )
       .subscribe(({ kbConfig, learningSchema, providers }) => {
         this.kbConfigBackup = kbConfig;
-        this.learningConfigurations = removeDeprecatedModels(learningSchema);
+        this.learningConfigurations = learningSchema;
         this.providers = providers;
         this.cdr.markForCheck();
       });

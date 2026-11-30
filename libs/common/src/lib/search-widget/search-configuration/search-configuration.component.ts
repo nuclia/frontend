@@ -60,13 +60,12 @@ import {
 } from '@nuclia/sistema';
 import { catchError, EMPTY, filter, forkJoin, map, Observable, of, Subject, switchMap, take, tap } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { removeDeprecatedModels } from '../../ai-models/ai-models.utils';
 import {
   DEFAULT_WIDGET_CONFIG,
+  findLinkedWidget,
   getAgenticChatOptions,
   getChatOptions,
   getFindOptions,
-  findLinkedWidget,
   isSameConfigurations,
   isSameWidgetConfiguration,
   normalizeSearchConfigurationForEditor,
@@ -76,14 +75,14 @@ import {
 import { SearchWidgetService } from '../search-widget.service';
 import { AgenticConfigurationComponent } from './agentic-configuration';
 import { GenerativeAnswerFormComponent } from './generative-answer-form';
+import { ManageWidgetsModalComponent } from './manage-widgets-modal';
 import { ResultsDisplayFormComponent } from './results-display-form';
+import { RoutingFormComponent } from './routing-form/routing-form.component';
 import { SaveConfigModalComponent, SaveConfigModalData } from './save-config-modal/save-config-modal.component';
 import { SearchBoxFormComponent } from './search-box-form';
 import { SearchRequestModalComponent } from './search-request-modal';
-import { RoutingFormComponent } from './routing-form/routing-form.component';
-import { WidgetOptionsFormComponent } from './widget-options-form';
-import { ManageWidgetsModalComponent } from './manage-widgets-modal';
 import { TestPageModalComponent } from './test-page-modal/test-page-modal.component';
+import { WidgetOptionsFormComponent } from './widget-options-form';
 
 const NUCLIA_SEMANTIC_MODELS = new Set(['ENGLISH', 'MULTILINGUAL', 'MULTILINGUAL_ALPHA']);
 
@@ -291,7 +290,7 @@ export class SearchConfigurationComponent implements OnInit, OnDestroy {
             map(
               ([schema, config, providers]) =>
                 ({
-                  schema: removeDeprecatedModels(schema),
+                  schema,
                   config,
                   providers,
                 }) as {
