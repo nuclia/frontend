@@ -30,24 +30,29 @@
 
       <app-label-field [(selection)]="selectedLabels"></app-label-field>
 
-      <pa-expander [expanded]="false">
-        <pa-expander-header>
-          {{ 'modal.create_link.restrict' | translate }}
-        </pa-expander-header>
-        <pa-expander-body>
-          <pa-input
-            formControlName="css_selector"
-            [placeholder]="'modal.create_link.css-selector.placeholder' | translate">
-            {{ 'modal.create_link.css-selector.label' | translate }}
-          </pa-input>
-          <pa-input
-            formControlName="xpath"
-            [placeholder]="'modal.create_link.xpath-selector.placeholder' | translate"
-            [help]="'modal.create_link.xpath-selector.help' | translate">
-            {{ 'modal.create_link.xpath-selector.label' | translate }}
-          </pa-input>
-        </pa-expander-body>
-      </pa-expander>
+      <pa-input
+        formControlName="css_selector"
+        [placeholder]="'modal.create_link.css-selector.placeholder' | translate"
+        [help]="'modal.create_link.restrict' | translate">
+        {{ 'modal.create_link.css-selector.label' | translate }}
+      </pa-input>
+      <pa-input
+        formControlName="xpath"
+        [placeholder]="'modal.create_link.xpath-selector.placeholder' | translate"
+        [help]="'modal.create_link.xpath-selector.help' | translate">
+        {{ 'modal.create_link.xpath-selector.label' | translate }}
+      </pa-input>
+      <pa-toggle
+        labelOnRight
+        [(value)]="updateExisting">
+        {{ 'upload.advanced.update-existing.label' | translate }}
+      </pa-toggle>
+      @if (extractConfigEnabled | async) {
+        <app-extraction-select
+          [(extractConfig)]="extractStrategy"
+          [(splitConfig)]="splitStrategy"
+          [onlyExtract]="!(splitConfigEnabled | async)"></app-extraction-select>
+      }
 
       <pa-expander [expanded]="false">
         <pa-expander-header>
@@ -55,17 +60,6 @@
         </pa-expander-header>
         <pa-expander-body>
           <div class="options">
-            <pa-toggle
-              labelOnRight
-              [(value)]="updateExisting">
-              {{ 'upload.advanced.update-existing.label' | translate }}
-            </pa-toggle>
-            @if (extractConfigEnabled | async) {
-              <app-extraction-select
-                [(extractConfig)]="extractStrategy"
-                [(splitConfig)]="splitStrategy"
-                [onlyExtract]="!(splitConfigEnabled | async)"></app-extraction-select>
-            }
             <div class="table-title title-xs">
               {{ 'upload.sitemap.headers' | translate }}
               <pa-icon

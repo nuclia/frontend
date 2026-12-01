@@ -24,13 +24,7 @@ import {
   STFUtils,
   UploadService,
 } from '@flaps/core';
-import {
-  PaButtonModule,
-  PaExpanderModule,
-  PaModalModule,
-  PaTextFieldModule,
-  PaTogglesModule,
-} from '@guillotinaweb/pastanaga-angular';
+import { PaButtonModule, PaModalModule, PaTextFieldModule, PaTogglesModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Classification, FileWithMetadata, ICreateResource } from '@nuclia/core';
 import { InfoCardComponent } from '@nuclia/sistema';
@@ -51,7 +45,6 @@ const GENERAL_LABELSET = 'General';
     PaTogglesModule,
     LabelModule,
     PaButtonModule,
-    PaExpanderModule,
     PaTextFieldModule,
     FormsModule,
     ReactiveFormsModule,

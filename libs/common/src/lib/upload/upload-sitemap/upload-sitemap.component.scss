@@ -4,13 +4,8 @@
   display: flex;
   flex-direction: column;
   gap: rhythm(2);
-  margin-top: rhythm(1);
+  margin: rhythm(1) 0 rhythm(2) 0;
   width: rhythm(64);
-}
-
-pa-expander-body pa-input {
-  display: block;
-  margin: rhythm(2) 0;
 }
 
 nsi-info-card {
@@ -29,7 +24,6 @@ nsi-info-card {
     gap: rhythm(1);
   }
 
-  app-extraction-select,
   app-parameters-table {
     display: block;
     margin-bottom: rhythm(2);
