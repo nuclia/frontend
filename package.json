@@ -142,7 +142,7 @@
     "@types/react": "^19",
     "@types/spark-md5": "^3.0.2",
     "@types/turndown": "^5.0.1",
-    "@types/uuid": "^8.3.0",
+    "@types/uuid": "^11.0.0",
     "@types/z-schema": "^3.24.0",
     "@types/zone.js": "^0.5.12",
     "@typescript-eslint/eslint-plugin": "8.70.0",
