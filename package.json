@@ -113,7 +113,7 @@
     "@nx/web": "24.0.6",
     "@nx/workspace": "24.0.6",
     "@rollup/plugin-inject": "^5.0.5",
-    "@rollup/plugin-terser": "^1.0.0",
+    "@rollup/plugin-terser": "^1.0.2",
     "@rollup/plugin-typescript": "^12.3.0",
     "@schematics/angular": "22.1.7",
     "@spartan-ng/cli": "1.9.0",
