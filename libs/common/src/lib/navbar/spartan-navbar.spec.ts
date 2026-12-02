@@ -29,7 +29,13 @@ import { SpartanNavbarComponent } from './spartan-navbar.component';
 class SidebarFooterHostComponent {}
 
 describe('Spartan dashboard navigation', () => {
-  async function render(inArag: boolean, admin: boolean, memory = false, withFooter = false) {
+  async function render(
+    inArag: boolean,
+    admin: boolean,
+    memory = false,
+    withFooter = false,
+    options: { contributor?: boolean; remi?: boolean; widget?: boolean } = {},
+  ) {
     await TestBed.configureTestingModule({
       imports: [SpartanNavbarComponent, SidebarFooterHostComponent],
       providers: [
@@ -64,15 +70,15 @@ describe('Spartan dashboard navigation', () => {
         {
           provide: FeaturesService,
           useValue: {
-            isKbAdminOrContrib: of(admin),
+            isKbAdminOrContrib: of(options.contributor ?? admin),
             isKbAdmin: of(admin),
             isAragAdmin: of(admin),
             isAccountManager: of(admin),
-            authorized: { remiMetrics: of(false), promptLab: of(true) },
+            authorized: { remiMetrics: of(options.remi ?? false), promptLab: of(true) },
             unstable: {
               retrievalAgents: of(true),
               modelManagement: of(false),
-              raoWidget: of(false),
+              raoWidget: of(options.widget ?? false),
               agenticSearch: of(false),
             },
           },
@@ -171,5 +177,34 @@ describe('Spartan dashboard navigation', () => {
     expect(element.querySelector('[data-cy="go-to-sessions"]')?.getAttribute('href')).toBe('/arag/sessions');
     expect(element.querySelector('[data-cy="go-to-widget"]')).toBeNull();
     expect(element.querySelector<HTMLButtonElement>('[data-cy="go-to-advanced"]')?.disabled).toBe(true);
+  });
+
+  it('preserves contributor access and admin-only KB links', async () => {
+    const fixture = await render(false, false, false, false, { contributor: true, remi: true });
+    const element = fixture.nativeElement as HTMLElement;
+    element.querySelector<HTMLButtonElement>('[data-cy="go-to-advanced"]')?.click();
+    element.querySelector<HTMLButtonElement>('[data-cy="go-to-metrics-section"]')?.click();
+    await fixture.whenStable();
+
+    expect(element.querySelector('[data-cy="go-to-settings"]')?.getAttribute('aria-disabled')).toBe('true');
+    expect(element.querySelector('[data-cy="go-to-settings"]')?.getAttribute('href')).toBeNull();
+    expect(element.querySelector('[data-cy="go-to-tasks"]')?.getAttribute('href')).toBe('/kb/tasks');
+    expect(element.querySelector('[data-cy="go-to-api-keys"]')).toBeNull();
+    expect(element.querySelector('[data-cy="go-to-users"]')).toBeNull();
+    expect(element.querySelector('[data-cy="go-to-remi-analytics"]')?.getAttribute('href')).toBe(
+      '/kb/metrics/remi-analytics',
+    );
+  });
+
+  it('shows enabled agent features and keeps KB metrics out of agent navigation', async () => {
+    const fixture = await render(true, true, true, false, { widget: true });
+    const element = fixture.nativeElement as HTMLElement;
+    element.querySelector<HTMLButtonElement>('[data-cy="go-to-advanced"]')?.click();
+    await fixture.whenStable();
+
+    expect(element.querySelector('[data-cy="go-to-widget"]')?.getAttribute('href')).toBe('/arag/widgets');
+    expect(element.querySelector('[data-cy="go-to-search"]')?.getAttribute('href')).toBe('/arag/search');
+    expect(element.querySelector('[data-cy="go-to-activity-log"]')?.getAttribute('href')).toBe('/arag/activity');
+    expect(element.querySelector('[data-cy="go-to-metrics-section"]')).toBeNull();
   });
 });
