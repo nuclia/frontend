@@ -1,3 +1,4 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import {
@@ -14,10 +15,22 @@ import { of } from 'rxjs';
 import { vi } from 'vitest';
 import { SpartanNavbarComponent } from './spartan-navbar.component';
 
+@Component({
+  imports: [SpartanNavbarComponent],
+  template: `
+    <stf-spartan-navbar class="flex min-h-0 flex-1 flex-col">
+      <button sidebar-header>Environment</button>
+      <button sidebar-footer>Environment</button>
+      <button sidebar-footer>User</button>
+    </stf-spartan-navbar>
+  `,
+})
+class SidebarFooterHostComponent {}
+
 describe('Spartan dashboard navigation', () => {
-  async function render(inArag: boolean, admin: boolean, memory = false) {
+  async function render(inArag: boolean, admin: boolean, memory = false, withFooter = false) {
     await TestBed.configureTestingModule({
-      imports: [SpartanNavbarComponent],
+      imports: [SpartanNavbarComponent, SidebarFooterHostComponent],
       providers: [
         provideRouter([]),
         {
@@ -70,7 +83,9 @@ describe('Spartan dashboard navigation', () => {
         { provide: SisModalService, useValue: {} },
       ],
     }).compileComponents();
-    const fixture = TestBed.createComponent(SpartanNavbarComponent);
+    const fixture = withFooter
+      ? TestBed.createComponent(SidebarFooterHostComponent)
+      : TestBed.createComponent(SpartanNavbarComponent);
     fixture.detectChanges();
     return fixture;
   }
@@ -78,7 +93,7 @@ describe('Spartan dashboard navigation', () => {
   it('renders KB links and opens the advanced section', async () => {
     const fixture = await render(false, true);
     const element = fixture.nativeElement as HTMLElement;
-    expect(element.querySelector('[hlmSidebarFooter]')).toBeNull();
+    expect(element.querySelector('[hlmSidebarFooter]')?.textContent?.trim()).toBe('');
     expect(element.querySelector('[data-cy="go-to-home"]')?.getAttribute('href')).toBe('/kb');
     expect(element.querySelector('[data-cy="go-to-data"]')?.getAttribute('href')).toBe('/kb/data');
     const advanced = element.querySelector<HTMLButtonElement>('[data-cy="go-to-advanced"]');
@@ -95,6 +110,29 @@ describe('Spartan dashboard navigation', () => {
     expect(element.querySelector('[data-cy="go-to-cost-token"]')?.getAttribute('href')).toBe(
       '/kb/metrics/tokens-and-time-usage',
     );
+  });
+
+  it('places projected controls in the footer outside the scrollable navigation', async () => {
+    const fixture = await render(false, true, false, true);
+    const element = fixture.nativeElement as HTMLElement;
+    const footer = element.querySelector('[hlmSidebarFooter]');
+    expect(footer?.querySelectorAll('button').length).toBe(2);
+    expect(element.querySelector('[hlmSidebarContent] [sidebar-footer]')).toBeNull();
+    element.querySelector<HTMLButtonElement>('[data-cy="go-to-advanced"]')?.click();
+    fixture.detectChanges();
+    expect(footer?.querySelectorAll('button').length).toBe(2);
+  });
+
+  it('places projected controls below the logo in the header', async () => {
+    const fixture = await render(false, true, false, true);
+    const element = fixture.nativeElement as HTMLElement;
+    const header = element.querySelector('[hlmSidebarHeader]');
+    const logo = header?.querySelector('stf-brand-logo');
+    const control = header?.querySelector('[sidebar-header]');
+    expect(logo).not.toBeNull();
+    expect(control?.textContent).toContain('Environment');
+    expect(logo && control && logo.compareDocumentPosition(control) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(element.querySelector('[hlmSidebarContent] [sidebar-header]')).toBeNull();
   });
 
   it('displays the brand in the sidebar and navigates home', async () => {

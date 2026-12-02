@@ -9,12 +9,13 @@
 
 <div
   hlmSidebarHeader
-  class="h-(--app-topbar-height) py-0">
-  <div class="flex h-full items-center px-2">
+  class="shrink-0">
+  <div class="flex h-[calc(var(--app-topbar-height)-var(--spacing)*4)] items-center px-2">
     <stf-brand-logo
       class="block w-[calc(var(--spacing)*36*1.21)] max-w-full"
       [sidebar]="true"></stf-brand-logo>
   </div>
+  <ng-content select="[sidebar-header]"></ng-content>
 </div>
 <div hlmSidebarContent>
   <section
@@ -114,6 +115,11 @@
       </ul>
     </div>
   </section>
+</div>
+<div
+  hlmSidebarFooter
+  class="shrink-0">
+  <ng-content select="[sidebar-footer]"></ng-content>
 </div>
 <ng-template
   #subItem
