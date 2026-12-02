@@ -1,0 +1,138 @@
+@let isInArag = (inArag | async) === true;
+@let kbAdmin = (isKbAdmin | async) === true;
+@let contributor = (isAdminOrContrib | async) === true;
+@let aragAdmin = (isAragAdmin | async) === true;
+@let prompt = (isPromptLabAuthorized | async) === true;
+@let remi = (isRemiMetricsEnabled | async) === true;
+@let memory = (isAragWithMemory | async) === true;
+@let widget = (isRaoWidgetEnabled | async) === true;
+
+<div
+  hlmSidebarHeader
+  class="h-(--app-topbar-height) py-0">
+  <div class="flex h-full items-center px-2">
+    <stf-brand-logo
+      class="block w-[calc(var(--spacing)*36*1.21)] max-w-full"
+      [sidebar]="true"></stf-brand-logo>
+  </div>
+</div>
+<div hlmSidebarContent>
+  <section
+    hlmSidebarGroup
+    class="pt-0">
+    <div hlmSidebarGroupContent>
+      <ul
+        hlmSidebarMenu
+        class="gap-1">
+        @for (item of isInArag ? aragPrimary : kbPrimary; track item.path) {
+          @if (isVisible(item, kbAdmin, remi, memory, widget, aragAdmin)) {
+            <li hlmSidebarMenuItem>
+              <a
+                hlmSidebarMenuButton
+                class="text-sidebar-foreground"
+                routerLinkActive
+                #active="routerLinkActive"
+                [routerLinkActiveOptions]="{ exact: item.exact === true }"
+                [isActive]="active.isActive"
+                [attr.aria-current]="active.isActive ? 'page' : null"
+                [attr.aria-disabled]="!isEnabled(item, kbAdmin, contributor, prompt, aragAdmin)"
+                [routerLink]="
+                  isEnabled(item, kbAdmin, contributor, prompt, aragAdmin)
+                    ? (isInArag ? aragUrl : kbUrl) + item.path
+                    : null
+                "
+                [tooltip]="item.label | translate"
+                [attr.data-analytics-id]="item.analytics"
+                [attr.data-cy]="item.testId">
+                <ng-icon [name]="item.icon" />
+                <span>{{ item.label | translate }}</span>
+              </a>
+            </li>
+          }
+        }
+        <li hlmSidebarMenuItem>
+          <button
+            type="button"
+            hlmSidebarMenuButton
+            data-cy="go-to-advanced"
+            [disabled]="!contributor"
+            [attr.aria-expanded]="showSettings"
+            (click)="toggleSettings()">
+            <ng-icon
+              name="matSettingsFillRound"
+              aria-hidden="true" />
+            <span class="min-w-0 flex-1 truncate">{{ 'navbar.advanced' | translate }}</span>
+            <ng-icon
+              class="ms-auto"
+              [name]="showSettings ? 'matKeyboardArrowDownFillRound' : 'matKeyboardArrowRightFillRound'"
+              aria-hidden="true" />
+          </button>
+          @if (showSettings) {
+            <ul hlmSidebarMenuSub>
+              @for (item of isInArag ? aragAdvanced : kbAdvanced; track item.path) {
+                @if (isVisible(item, kbAdmin, remi, memory, widget, aragAdmin)) {
+                  <ng-container
+                    [ngTemplateOutlet]="subItem"
+                    [ngTemplateOutletContext]="{ $implicit: item, base: isInArag ? aragUrl : kbUrl }" />
+                }
+              }
+            </ul>
+          }
+        </li>
+        @if (!isInArag) {
+          <li hlmSidebarMenuItem>
+            <button
+              type="button"
+              hlmSidebarMenuButton
+              data-analytics-id="navbar-enter-metrics"
+              data-cy="go-to-metrics-section"
+              [disabled]="!contributor"
+              [attr.aria-expanded]="showMetrics"
+              (click)="toggleMetrics()">
+              <ng-icon
+                name="matBarChartFillRound"
+                aria-hidden="true" />
+              <span class="min-w-0 flex-1 truncate">{{ 'navbar.metrics.metrics' | translate }}</span>
+              <ng-icon
+                class="ms-auto"
+                [name]="showMetrics ? 'matKeyboardArrowDownFillRound' : 'matKeyboardArrowRightFillRound'"
+                aria-hidden="true" />
+            </button>
+            @if (showMetrics) {
+              <ul hlmSidebarMenuSub>
+                @for (item of kbMetrics; track item.path) {
+                  @if (isVisible(item, kbAdmin, remi, memory, widget, aragAdmin)) {
+                    <ng-container
+                      [ngTemplateOutlet]="subItem"
+                      [ngTemplateOutletContext]="{ $implicit: item, base: kbUrl }" />
+                  }
+                }
+              </ul>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+</div>
+<ng-template
+  #subItem
+  let-item
+  let-base="base">
+  <li hlmSidebarMenuSubItem>
+    <a
+      hlmSidebarMenuSubButton
+      class="text-sidebar-foreground"
+      routerLinkActive
+      #active="routerLinkActive"
+      [isActive]="active.isActive"
+      [attr.aria-current]="active.isActive ? 'page' : null"
+      [attr.aria-disabled]="item.permission !== 'prompt' && !isEnabled(item, kbAdmin, contributor, prompt, aragAdmin)"
+      [routerLink]="isEnabled(item, kbAdmin, contributor, prompt, aragAdmin) ? base + item.path : null"
+      [stfUnauthorizedFeature]="item.permission === 'prompt' && !prompt"
+      [attr.data-analytics-id]="item.analytics"
+      [attr.data-cy]="item.testId">
+      <span>{{ item.label | translate }}</span>
+    </a>
+  </li>
+</ng-template>

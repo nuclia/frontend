@@ -12,7 +12,24 @@ $height-status-bar: rhythm(9);
     flex: 0 0 auto;
     width: $width-sidenav;
     transition: width $transition-slide;
-    border-right: 1px solid $color-neutral-lighter;
+
+    &:not(.spartan) {
+      border-right: 1px solid $color-neutral-lighter;
+    }
+
+    &.spartan {
+      --sidebar-width: #{$width-sidenav};
+
+      .spartan-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+      }
+
+      &.collapsed .spartan-sidebar {
+        visibility: hidden;
+      }
+    }
 
     &.collapsed {
       width: 0;

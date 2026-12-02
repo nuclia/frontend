@@ -1,0 +1,16 @@
+// Let Spartan's layered menu styles take precedence over the app's global element styles.
+a[hlmSidebarMenuButton],
+a[hlmSidebarMenuSubButton] {
+  &,
+  &:hover {
+    color: revert-layer;
+    font-weight: revert-layer;
+    text-decoration: revert-layer;
+  }
+}
+
+button[hlmSidebarMenuButton],
+button[hlmSidebarMenuSubButton] {
+  font-size: revert-layer;
+  line-height: revert-layer;
+}

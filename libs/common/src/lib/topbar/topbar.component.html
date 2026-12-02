@@ -1,14 +1,8 @@
-<div class="topbar">
+<div
+  class="topbar"
+  [class.spartan-sidebar]="spartanSidebar">
   <div class="topbar-context">
-    <button
-      type="button"
-      class="topbar-logo"
-      (click)="goToHome()">
-      <img
-        class="topbar-logo-expanded"
-        [src]="logoPath | async"
-        [alt]="brandName" />
-    </button>
+    <stf-brand-logo></stf-brand-logo>
 
     @if (showKbSwitch) {
       <app-kb-switch></app-kb-switch>

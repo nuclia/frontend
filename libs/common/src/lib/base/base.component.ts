@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { NotificationService, NotificationsPanelComponent } from '@flaps/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TopbarComponent } from '../topbar/topbar.component';
+import { DashboardLayoutService } from './dashboard-layout/dashboard-layout.service';
 
 @Component({
   selector: 'app-base',
@@ -13,6 +14,7 @@ import { TopbarComponent } from '../topbar/topbar.component';
 })
 export class BaseComponent implements OnInit {
   private notificationService = inject(NotificationService);
+  spartanSidebarVisible = inject(DashboardLayoutService).spartanSidebarVisible;
 
   isNotificationPanelOpen = false;
 

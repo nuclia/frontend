@@ -5,7 +5,9 @@
   {{ 'nav.skip_to_main' | translate }}
 </a>
 
-<app-topbar (openNotificationPanel)="isNotificationPanelOpen = true"></app-topbar>
+<app-topbar
+  [spartanSidebar]="spartanSidebarVisible()"
+  (openNotificationPanel)="isNotificationPanelOpen = true"></app-topbar>
 
 <div
   class="base-container"

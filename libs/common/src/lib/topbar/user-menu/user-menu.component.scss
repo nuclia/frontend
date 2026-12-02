@@ -63,6 +63,12 @@
     }
   }
 
+  .user-menu-footer {
+    color: $color-neutral-regular;
+    font-size: font-size(xs);
+    padding: rhythm(1) rhythm(2);
+  }
+
   pa-avatar ::ng-deep .pa-avatar {
     cursor: pointer;
     height: rhythm(5);

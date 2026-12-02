@@ -1,0 +1,30 @@
+@use 'apps/dashboard/src/variables' as *;
+
+.brand-logo {
+  @include reset-button();
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  flex-shrink: 0;
+
+  img {
+    display: block;
+    height: auto;
+    width: calc(var(--app-topbar-logo-width) * (522 / 310));
+
+    @media screen and (max-width: 959px) {
+      display: none;
+    }
+  }
+
+  &.sidebar {
+    width: 100%;
+    max-width: 100%;
+
+    img {
+      display: block;
+      max-width: 100%;
+      width: 100%;
+    }
+  }
+}

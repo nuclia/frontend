@@ -1,5 +1,6 @@
 import { AsyncPipe, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import {
   NavigationService,
@@ -11,8 +12,10 @@ import {
 } from '@flaps/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { InfoCardComponent, SisModalService } from '@nuclia/sistema';
+import { HlmSidebarImports } from '@progress/pdp-ui-spartan/sidebar';
 import { combineLatest, map, startWith, take } from 'rxjs';
 import { NavbarComponent } from '../../navbar/navbar.component';
+import { SpartanNavbarComponent } from '../../navbar/spartan-navbar.component';
 import { EulaModalComponent } from '../../onboarding/eula-modal/eula-modal.component';
 import { UploadBarComponent } from '../../upload/upload-bar/upload-bar.component';
 import { DashboardLayoutService } from './dashboard-layout.service';
@@ -24,6 +27,7 @@ import { DashboardLayoutService } from './dashboard-layout.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     NavbarComponent,
+    SpartanNavbarComponent,
     UploadBarComponent,
     InfoCardComponent,
     RouterOutlet,
@@ -31,6 +35,7 @@ import { DashboardLayoutService } from './dashboard-layout.service';
     DecimalPipe,
     TranslatePipe,
     ResourceHandlingBannerComponent,
+    HlmSidebarImports,
   ],
 })
 export class DashboardLayoutComponent {
@@ -57,13 +62,20 @@ export class DashboardLayoutComponent {
     this.navigationService.isOnKbHome$,
   ]).pipe(map(([show, isOnKbHome]) => show && !isOnKbHome));
   collapsedNav = this.layoutService.collapsedNav;
+  inDashboard = this.navigationService.inDashboard;
   // Hidden in simple mode outside ARAG, or anywhere under /manage (account-management routes
   // are full-width).
   noNavBar = combineLatest([this.navigationService.contextBoxMode, this.navigationService.inArag()]).pipe(
     map(([simple, inArag]) => (simple && !inArag) || this.navigationService.inAdminApp),
   );
+  private navHidden = toSignal(this.noNavBar, { initialValue: true });
 
   constructor() {
+    effect(() => {
+      this.layoutService.setSpartanSidebarVisible(this.inDashboard && !this.navHidden() && !this.collapsedNav());
+    });
+    inject(DestroyRef).onDestroy(() => this.layoutService.setSpartanSidebarVisible(false));
+
     this.sdk.currentAccount.pipe(take(1)).subscribe((account) => {
       if (account.can_manage_account && !account.eula_accepted) {
         this.modalService.openModal(EulaModalComponent, { data: { accountSlug: account.slug }, dismissable: false });

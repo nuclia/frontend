@@ -63,6 +63,8 @@ export class UserMenuComponent implements OnInit {
   private readonly translate = inject(TranslateService);
   private readonly accountService = inject(AccountService);
 
+  readonly version = this.navigation.inDashboard ? this.backendConfig.getVersion() : '';
+
   @Input() set userInfo(userInfo: Welcome | undefined | null) {
     if (userInfo) {
       this.accounts = userInfo.accounts || [];

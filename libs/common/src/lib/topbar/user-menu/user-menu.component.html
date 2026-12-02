@@ -58,4 +58,12 @@
       }
     }
   }
+  @if (version) {
+    <pa-separator></pa-separator>
+    <li
+      class="user-menu-footer"
+      role="presentation">
+      {{ 'user-menu.version' | translate }} {{ version }}
+    </li>
+  }
 </pa-dropdown>

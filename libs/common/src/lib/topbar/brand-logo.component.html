@@ -1,0 +1,9 @@
+<button
+  type="button"
+  class="brand-logo"
+  [class.sidebar]="sidebar"
+  (click)="goToHome()">
+  <img
+    [src]="logoPath | async"
+    [alt]="brandName | async" />
+</button>

@@ -1,12 +1,13 @@
 @use '../../../libs/sistema/styles/apps-common';
 @use '../../../libs/pastanaga-angular/projects/pastanaga-angular/src/styles/core';
 
-// uncomment these @use and @source to start using spartan components in the dashboard.
-// @use '../../../libs/pdp-ui/frontend-angular/libs/ui/theme/theme-sass-apps';
-// @source '../../../libs/pdp-ui/frontend-angular/libs/ui/src';
+@use '../../../libs/data-platform/frontend-angular/libs/ui/theme/theme-sass-apps';
+@use 'apps/dashboard/src/variables' as dashboard;
+@source '../../../libs/data-platform/frontend-angular/libs/ui/src';
 
 :root {
   --app-background-color: $color-light-stronger;
+  --dashboard-sidebar-width: #{dashboard.$width-sidenav};
 }
 
 .user-background {

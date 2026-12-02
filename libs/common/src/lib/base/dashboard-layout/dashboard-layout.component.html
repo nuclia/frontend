@@ -1,7 +1,18 @@
 <div class="dashboard-layout">
-  @if (!(noNavBar | async)) {
-    <nav [class.collapsed]="collapsedNav()">
-      <app-navbar></app-navbar>
+  @if ((noNavBar | async) !== true) {
+    <nav
+      [class.collapsed]="collapsedNav()"
+      [class.spartan]="inDashboard"
+      [attr.aria-label]="'navbar.navigation' | translate">
+      @if (inDashboard) {
+        <hlm-sidebar
+          collapsible="none"
+          class="spartan-sidebar border-r border-sidebar-border">
+          <stf-spartan-navbar class="flex min-h-0 flex-1 flex-col"></stf-spartan-navbar>
+        </hlm-sidebar>
+      } @else {
+        <app-navbar></app-navbar>
+      }
     </nav>
   }
 

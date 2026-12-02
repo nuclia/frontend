@@ -1,8 +1,7 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, inject, Output } from '@angular/core';
-import { Router } from '@angular/router';
-import { AccountEntryContextService, BrandService, NavigationService, SDKService, UserService } from '@flaps/core';
-import { combineLatest, map, of, switchMap, take } from 'rxjs';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { NavigationService, UserService } from '@flaps/core';
+import { BrandLogoComponent } from './brand-logo.component';
 import { KbSwitchComponent } from './kb-switch/kb-switch.component';
 import { PlanStatusComponent } from './plan-status/plan-status.component';
 import { UserMenuComponent } from './user-menu/user-menu.component';
@@ -12,9 +11,10 @@ import { UserMenuComponent } from './user-menu/user-menu.component';
   templateUrl: './topbar.component.html',
   styleUrls: ['./topbar.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [KbSwitchComponent, PlanStatusComponent, UserMenuComponent, AsyncPipe],
+  imports: [KbSwitchComponent, PlanStatusComponent, UserMenuComponent, BrandLogoComponent, AsyncPipe],
 })
 export class TopbarComponent {
+  @Input() spartanSidebar = false;
   @Output() openNotificationPanel = new EventEmitter<void>();
 
   userInfo = this.userService.userInfo;
@@ -23,43 +23,8 @@ export class TopbarComponent {
   showKbSwitch =
     !this.inAdminApp || this.navigationService.fromApp('rao') || this.navigationService.fromApp('dashboard');
 
-  private brandService = inject(BrandService);
-  private entryContext = inject(AccountEntryContextService);
-  brandName = this.brandService.brandName;
-  contextBoxMode = this.navigationService.contextBoxMode;
-  logoPath = combineLatest([this.contextBoxMode, this.brandService.logoPath]).pipe(
-    map(([isCowork, logoPath]) => {
-      if (isCowork) {
-        return 'assets/logos/logo-context-box.svg';
-      } else {
-        return logoPath;
-      }
-    }),
-  );
-
   constructor(
-    private router: Router,
     private userService: UserService,
     private navigationService: NavigationService,
-    private sdk: SDKService,
   ) {}
-
-  goToHome(): void {
-    if (this.navigationService.inAdminApp) {
-      this.navigationService.navigateExternal(this.entryContext.getReturnUrl());
-      return;
-    }
-
-    const contextBoxHomeUrl$ = this.sdk.isKbLoaded
-      ? this.navigationService.kbUrl
-      : of(this.navigationService.getAccountSelectUrl());
-
-    this.contextBoxMode
-      .pipe(
-        take(1),
-        switchMap((contextBoxMode) => (contextBoxMode ? contextBoxHomeUrl$ : this.navigationService.homeUrl)),
-        take(1),
-      )
-      .subscribe((url) => this.router.navigate([url]));
-  }
 }
