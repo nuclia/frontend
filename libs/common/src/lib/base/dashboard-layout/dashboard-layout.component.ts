@@ -1,5 +1,5 @@
 import { AsyncPipe, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import {
@@ -12,7 +12,7 @@ import {
 } from '@flaps/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { InfoCardComponent, SisModalService } from '@nuclia/sistema';
-import { HlmSidebarImports } from '@progress/pdp-ui-spartan/sidebar';
+import { HlmSidebarImports, HlmSidebarService } from '@progress/pdp-ui-spartan/sidebar';
 import { combineLatest, map, startWith, take } from 'rxjs';
 import { NavbarComponent } from '../../navbar/navbar.component';
 import { SpartanNavbarComponent } from '../../navbar/spartan-navbar.component';
@@ -45,6 +45,7 @@ export class DashboardLayoutComponent {
   private modalService = inject(SisModalService);
   private sdk = inject(SDKService);
   private uploadEventService = inject(UploadEventService);
+  private sidebarService = inject(HlmSidebarService);
 
   showProgress = combineLatest([this.uploadService.progress, this.uploadService.barDisabled]).pipe(
     map(([progress, disabled]) => !progress.completed && !disabled),
@@ -61,8 +62,12 @@ export class DashboardLayoutComponent {
     this.uploadEventService.showOnboardingBanner$,
     this.navigationService.isOnKbHome$,
   ]).pipe(map(([show, isOnKbHome]) => show && !isOnKbHome));
-  collapsedNav = this.layoutService.collapsedNav;
   inDashboard = this.navigationService.inDashboard;
+  collapsedNav = computed(
+    () =>
+      this.layoutService.collapsedNav() ||
+      (this.inDashboard && !this.sidebarService.isMobile() && !this.sidebarService.open()),
+  );
   // Hidden in simple mode outside ARAG, or anywhere under /manage (account-management routes
   // are full-width).
   noNavBar = combineLatest([this.navigationService.contextBoxMode, this.navigationService.inArag()]).pipe(

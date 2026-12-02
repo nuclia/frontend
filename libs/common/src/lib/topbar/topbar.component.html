@@ -2,6 +2,14 @@
   class="topbar"
   [class.spartan-sidebar]="spartanSidebar">
   <div class="topbar-context">
+    @if (spartanSidebar) {
+      <button
+        type="button"
+        hlmSidebarTrigger
+        class="spartan-sidebar-trigger"
+        [srOnlyText]="'navbar.navigation' | translate"
+        [attr.aria-label]="'navbar.navigation' | translate"></button>
+    }
     <stf-brand-logo></stf-brand-logo>
 
     @if (showKbSwitch) {

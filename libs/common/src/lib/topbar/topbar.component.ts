@@ -1,6 +1,8 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { NavigationService, UserService } from '@flaps/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { HlmSidebarImports } from '@progress/pdp-ui-spartan/sidebar';
 import { BrandLogoComponent } from './brand-logo.component';
 import { KbSwitchComponent } from './kb-switch/kb-switch.component';
 import { PlanStatusComponent } from './plan-status/plan-status.component';
@@ -11,7 +13,15 @@ import { UserMenuComponent } from './user-menu/user-menu.component';
   templateUrl: './topbar.component.html',
   styleUrls: ['./topbar.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [KbSwitchComponent, PlanStatusComponent, UserMenuComponent, BrandLogoComponent, AsyncPipe],
+  imports: [
+    KbSwitchComponent,
+    PlanStatusComponent,
+    UserMenuComponent,
+    BrandLogoComponent,
+    AsyncPipe,
+    TranslatePipe,
+    HlmSidebarImports,
+  ],
 })
 export class TopbarComponent {
   @Input() spartanSidebar = false;

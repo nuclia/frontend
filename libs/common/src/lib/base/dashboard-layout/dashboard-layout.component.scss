@@ -76,4 +76,14 @@ $height-status-bar: rhythm(9);
       }
     }
   }
+
+  @media screen and (max-width: 768px) {
+    nav.spartan {
+      width: 0;
+    }
+
+    nav.spartan + .dashboard-content {
+      width: 100%;
+    }
+  }
 }

@@ -14,6 +14,7 @@ import {
   UploadService,
 } from '@flaps/core';
 import { InfoCardComponent, SisModalService } from '@nuclia/sistema';
+import { HlmSidebarService } from '@progress/pdp-ui-spartan/sidebar';
 import { SvgIconRegistryService } from 'angular-svg-icon';
 import { MockComponent, MockProvider } from 'ng-mocks';
 import { of } from 'rxjs';
@@ -84,6 +85,7 @@ describe('Dashboard navigation shell', () => {
     const fixture = await render(true);
     const element = fixture.nativeElement as HTMLElement;
     expect(element.querySelector('hlm-sidebar stf-spartan-navbar')).not.toBeNull();
+    expect(element.querySelector('hlm-sidebar')?.getAttribute('collapsible')).toBe('offcanvas');
     const layout = TestBed.inject(DashboardLayoutService);
     expect(layout.spartanSidebarVisible()).toBe(true);
     layout.toggleNav();
@@ -94,6 +96,29 @@ describe('Dashboard navigation shell', () => {
     expect(layout.spartanSidebarVisible()).toBe(true);
     fixture.destroy();
     expect(layout.spartanSidebarVisible()).toBe(false);
+  });
+
+  it('synchronizes the desktop layout with the Hlm sidebar state', async () => {
+    const fixture = await render(true);
+    const element = fixture.nativeElement as HTMLElement;
+    const sidebar = TestBed.inject(HlmSidebarService);
+    const layout = TestBed.inject(DashboardLayoutService);
+
+    sidebar.setOpen(false);
+    fixture.detectChanges();
+
+    expect(element.querySelector('nav')?.classList.contains('collapsed')).toBe(true);
+    expect(element.querySelector('.dashboard-content')?.classList.contains('full-width')).toBe(true);
+    expect(layout.spartanSidebarVisible()).toBe(false);
+
+    sidebar.setOpen(true);
+    fixture.detectChanges();
+
+    expect(element.querySelector('nav')?.classList.contains('collapsed')).toBe(false);
+    expect(element.querySelector('.dashboard-content')?.classList.contains('full-width')).toBe(false);
+    expect(layout.spartanSidebarVisible()).toBe(true);
+
+    fixture.destroy();
   });
 
   describe('Dashboard user menu footer', () => {

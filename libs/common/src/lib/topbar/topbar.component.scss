@@ -19,12 +19,31 @@
     left: var(--dashboard-sidebar-width);
     width: calc(100% - var(--dashboard-sidebar-width));
 
+    .spartan-sidebar-trigger {
+      display: none;
+    }
+
     stf-brand-logo {
       display: none;
     }
 
     app-kb-switch:has(nsi-dropdown-button, .kb-context-label)::before {
       content: none;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    &.spartan-sidebar {
+      left: 0;
+      width: 100%;
+
+      .spartan-sidebar-trigger {
+        display: inline-flex;
+      }
+
+      .topbar-context {
+        gap: rhythm(1);
+      }
     }
   }
 

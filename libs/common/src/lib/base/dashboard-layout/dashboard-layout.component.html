@@ -6,7 +6,8 @@
       [attr.aria-label]="'navbar.navigation' | translate">
       @if (inDashboard) {
         <hlm-sidebar
-          collapsible="none"
+          collapsible="offcanvas"
+          [srOnlySheetTitle]="'navbar.navigation' | translate"
           class="spartan-sidebar border-r border-sidebar-border">
           <stf-spartan-navbar class="flex min-h-0 flex-1 flex-col"></stf-spartan-navbar>
         </hlm-sidebar>

@@ -31,6 +31,7 @@
               <a
                 hlmSidebarMenuButton
                 class="text-sidebar-foreground"
+                [closeMobileSidebarOnClick]="isEnabled(item, kbAdmin, contributor, prompt, aragAdmin)"
                 routerLinkActive
                 #active="routerLinkActive"
                 [routerLinkActiveOptions]="{ exact: item.exact === true }"
@@ -129,6 +130,7 @@
     <a
       hlmSidebarMenuSubButton
       class="text-sidebar-foreground"
+      [closeMobileSidebarOnClick]="isEnabled(item, kbAdmin, contributor, prompt, aragAdmin)"
       routerLinkActive
       #active="routerLinkActive"
       [isActive]="active.isActive"

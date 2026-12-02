@@ -11,6 +11,7 @@ import {
   SDKService,
 } from '@flaps/core';
 import { SisModalService } from '@nuclia/sistema';
+import { HlmSidebarService } from '@progress/pdp-ui-spartan/sidebar';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
 import { SpartanNavbarComponent } from './spartan-navbar.component';
@@ -143,6 +144,17 @@ describe('Spartan dashboard navigation', () => {
     expect(logo?.getAttribute('alt')).toBe('Data Platform');
     logo?.closest('button')?.click();
     expect(navigate).toHaveBeenCalledWith(['/home']);
+  });
+
+  it('closes the mobile sidebar after selecting an authorized navigation link', async () => {
+    const fixture = await render(false, true);
+    const closeMobileSidebar = vi.spyOn(TestBed.inject(HlmSidebarService), 'setOpenMobile');
+    vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    const homeLink = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>('[data-cy="go-to-home"]');
+
+    homeLink?.click();
+
+    expect(closeMobileSidebar).toHaveBeenCalledWith(false);
   });
 
   it('inherits the sidebar colour for navigation icons', async () => {
