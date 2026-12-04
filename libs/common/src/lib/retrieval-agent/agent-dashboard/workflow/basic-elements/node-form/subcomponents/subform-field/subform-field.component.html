@@ -131,6 +131,15 @@
                   </span>
                 </div>
               }
+              <!-- Subform field for $ref properties -->
+              @case ('subform-field') {
+                <app-subform-field
+                  [form]="subFormGroup"
+                  [controlName]="field.key"
+                  [label]="field.label"
+                  [property]="field.property"
+                  [required]="field.required"></app-subform-field>
+              }
               <!-- Text input and fallback -->
               @default {
                 <pa-input

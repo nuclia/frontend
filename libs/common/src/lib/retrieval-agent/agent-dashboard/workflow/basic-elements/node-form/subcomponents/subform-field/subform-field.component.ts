@@ -82,8 +82,13 @@ export class SubformFieldComponent implements OnInit {
   // Get the actual schema for a property (resolving anyOf)
   private getPropertySchema(property: any): any {
     if (property.$ref) {
-      console.error('Cannot handle 2-depth nesting');
-      return property;
+      return {
+        ...this.resolveRef(property.$ref),
+        ...property,
+        $ref: undefined,
+        $defs: this.property?.['$defs'],
+        type: 'subform',
+      };
     }
     if (property.anyOf) {
       // Find the first non-null object reference
