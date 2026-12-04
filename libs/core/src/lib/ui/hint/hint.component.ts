@@ -28,6 +28,7 @@ export class HintComponent implements AfterContentInit, AfterViewInit, OnChanges
   @Input() label?: string;
   @Input() values?: { [key: string]: string } | null;
   @Input({ transform: booleanAttribute }) noMaxWidth = false;
+  @Input({ transform: booleanAttribute }) expanded = false;
 
   @ViewChild('content') content?: ElementRef;
   @ViewChild('container') container?: ElementRef;
