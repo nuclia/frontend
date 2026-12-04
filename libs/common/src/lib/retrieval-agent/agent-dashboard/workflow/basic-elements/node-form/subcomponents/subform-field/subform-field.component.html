@@ -131,6 +131,31 @@
                   </span>
                 </div>
               }
+              <!-- Expandable Textarea -->
+              @case ('expandable-textarea') {
+                <nsi-expandable-textarea
+                  [id]="field.key"
+                  [formControlName]="field.key"
+                  [rows]="field.config.additionalProps?.['rows'] || 3"
+                  [resizable]="field.config.additionalProps?.['resizable'] || false"
+                  [modalTitle]="field.label"
+                  [placeholder]="field.property.description || ''"
+                  [required]="field.required">
+                  {{ field.label }}
+                  @if (field.required) {
+                    <span style="color: red">*</span>
+                  }
+                </nsi-expandable-textarea>
+              }
+              <!-- Subform field for $ref properties -->
+              @case ('subform-field') {
+                <app-subform-field
+                  [form]="subFormGroup"
+                  [controlName]="field.key"
+                  [label]="field.label"
+                  [property]="field.property"
+                  [required]="field.required"></app-subform-field>
+              }
               <!-- Text input and fallback -->
               @default {
                 <pa-input
