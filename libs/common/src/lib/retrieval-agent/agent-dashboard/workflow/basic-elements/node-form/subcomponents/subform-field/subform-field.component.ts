@@ -14,6 +14,7 @@ import { RulesFieldComponent } from '../../../rules-field/rules-field.component'
 import { FieldConfig, FieldConfigService } from '../../field-config.service';
 import { FilteredSourceSelectComponent } from '../filtered-source-select/filtered-source-select.component';
 import { ModelSelectComponent } from '../model-select/model-select.component';
+import { ExpandableTextareaComponent } from '@nuclia/sistema';
 
 export interface RenderableField {
   key: string;
@@ -40,6 +41,7 @@ export interface RenderableField {
     FilteredSourceSelectComponent,
     RulesFieldComponent,
     TransportFieldComponent,
+    ExpandableTextareaComponent,
   ],
 })
 export class SubformFieldComponent implements OnInit {
@@ -103,7 +105,7 @@ export class SubformFieldComponent implements OnInit {
       }
       // Or return the first non-null type
       const typeObj = property.anyOf.find((t: any) => t.type && t.type !== 'null');
-      return typeObj || property;
+      return typeObj ? { ...typeObj, widget: property?.widget } : property;
     }
     return property;
   }
