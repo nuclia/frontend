@@ -204,6 +204,11 @@ export class DynamicNodeComponent extends NodeDirective implements OnInit {
       return entries;
     }
 
+    // Do not display child nodes for advanced generation. Child nodes are managed through the parent form.
+    if ((config as any).module === 'advanced_generation') {
+      return [];
+    }
+
     // For saved workflows, we can create entries based on configuration alone
     // Check for common connectable properties in the config first
     Object.entries(config).forEach(([key, value]) => {
