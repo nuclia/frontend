@@ -67,7 +67,7 @@ export class DashboardLayoutComponent {
 
   constructor() {
     this.sdk.currentAccount.pipe(take(1)).subscribe((account) => {
-      if ((account.can_manage_account && !account.eula_accepted) || true) {
+      if (account.can_manage_account && !account.eula_accepted) {
         this.modalService.openModal(EulaModalComponent, { data: { accountSlug: account.slug }, dismissable: false });
       }
     });
