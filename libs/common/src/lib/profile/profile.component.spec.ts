@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
-import { AccountService, LoginService, TranslatePipeMock, UserService } from '@flaps/core';
+import { AccountService, LoginService, SentryService, TranslatePipeMock, UserService } from '@flaps/core';
 import { of } from 'rxjs';
 
 import { provideRouter } from '@angular/router';
@@ -29,6 +29,10 @@ describe('ProfileComponent', () => {
         {
           provide: UserService,
           useValue: { userPrefs: of({ email: '', type: 'USER' }) },
+        },
+        {
+          provide: SentryService,
+          useValue: { canManageTracking: signal(true), isSentryTrackingEnabled: () => true },
         },
         {
           provide: LoginService,
