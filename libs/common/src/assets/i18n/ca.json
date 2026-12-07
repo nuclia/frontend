@@ -1603,6 +1603,8 @@
 	"profile.password_changed": "S’ha modificat la contrasenya",
 	"profile.repeat_password": "Repeteix la contrasenya",
 	"profile.select_language": "Selecciona l’idioma preferent",
+	"profile.tracking": "Registrar les interaccions",
+	"profile.tracking-info": "Enregistra les teves interaccions amb el ratolí i el teclat a l'aplicació. Això ajuda el nostre equip de suport a analitzar i solucionar els problemes amb què et puguis trobar.",
 	"rag-lab.common.generate.loading.description": "Estem generant els teus resultats. Si us plau, no abandonis la pàgina.",
 	"rag-lab.common.generate.loading.title": "Només un moment…",
 	"rag-lab.common.generate-button": "Generar",
