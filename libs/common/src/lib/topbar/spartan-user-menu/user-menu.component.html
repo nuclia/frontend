@@ -1,0 +1,95 @@
+<button
+  type="button"
+  class="display-block w-full p-2 hover:bg-muted rounded-lg"
+  [aria-label]="menuAriaLabel()"
+  [hlmDropdownMenuTrigger]="userMenu"
+  side="right"
+  align="end">
+  <div class="flex items-center gap-3">
+    <hlm-avatar>
+      <span hlmAvatarFallback>{{ avatarInfo().initials }}</span>
+      @if (hasUnread()) {
+        <hlm-avatar-badge class="bg-primary size-2!" />
+      }
+    </hlm-avatar>
+    <div class="text-left min-w-0">
+      <div class="text-sm font-medium truncate">{{ avatarInfo().name }}</div>
+      <div class="text-xs truncate">{{ avatarInfo().email }}</div>
+    </div>
+    <ng-icon
+      name="matUnfoldMoreRound"
+      class="ml-auto"
+      size="1.5rem" />
+  </div>
+</button>
+
+<ng-template #userMenu>
+  <div
+    hlmDropdownMenu
+    [aria-label]="'generic.user_menu' | translate"
+    class="w-3xs">
+    <div class="flex items-center gap-3 p-2">
+      <hlm-avatar>
+        <span hlmAvatarFallback>{{ avatarInfo().initials }}</span>
+      </hlm-avatar>
+      <div class="text-left min-w-0">
+        <div class="text-sm font-medium truncate">{{ avatarInfo().name }}</div>
+        <div class="text-xs truncate">{{ avatarInfo().email }}</div>
+      </div>
+    </div>
+    <div hlmDropdownMenuSeparator></div>
+    @for (item of menuItems; track item.label) {
+      @if (!item.visible || item.visible()) {
+        @if (item.prependSeparator) {
+          <div hlmDropdownMenuSeparator></div>
+        }
+        <button
+          type="button"
+          hlmDropdownMenuItem
+          [hlmDropdownMenuTrigger]="item.items?.length ? submenu : null"
+          side="right"
+          align="start"
+          (click)="item.action ? item.action() : null"
+          [attr.data-cy]="item.dataCy ?? null"
+          [variant]="item.destructive ? 'destructive' : 'default'">
+          @if (item.icon) {
+            <ng-icon [name]="item.icon" />
+          }
+          {{ item.label | translate }}
+          @if (item.rightText?.(); as rightText) {
+            <span class="ml-auto text-xs">{{ rightText }}</span>
+          }
+          @if (item.items?.length) {
+            <hlm-dropdown-menu-item-sub-indicator />
+          }
+        </button>
+        @if (item.appendSeparator) {
+          <div hlmDropdownMenuSeparator></div>
+        }
+        <ng-template #submenu>
+          <div
+            hlmDropdownMenuSub
+            [attr.aria-label]="item.label | translate"
+            class="w-50">
+            @for (subItem of item.items || []; track subItem.label) {
+              @if (!subItem.visible || subItem.visible()) {
+                <button
+                  type="button"
+                  hlmDropdownMenuItem
+                  (click)="subItem.action ? subItem.action() : null"
+                  [attr.data-cy]="subItem.dataCy ?? null"
+                  [variant]="subItem.destructive ? 'destructive' : 'default'">
+                  {{ subItem.label | translate }}
+                </button>
+              }
+            }
+          </div>
+        </ng-template>
+      }
+    }
+    @if (version) {
+      <div hlmDropdownMenuSeparator></div>
+      <div class="text-muted-foreground font-light text-xs py-1 pl-2">Version: {{ version }}</div>
+    }
+  </div>
+</ng-template>
