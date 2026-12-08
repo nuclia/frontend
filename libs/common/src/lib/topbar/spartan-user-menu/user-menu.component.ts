@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, output, Signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import {
@@ -30,24 +30,12 @@ import {
 } from '@ng-icons/material-symbols/round';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Welcome } from '@nuclia/core';
+import { SisModalService } from '@nuclia/sistema';
 import { HlmAvatarImports } from '@progress/pdp-ui-spartan/avatar';
 import { HlmDropdownMenuImports } from '@progress/pdp-ui-spartan/dropdown-menu';
 import { take } from 'rxjs/operators';
 import { AccountDeleteComponent } from '../../account';
-import { SisModalService } from '@nuclia/sistema';
-
-interface MenuItem {
-  label: string;
-  icon?: string;
-  items?: MenuItem[];
-  action?: () => void;
-  visible?: Signal<boolean | undefined>;
-  rightText?: Signal<string>;
-  dataCy?: string;
-  destructive?: boolean;
-  prependSeparator?: boolean;
-  appendSeparator?: boolean;
-}
+import { MenuItem } from './user-menu.model';
 
 @Component({
   selector: 'lib-user-menu',
