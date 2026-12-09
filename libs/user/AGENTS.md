@@ -124,6 +124,13 @@ These apps do **not** load `AuthUserModule`/`authRoutes` at all. They import ind
 
 `AuthUserModule` provides `RECAPTCHA_V3_SITE_KEY` via factory reading `BackendConfigurationService.getRecaptchaKey()`. The app must have `BackendConfigurationService` available (from `@flaps/core`).
 
+Password login sends the returned token as the hidden `validation_token` field in the native
+`POST /auth/oauth/login` form. The hidden input binding must be flushed before calling
+`form.submit()`; that call does not wait for Angular change detection. IDP validates the token
+before looking up credentials using the same configuration as legacy login. SSO/session reuse
+without credentials does not require reCAPTCHA. Failed validation returns to the login page
+with `error=invalid_validation`; client-side reCAPTCHA failures show the same retryable error.
+
 ---
 
 ## Important Conventions

@@ -42,6 +42,7 @@
   "login.error.session_expired": "Your sign-in session expired before we could finish. Please try again below.",
   "login.error.get_consent_error": "An error occurred while retrieving consent information",
   "login.error.invalid_user_or_credentials": "Invalid user or credentials",
+  "login.error.invalid_validation": "We couldn't verify the security check. Please try signing in again.",
   "login.error.missing_came_from": "Sorry, we couldn't log you in. Please return to your original app to start the process again.",
   "login.error.no_personal_email": "Data Platform access is restricted to company emails",
   "login.error.oops": "Oops! Something went wrong!",

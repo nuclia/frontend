@@ -42,6 +42,7 @@
   "login.error.session_expired": "Tu sesión de inicio de sesión ha caducado antes de poder completarse. Inténtalo de nuevo a continuación.",
   "login.error.get_consent_error": "Se ha producido un error al obtener la información de consentimiento",
   "login.error.invalid_user_or_credentials": "Usuario o credenciales no válidos",
+  "login.error.invalid_validation": "No hemos podido completar la comprobación de seguridad. Intenta iniciar sesión de nuevo.",
   "login.error.missing_came_from": "Lo sentimos, no pudimos iniciar sesión. Por favor, regresa a tu aplicación original para comenzar el proceso de nuevo.",
   "login.error.no_personal_email": "El acceso a Data Platform está restringido a los correos electrónicos de la empresa",
   "login.error.oops": "Ups! Algo ha ido mal!",

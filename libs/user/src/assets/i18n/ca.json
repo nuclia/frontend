@@ -42,6 +42,7 @@
   "login.error.session_expired": "La teva sessió d'inici de sessió ha caducat abans de poder completar-se. Torna-ho a provar a continuació.",
   "login.error.get_consent_error": "S'ha produït un error a l'obtenir la informació de consentiment",
   "login.error.invalid_user_or_credentials": "Usuari o credencials no vàlids",
+  "login.error.invalid_validation": "No hem pogut completar la comprovació de seguretat. Torna a provar d'iniciar sessió.",
   "login.error.missing_came_from": "Ho sentim, no hem pogut iniciar la sessió. Torna a l'aplicació original per reiniciar el procés.",
   "login.error.no_personal_email": "L'accés a Data Platform està restringit als correus electrònics de l'empresa",
   "login.error.oops": "Vaja! Alguna cosa ha fallat!",

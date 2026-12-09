@@ -57,6 +57,10 @@
           type="hidden"
           name="login_challenge"
           [value]="loginChallenge" />
+        <input
+          type="hidden"
+          name="validation_token"
+          [value]="recaptchaToken" />
         <div class="login_policy body-xs">
           <span [innerHTML]="'user.consent' | translate: { name: (brandName | async) || '' }"></span>
         </div>
