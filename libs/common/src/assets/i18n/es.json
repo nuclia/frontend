@@ -1603,6 +1603,8 @@
 	"profile.password_changed": "El password has dido cambiado",
 	"profile.repeat_password": "Reptie la contraseña",
 	"profile.select_language": "Selecciona idioma",
+	"profile.tracking": "Registrar las interacciones",
+	"profile.tracking-info": "Registra tus interacciones con el ratón y el teclado en la aplicación. Esto ayuda a nuestro equipo de soporte a analizar y solucionar los problemas que puedas estar experimentando.",
 	"rag-lab.common.generate.loading.description": "Estamos generando tus resultados. Por favor no abandones la página.",
 	"rag-lab.common.generate.loading.title": "Sólo un momento…",
 	"rag-lab.common.generate-button": "Generar",

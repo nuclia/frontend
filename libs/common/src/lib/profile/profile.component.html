@@ -50,6 +50,26 @@
         </div>
       }
 
+      @if (canManageTracking()) {
+        <div class="field with-icon">
+          <pa-toggle
+            formControlName="tracking"
+            labelOnRight>
+            {{ 'profile.tracking' | translate }}
+          </pa-toggle>
+          <div>
+            <pa-icon
+              name="info"
+              openOnFocus
+              paFocusable
+              [paPopover]="help"></pa-icon>
+            <pa-popover #help>
+              {{ 'profile.tracking-info' | translate }}
+            </pa-popover>
+          </div>
+        </div>
+      }
+
       <div class="actions">
         <pa-button
           kind="primary"
