@@ -147,6 +147,13 @@ describe('SignupComponent', () => {
       );
     });
 
+    it('should remove the stored signup email once signup is accepted', () => {
+      const removeSignUpEmail = vi.spyOn(TestBed.inject(AuthService), 'removeSignUpEmail');
+      component.signupForm.setValue(data);
+      component.submitForm();
+      expect(removeSignUpEmail).toHaveBeenCalled();
+    });
+
     it('should display conflict error when signup action is user-exists', () => {
       signupResponse.next({ action: 'user-exists' });
       component.signupForm.setValue(data);
