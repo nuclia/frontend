@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, ElementRef, signal, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, ElementRef, signal, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, combineLatest, distinctUntilChanged, map, of, switchMap } from 'rxjs';
@@ -47,6 +47,7 @@ export class LoginComponent {
 
   loginChallenge: string | undefined;
   loginData: OAuthLoginData | undefined;
+  recaptchaToken = '';
 
   message = signal<string | null>(null);
   error: string | null = null;
@@ -121,6 +122,7 @@ export class LoginComponent {
     private samlService: SAMLService,
     private featuresService: FeaturesService,
     private brandService: BrandService,
+    private cdr: ChangeDetectorRef,
   ) {
     if (this.config.useRemoteLogin()) {
       this.remoteLogin();
@@ -160,12 +162,23 @@ export class LoginComponent {
   }
 
   login() {
-    if (!this.loginForm.valid) return;
+    if (!this.loginForm.valid || this.isLoggingIn) return;
     const recaptchaKey = this.config.getRecaptchaKey();
     this.isLoggingIn = true;
     if (recaptchaKey) {
-      this.reCaptchaV3Service.execute('login').subscribe(() => {
-        this.oAuthLogin();
+      this.reCaptchaV3Service.execute('login').subscribe({
+        next: (token) => {
+          if (!token) {
+            this.message.set('login.error.invalid_validation');
+            this.isLoggingIn = false;
+            return;
+          }
+          this.oAuthLogin(token);
+        },
+        error: () => {
+          this.message.set('login.error.invalid_validation');
+          this.isLoggingIn = false;
+        },
       });
     } else {
       this.oAuthLogin();
@@ -176,8 +189,11 @@ export class LoginComponent {
     return this.oAuthService.loginUrl();
   }
 
-  oAuthLogin() {
+  oAuthLogin(token = '') {
     if (this.loginForm.valid) {
+      this.recaptchaToken = token;
+      // Flush the hidden token binding before the native form submission.
+      this.cdr.detectChanges();
       this.form?.nativeElement.submit();
     }
   }
