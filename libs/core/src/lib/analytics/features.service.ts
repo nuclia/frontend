@@ -81,6 +81,7 @@ export class FeaturesService {
     agenticDAGeneration: this.featureFlag.isFeatureEnabled('agentic-da-generation'),
     contextBoxNoTrial: this.featureFlag.isFeatureEnabled('context-box-no-trial'),
     syncAgentSitemap: this.featureFlag.isFeatureEnabled('sync-agent-sitemap'),
+    manageTracking: this.featureFlag.isFeatureEnabled('manage-tracking'),
   };
 
   /**
