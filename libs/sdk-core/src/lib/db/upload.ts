@@ -108,19 +108,15 @@ export const upload = (
   if ('split' in data) {
     metadata.split = data.split;
   }
-  return (data instanceof ArrayBuffer ? of(data) : from(data.arrayBuffer())).pipe(
-    switchMap((buff) =>
-      TUS
-        ? TUSuploadFile(nuclia, path, buff, metadata, (data as FileWithMetadata).payload)
-        : uploadFile(nuclia, path, buff, metadata),
-    ),
-  );
+  return TUS
+    ? TUSuploadFile(nuclia, path, data, metadata, (data as FileWithMetadata).payload)
+    : uploadFile(nuclia, path, data, metadata);
 };
 
 export const uploadFile = (
   nuclia: INuclia,
   path: string,
-  buffer: ArrayBuffer,
+  buffer: File | ArrayBuffer,
   metadata?: FileMetadata,
   maxWaitOn429 = 30000,
 ): Observable<UploadResponse> => {
@@ -163,7 +159,7 @@ export const uploadFile = (
 export const TUSuploadFile = (
   nuclia: INuclia,
   path: string,
-  buffer: ArrayBuffer,
+  data: File | ArrayBuffer,
   metadata?: FileMetadata,
   creationPayload?: ICreateResource,
   maxWaitOn429 = 30000,
@@ -171,7 +167,7 @@ export const TUSuploadFile = (
   let i = 0;
   let count = 0;
   let failed = false;
-  const totalLength = buffer.byteLength;
+  const totalLength = data instanceof ArrayBuffer ? data.byteLength : data.size;
   const loops = Math.ceil(totalLength / CHUNK_SIZE);
   const headers: { [key: string]: string } = {
     'upload-length': `${totalLength}`,
@@ -220,7 +216,7 @@ export const TUSuploadFile = (
           concatMap((tusLocation) =>
             range(0, loops).pipe(
               concatMap(() => {
-                const chunk = buffer.slice(i, i + CHUNK_SIZE);
+                const chunk = data.slice(i, i + CHUNK_SIZE);
                 count += 1;
                 return failed
                   ? of({ failed })
@@ -232,7 +228,7 @@ export const TUSuploadFile = (
                           {
                             'content-type': metadata?.contentType || 'application/octet-stream',
                             'upload-offset': `${i}`,
-                            'content-length': `${chunk.byteLength}`,
+                            'content-length': `${chunk instanceof ArrayBuffer ? chunk.byteLength : chunk.size}`,
                           },
                           true,
                         ),
