@@ -177,6 +177,41 @@ describe('Authentication', () => {
       getRandomValuesSpy.mockRestore();
     });
 
+    it('should build OAuth redirect URIs on the root when there is no base href', () => {
+      expect(auth['getCallbackUri']()).toBe(`${window.location.origin}/user/callback`);
+      expect(auth['getAppRootUri']()).toBe(window.location.origin);
+    });
+
+    describe('with a base href', () => {
+      afterEach(() => {
+        document.head.querySelector('base')?.remove();
+      });
+
+      const setBase = (href: string) => {
+        const base = document.createElement('base');
+        base.setAttribute('href', href);
+        document.head.appendChild(base);
+      };
+
+      it('should keep the previous OAuth redirect URIs with a root base href', () => {
+        setBase('/');
+        expect(auth['getCallbackUri']()).toBe(`${window.location.origin}/user/callback`);
+        expect(auth['getAppRootUri']()).toBe(window.location.origin);
+      });
+
+      it('should prefix OAuth redirect URIs with the base path', () => {
+        setBase('/admin/');
+        expect(auth['getCallbackUri']()).toBe(`${window.location.origin}/admin/user/callback`);
+        expect(auth['getAppRootUri']()).toBe(`${window.location.origin}/admin/`);
+      });
+
+      it('should tolerate a base href without trailing slash', () => {
+        setBase('/admin');
+        expect(auth['getCallbackUri']()).toBe(`${window.location.origin}/admin/user/callback`);
+        expect(auth['getAppRootUri']()).toBe(`${window.location.origin}/admin/`);
+      });
+    });
+
     it('should process authorization response and parse state', async () => {
       localStorage.setItem('oauth_state', btoa(JSON.stringify({ came_from: 'x', a: true })));
       localStorage.setItem('code_verifier', 'my-code-verifier');

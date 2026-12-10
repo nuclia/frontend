@@ -326,6 +326,7 @@ jobs:
             appId=admin
             appFolder=admin
             noRelativeCss=true
+            cssBasePath=/admin/
           file: docker/Dockerfile
           image-name: ${{ env.ADMIN_IMAGE_NAME }}
           image-version: ${{ env.SHORT_SHA }}

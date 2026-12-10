@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/
 import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { LowerCaseInputDirective, NavigationService, SDKService, UserService } from '@flaps/core';
+import { getAppBaseUrl, LowerCaseInputDirective, NavigationService, SDKService, UserService } from '@flaps/core';
 import {
   ModalRef,
   PaButtonModule,
@@ -80,12 +80,14 @@ export class InviteCollaboratorsModalComponent {
     } else {
       forkJoin(
         this.toBeInvited.map((email) =>
-          this.sdk.nuclia.db.inviteToAccount(this.accountSlug, { email, role: 'AOWNER' }).pipe(
-            map(() => ({ email, success: true })),
-            catchError(() => {
-              return of({ email, success: false });
-            }),
-          ),
+          this.sdk.nuclia.db
+            .inviteToAccount(this.accountSlug, { email, role: 'AOWNER', came_from: getAppBaseUrl() })
+            .pipe(
+              map(() => ({ email, success: true })),
+              catchError(() => {
+                return of({ email, success: false });
+              }),
+            ),
         ),
       ).subscribe({
         next: (results) => {

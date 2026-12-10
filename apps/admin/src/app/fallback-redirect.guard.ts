@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { BackendConfigurationService, getSafeRedirectOrigin, OAuthService } from '@flaps/core';
+import { BackendConfigurationService, getPathWithoutBase, getSafeRedirectOrigin, OAuthService } from '@flaps/core';
 
 /** Catch-all for `**`: `admin` only hosts account pages, so send unknown routes back to
  *  wherever the user came from instead of a dead-end 404. */
@@ -12,7 +12,7 @@ export const fallbackRedirectGuard = () => {
     return true;
   }
   const redirectUrl = new URL(safeOrigin);
-  redirectUrl.pathname = window.location.pathname;
+  redirectUrl.pathname = getPathWithoutBase(window.location.href);
   redirectUrl.search = window.location.search;
   window.location.href = redirectUrl.toString();
   return false;

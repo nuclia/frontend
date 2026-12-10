@@ -92,6 +92,7 @@
             "fonts": true
           },
           "outputHashing": "all",
+          "baseHref": "/admin/",
           "serviceWorker": "apps/admin/src/ngsw-config.json",
           "fileReplacements": [
             {
@@ -145,6 +146,7 @@
           "namedChunks": true
         },
         "local-stage": {
+          "baseHref": "/admin/",
           "aot": false,
           "subresourceIntegrity": false,
           "optimization": false,
@@ -188,6 +190,7 @@
           ]
         },
         "local-dev": {
+          "baseHref": "/admin/",
           "aot": false,
           "subresourceIntegrity": false,
           "optimization": false,
@@ -231,6 +234,7 @@
           ]
         },
         "local-prod": {
+          "baseHref": "/admin/",
           "aot": false,
           "subresourceIntegrity": false,
           "optimization": false,
@@ -282,7 +286,12 @@
       "options": {
         "buildTarget": "admin:build",
         "port": 4300,
-        "allowedHosts": ["admin.stashify.cloud", "admin.gcp-global-dev-1.nuclia.io"]
+        "allowedHosts": [
+          "admin.stashify.cloud",
+          "admin.gcp-global-dev-1.nuclia.io",
+          "platform.stashify.cloud",
+          "platform.gcp-global-dev-1.nuclia.io"
+        ]
       },
       "configurations": {
         "production": {
