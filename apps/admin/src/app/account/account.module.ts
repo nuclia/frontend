@@ -62,6 +62,7 @@ import { RedirectComponent } from './billing/redirect.component';
 import { SubscriptionsComponent } from './billing/subscriptions/subscriptions.component';
 import { UsageTableComponent } from './billing/usage/usage-table.component';
 import { NucliaTokensComponent } from './nuclia-tokens';
+import { ProjectListComponent } from './account-projects/project-list/project-list.component';
 
 const routes: Routes = [
   {
@@ -109,6 +110,7 @@ const routes: Routes = [
       },
       { path: 'users', component: AccountUsersComponent },
       { path: 'retrieval-agents', component: AragListComponent, canActivate: [agentFeatureEnabledGuard] },
+      { path: 'projects', component: ProjectListComponent, canActivate: [accountOwnerGuard] },
     ],
   },
   // Configuration page — tab shell with child routes

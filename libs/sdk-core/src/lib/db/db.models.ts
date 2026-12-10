@@ -524,6 +524,11 @@ export interface Projects {
   total: number;
 }
 
+export interface ProjectCreation {
+  name: string;
+  description?: string;
+}
+
 export interface Project {
   account_id: string;
   project_id: string;
