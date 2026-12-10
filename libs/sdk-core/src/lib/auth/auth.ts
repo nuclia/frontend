@@ -153,7 +153,7 @@ export class Authentication implements IAuthentication {
       const authParams = new URLSearchParams({
         response_type: 'code',
         client_id: oauthParams.client_id,
-        redirect_uri: `${location.origin}/user/callback`,
+        redirect_uri: this.getCallbackUri(),
         scope: 'offline_access openid',
         state: stateToken,
         nonce: nonceToken,
@@ -208,7 +208,7 @@ export class Authentication implements IAuthentication {
     const tokenRequestBody = new URLSearchParams({
       grant_type: 'authorization_code',
       code: authCode,
-      redirect_uri: `${window.location.origin}/user/callback`,
+      redirect_uri: this.getCallbackUri(),
       client_id: this.nuclia.options.oauth.client_id,
       code_verifier: codeVerifier,
     });
@@ -219,6 +219,21 @@ export class Authentication implements IAuthentication {
         localStorage.removeItem('code_verifier');
       }),
     );
+  }
+
+  private getBasePath(): string {
+    const base = typeof document === 'undefined' ? null : document.querySelector<HTMLBaseElement>('base[href]');
+    const path = base ? new URL(base.href).pathname : '/';
+    return path.endsWith('/') ? path : `${path}/`;
+  }
+
+  private getCallbackUri(): string {
+    return `${window.location.origin}${this.getBasePath()}user/callback`;
+  }
+
+  private getAppRootUri(): string {
+    const basePath = this.getBasePath();
+    return `${window.location.origin}${basePath === '/' ? '' : basePath}`;
   }
 
   private generateSecureToken(length: number) {
@@ -277,12 +292,12 @@ export class Authentication implements IAuthentication {
     localStorage.removeItem(LOCALSTORAGE_REFRESH_KEY);
     localStorage.removeItem(LOCALSTORAGE_ID_TOKEN_KEY);
     if (!id_token) {
-      window.location.assign(window.location.origin);
+      window.location.assign(this.getAppRootUri());
       return;
     }
     const logoutParams = new URLSearchParams({
       id_token_hint: id_token,
-      post_logout_redirect_uri: window.location.origin,
+      post_logout_redirect_uri: this.getAppRootUri(),
     });
     window.location.assign(`${this.getHydraUrl()}/oauth2/sessions/logout?${logoutParams}`);
   }

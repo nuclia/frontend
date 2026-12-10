@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { SDKService } from '../api';
+import { getPathWithoutBase } from '../utils/base-path';
 import { AuthService } from './auth.service';
 
 export const PENDING_ACCOUNT_DELETE_KEY = 'PENDING_ACCOUNTS_DELETE';
@@ -38,7 +39,7 @@ export class AccountVerificationService {
     const map = this.pruneExpired(this.readPendingDeleteMap());
     map[accountId] = Date.now();
     this.writePendingDeleteMap(map);
-    this.authService.setNextUrl(new URL(returnUrl).pathname);
+    this.authService.setNextUrl(getPathWithoutBase(returnUrl));
     this.sdk.nuclia.auth.redirectToOAuth({ came_from: returnUrl }, { prompt: 'login', max_age: '0' });
   }
 

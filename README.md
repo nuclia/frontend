@@ -233,7 +233,7 @@ cd ./local_server
 mkcert -install
 mkcert auth.gcp-global-dev-1.nuclia.io
 mkcert rag.gcp-global-dev-1.nuclia.io
-mkcert admin.gcp-global-dev-1.nuclia.io
+mkcert platform.gcp-global-dev-1.nuclia.io
 ```
 
 Then copy `local_server/nginx.template.conf` to a `nginx.conf` and use your local certificates in it.
@@ -244,11 +244,13 @@ Finally, using sudo, in `/etc/hosts`, add commented proxies for stage and dev cl
 # ----- Local Auth Proxy -----
 #127.0.0.1   localhost auth.stashify.cloud
 #127.0.0.1   localhost rag.stashify.cloud
-#127.0.0.1   localhost admin.stashify.cloud
+#127.0.0.1   localhost platform.stashify.cloud
 #127.0.0.1   localhost auth.gcp-global-dev-1.nuclia.io
 #127.0.0.1   localhost rag.gcp-global-dev-1.nuclia.io
-#127.0.0.1   localhost admin.gcp-global-dev-1.nuclia.io
+#127.0.0.1   localhost platform.gcp-global-dev-1.nuclia.io
 ```
+
+The admin app is served under `https://platform.<env>/admin/`.
 
 You will uncomment the lines corresponding to the cluster (dev or stage) you want to use whenever you need it.
 
@@ -291,9 +293,9 @@ Then you can run the admin app locally and use the credential created previously
 nx serve admin
 ```
 
-The admin app runs locally on port 4300, so you can run both the **admin app** and the **dashboard app** at the same time.
+The admin app runs locally on port 4300 and is served under `/admin/` (`http://localhost:4300/admin/`), so you can run both the **admin app** and the **dashboard app** at the same time.
 
-To make the locally-running dashboard app route account-management pages to your local admin app, add `"adminOrigin": "http://localhost:4300"` inside the `"backend"` object of `apps/dashboard/src/environments_config/local-stage/app-config.json`.
+To make the locally-running dashboard app route account-management pages to your local admin app, add `"adminOrigin": "http://localhost:4300/admin"` inside the `"backend"` object of `apps/dashboard/src/environments_config/local-stage/app-config.json`.
 
 ## SDK
 
