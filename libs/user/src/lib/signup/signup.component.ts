@@ -100,6 +100,7 @@ export class SignupComponent implements OnInit {
     const signupEmail = this.authService.getSignUpEmail();
     this.loginService.signup(formValue, token, loginChallenge).subscribe({
       next: (response) => {
+        this.authService.removeSignUpEmail();
         this.analytics.logTrialSignup();
         if (response.action === 'check-mail') {
           this.router.navigate(['../check-mail'], {

@@ -22,7 +22,10 @@ export const authGuard = (route: ActivatedRouteSnapshot, state: RouterStateSnaps
   // Store the attempted URL for redirecting
   const url: string = state.url.split('?')[0];
   const queryParams = { ...route.queryParams };
-  authService.setNextParams(queryParams);
+  // The signup token is already stored on its own above; keep it out of NEXT_URL_PARAMS.
+  const nextParams = { ...queryParams };
+  delete nextParams['signup_token'];
+  authService.setNextParams(nextParams);
   authService.setNextUrl(url);
 
   // Navigate to the login page with extras

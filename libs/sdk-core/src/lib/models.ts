@@ -342,6 +342,11 @@ export interface NucliaOptions {
    * Allow to modify the headers for the REST calls.
    */
   modifyHeaders?: (headers: { [key: string]: string }) => { [key: string]: string };
+  /**
+   * Called synchronously by `auth.logout()` after the SDK has removed its own tokens and before it redirects.
+   * Use it to remove application data stored in the browser (e.g. other `localStorage` keys).
+   */
+  onLogout?: () => void;
 }
 
 export type PromiseMapper<T> = {

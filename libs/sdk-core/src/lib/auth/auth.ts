@@ -10,6 +10,7 @@ import { type AuthInfo, type AuthTokens, type MagicAction, type NucliaDBRole } f
 const LOCALSTORAGE_AUTH_KEY = 'JWT_KEY';
 const LOCALSTORAGE_REFRESH_KEY = 'JWT_REFRESH_KEY';
 const LOCALSTORAGE_ID_TOKEN_KEY = 'JWT_ID_TOKEN_KEY';
+const OAUTH_FLOW_KEYS = ['oauth_state', 'oauth_nonce', 'code_verifier'];
 const REFRESH_DELAY = 6 * 60 * 60 * 1000; // 6 hours — cap for long-lived tokens (e.g. legacy 120h)
 const REFRESH_BUFFER = 60_000; // refresh 1 minute before expiry
 
@@ -270,12 +271,21 @@ export class Authentication implements IAuthentication {
     }
   }
 
-  /** Calls the logout endpoint and removes the token stored in localStorage. */
+  /**
+   * Removes the tokens and pending OAuth flow values stored in localStorage, runs the `onLogout` option,
+   * then calls the logout endpoint.
+   */
   logout(): void {
     const id_token = localStorage.getItem(LOCALSTORAGE_ID_TOKEN_KEY) || '';
     localStorage.removeItem(LOCALSTORAGE_AUTH_KEY);
     localStorage.removeItem(LOCALSTORAGE_REFRESH_KEY);
     localStorage.removeItem(LOCALSTORAGE_ID_TOKEN_KEY);
+    OAUTH_FLOW_KEYS.forEach((key) => localStorage.removeItem(key));
+    try {
+      this.nuclia.options.onLogout?.();
+    } catch (error) {
+      console.error('onLogout failed', error);
+    }
     if (!id_token) {
       window.location.assign(window.location.origin);
       return;
