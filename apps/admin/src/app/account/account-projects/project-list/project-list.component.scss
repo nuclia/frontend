@@ -1,0 +1,37 @@
+@use 'apps/dashboard/src/variables' as *;
+@use 'libs/common/src/lib/account/account';
+
+.account-projects {
+  .account-projects-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: rhythm(4);
+  }
+
+  .create-project-button {
+    margin-top: rhythm(3);
+  }
+
+  .go-to-project {
+    @include body-s();
+    cursor: pointer;
+    font-weight: $font-weight-semi-bold;
+    text-decoration: underline;
+  }
+  .account-projects-content {
+    max-width: $width-large-screen;
+  }
+}
+
+.loading-shade {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 120;
+}

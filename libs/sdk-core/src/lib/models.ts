@@ -31,6 +31,7 @@ import {
   ProcessingPullResponse,
   ProcessingPushResponse,
   Project,
+  ProjectCreation,
   QueryInfo,
   RetrievalAgent,
   RetrievalAgentCreation,
@@ -274,6 +275,8 @@ export interface IDb {
   deleteNuaGuardPolicy(guardId: string, accountId: string, zone: string): Observable<void>;
   getProjectsForZone(accountId: string, zoneSlug: string): Observable<Project[]>;
   getProjects(accountId: string): Observable<Project[]>;
+  createProject(accountId: string, project: ProjectCreation, zone: string): Observable<Project>;
+  deleteProject(accountId: string, projectId: string, zone: string): Observable<void>;
 }
 
 export interface NucliaOptions {

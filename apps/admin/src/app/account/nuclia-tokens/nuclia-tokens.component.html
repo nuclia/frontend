@@ -54,7 +54,7 @@
             }
             @if (projectCount > 0) {
               <pa-separator></pa-separator>
-              <pa-option-header>{{ 'account.projects' | translate }}</pa-option-header>
+              <pa-option-header>{{ 'account.data-projects' | translate }}</pa-option-header>
               @for (project of projects; track project.project_id) {
                 <pa-option
                   [value]="project.project_id"

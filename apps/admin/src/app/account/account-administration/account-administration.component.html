@@ -6,6 +6,16 @@
   <pa-tabs
     tabs
     class="settings-tabs">
+    @if (isPDP | async) {
+      <pa-tab
+        routerLink="projects"
+        routerLinkActive
+        #rla0="routerLinkActive"
+        [active]="rla0.isActive"
+        ariaControls="administration-section-panel">
+        {{ 'account.data-projects' | translate }}
+      </pa-tab>
+    }
     @if (isRagAccount()) {
       <pa-tab
         routerLink="knowledge-boxes"
