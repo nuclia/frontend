@@ -1,0 +1,47 @@
+<pa-modal-advanced fitContentHeight>
+  <pa-modal-title>{{ 'account.projects.create-modal.title' | translate }}</pa-modal-title>
+  <pa-modal-content>
+    <form
+      class="create-project-form"
+      [formGroup]="form">
+      <div>
+        <label for="project-name">{{ 'account.projects.name' | translate }}</label>
+        <pa-input
+          externalLabel
+          id="project-name"
+          formControlName="name"></pa-input>
+      </div>
+      <div>
+        <label for="project-description">
+          {{ 'generic.description' | translate }} ({{ 'generic.optional' | translate }})
+        </label>
+        <pa-textarea
+          externalLabel
+          id="project-description"
+          formControlName="description"
+          [rows]="2"></pa-textarea>
+      </div>
+      <div>
+        <label>{{ 'account.projects.create-modal.zone' | translate }}</label>
+        <pa-radio-group formControlName="zone">
+          @for (zone of zones | async; track zone.slug) {
+            <pa-radio [value]="zone.slug">{{ zone.title }}</pa-radio>
+          }
+        </pa-radio-group>
+      </div>
+    </form>
+  </pa-modal-content>
+  <pa-modal-footer>
+    <pa-button
+      aspect="basic"
+      (click)="modal.close()">
+      {{ 'generic.cancel' | translate }}
+    </pa-button>
+    <pa-button
+      kind="primary"
+      [disabled]="form.invalid"
+      (click)="create()">
+      {{ 'generic.create' | translate }}
+    </pa-button>
+  </pa-modal-footer>
+</pa-modal-advanced>
