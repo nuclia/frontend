@@ -24,9 +24,11 @@ origin/subdomain, same pattern as `dashboard`/`rao`/`platform`/`auth`. `main.ts`
 ```bash
 nx serve admin -c local-stage    # Dev server against stage backend (Nuclia employees)
 nx serve admin -c local-prod     # Dev server against real prod backend, remoteLogin flow
-nx build admin                   # Production build
+nx build admin                   # Production build (base href /admin/, served at platform.<env>/admin/)
 nx test admin                    # Vitest (Angular builder)
 ```
+
+Every build configuration (`production` and `local-*`) uses `baseHref: /admin/`; the font path in `src/styles.scss` is set to match.
 
 ---
 

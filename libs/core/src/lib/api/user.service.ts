@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Welcome } from '@nuclia/core';
 import { BehaviorSubject, catchError, EMPTY, filter, map, Observable, switchMap } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
+import { getPathWithoutBase } from '../utils/base-path';
 import { SDKService } from './sdk.service';
 
 @Injectable({
@@ -33,7 +34,7 @@ export class UserService {
     return this.sdk.nuclia.db.getWelcome().pipe(
       catchError((error) => {
         this.authService.setNextParams(this.route.snapshot.queryParams);
-        this.authService.setNextUrl(new URL(window.location.href).pathname);
+        this.authService.setNextUrl(getPathWithoutBase(window.location.href));
         if (error?.status === 401) {
           // TODO: This code is unreachable because CORS headers are missing in 401 responses
           this.sdk.nuclia.auth.logout();

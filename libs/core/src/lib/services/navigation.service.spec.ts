@@ -81,13 +81,13 @@ describe('NavigationService', () => {
   describe('navigateExternal()', () => {
     it('performs a real navigation for an absolute url', () => {
       const service = setup();
-      service.navigateExternal('https://admin.stashify.cloud/at/my-account');
-      expect(fakeWindow.location.href).toBe('https://admin.stashify.cloud/at/my-account');
+      service.navigateExternal('https://platform.stashify.cloud/admin/at/my-account');
+      expect(fakeWindow.location.href).toBe('https://platform.stashify.cloud/admin/at/my-account');
     });
 
     it('appends from/app query params on absolute urls when withFromApp is true', () => {
       const service = setup({ client: 'rao' });
-      service.navigateExternal('https://admin.stashify.cloud/at/my-account', { withFromApp: true });
+      service.navigateExternal('https://platform.stashify.cloud/admin/at/my-account', { withFromApp: true });
       const url = new URL(fakeWindow.location.href);
       expect(url.searchParams.get('app')).toBe('rao');
       expect(url.searchParams.get('from')).toBeTruthy();
@@ -95,7 +95,9 @@ describe('NavigationService', () => {
 
     it('merges explicit queryParams onto absolute urls', () => {
       const service = setup();
-      service.navigateExternal('https://admin.stashify.cloud/at/my-account', { queryParams: { setup: 'invite' } });
+      service.navigateExternal('https://platform.stashify.cloud/admin/at/my-account', {
+        queryParams: { setup: 'invite' },
+      });
       const url = new URL(fakeWindow.location.href);
       expect(url.searchParams.get('setup')).toBe('invite');
     });
@@ -119,9 +121,9 @@ describe('NavigationService', () => {
   describe('resolveGuardRedirect()', () => {
     it('returns false and triggers a real navigation for an absolute url', () => {
       const service = setup();
-      const result = service.resolveGuardRedirect('https://admin.stashify.cloud/at/my-account');
+      const result = service.resolveGuardRedirect('https://platform.stashify.cloud/admin/at/my-account');
       expect(result).toBe(false);
-      expect(fakeWindow.location.href).toBe('https://admin.stashify.cloud/at/my-account');
+      expect(fakeWindow.location.href).toBe('https://platform.stashify.cloud/admin/at/my-account');
     });
 
     it('returns a UrlTree for a relative url', () => {
@@ -146,16 +148,25 @@ describe('NavigationService', () => {
       expect(service.getAccountManageUrl('my-account')).toBe('/at/my-account');
     });
 
-    it('computes the admin origin via the SDK when no local override is configured', () => {
+    it('builds the admin url on the platform host under /admin when no local override is configured', () => {
       const service = setup({ client: 'dashboard' });
-      vi.spyOn(service['sdk'], 'getOriginForApp').mockReturnValue('https://admin.stashify.cloud');
-      expect(service.getAccountManageUrl('my-account')).toBe('https://admin.stashify.cloud/at/my-account');
+      const originSpy = vi.spyOn(service['sdk'], 'getOriginForApp').mockReturnValue('https://platform.stashify.cloud');
+      expect(service.getAccountManageUrl('my-account')).toBe('https://platform.stashify.cloud/admin/at/my-account');
+      expect(originSpy).toHaveBeenCalledWith('platform');
     });
 
     it('prefers the local-dev adminOrigin override when configured', () => {
       const service = setup({ client: 'dashboard' });
-      vi.spyOn(backendConfig, 'getAdminOrigin').mockReturnValue('http://localhost:4300');
-      expect(service.getAccountManageUrl('my-account')).toBe('http://localhost:4300/at/my-account');
+      vi.spyOn(backendConfig, 'getAdminOrigin').mockReturnValue('http://localhost:4300/admin');
+      expect(service.getAccountManageUrl('my-account')).toBe('http://localhost:4300/admin/at/my-account');
+    });
+
+    it('drops the trailing slash of the adminOrigin override', () => {
+      const service = setup({ client: 'dashboard' });
+      vi.spyOn(backendConfig, 'getAdminOrigin').mockReturnValue('https://platform.gcp-global-dev-1.nuclia.io/admin/');
+      expect(service.getAccountManageUrl('my-account')).toBe(
+        'https://platform.gcp-global-dev-1.nuclia.io/admin/at/my-account',
+      );
     });
   });
 });
