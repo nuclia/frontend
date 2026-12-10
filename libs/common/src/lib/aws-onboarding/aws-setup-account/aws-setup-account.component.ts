@@ -1,12 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, inject, Output } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { SDKService, STFUtils } from '@flaps/core';
 import { PaButtonModule, PaTextFieldModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { Account, AuthTokens } from '@nuclia/core';
 import { SisToastService, SpinnerComponent } from '@nuclia/sistema';
-import { switchMap, take, tap } from 'rxjs';
+import { switchMap, take } from 'rxjs';
 import { AwsOnboardingPayload, Step1Component } from '../../onboarding';
 
 interface SetupAccountPayload {
@@ -34,8 +33,6 @@ export class AwsSetupAccountComponent {
   // pa-select should be rendered once translations are ready, otherwise the selected value is hidden
   translationsReady = this.translate.get('any');
 
-  @Output() next = new EventEmitter<Account>();
-
   submit(data: AwsOnboardingPayload, firstAttempt = true) {
     this.creatingAccount = true;
     this.cdr.markForCheck();
@@ -56,8 +53,16 @@ export class AwsSetupAccountComponent {
         }),
       )
       .subscribe({
-        next: (account) => {
-          this.next.emit(account);
+        next: (result) => {
+          this.sdk.nuclia.auth.redirectToOAuth(
+            {
+              aws_marketplace_ref: result.auth_ref,
+              aws_marketplace_nonce: result.nonce,
+              aws_marketplace_flow: 'setup',
+              aws_marketplace_account_id: result.account_id,
+            },
+            { prompt: 'login' },
+          );
         },
         error: (error) => {
           if (firstAttempt && error?.body?.error_code === 'AWS_MP_ACCOUNT_SLUG_ALREADY_EXISTS') {
@@ -73,10 +78,9 @@ export class AwsSetupAccountComponent {
 
   setupAccount(payload: SetupAccountPayload) {
     return this.sdk.nuclia.rest
-      .post<AuthTokens & { account_id: string }>(`/marketplace/aws/setup_account`, payload)
-      .pipe(
-        tap((result) => this.sdk.nuclia.auth.authenticate(result)),
-        switchMap((result) => this.sdk.setCurrentAccount(result.account_id)),
+      .post<{ auth_ref: string; nonce: string; account_id: string }>(
+        `/marketplace/aws/setup_account`,
+        payload,
       );
   }
 }

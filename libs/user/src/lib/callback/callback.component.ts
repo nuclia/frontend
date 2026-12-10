@@ -202,6 +202,16 @@ export class CallbackComponent implements OnInit {
   private authenticate(token: AuthTokens, state?: string): void {
     this.sdk.nuclia.auth.authenticate(token);
     const decodedState = state ? this.ssoService.decodeState(state) : undefined;
+    const awsMarketplaceFlow = decodedState?.['aws_marketplace_flow'];
+    if (awsMarketplaceFlow === 'setup' || awsMarketplaceFlow === 'login') {
+      const queryParams: Record<string, string> = { aws_marketplace_flow: awsMarketplaceFlow };
+      const accountId = decodedState?.['aws_marketplace_account_id'];
+      if (awsMarketplaceFlow === 'setup' && accountId) {
+        queryParams['aws_marketplace_account_id'] = accountId;
+      }
+      this.router.navigate(['/setup_account'], { queryParams });
+      return;
+    }
     const came_from = decodedState?.['came_from'];
     if (came_from && came_from !== window.location.origin && isCameFromLegit(came_from, this.config.getAPIOrigin())) {
       window.location.href = `${came_from}${window.location.pathname}?token=${token.access_token}&refresh_token=${token.refresh_token}`;

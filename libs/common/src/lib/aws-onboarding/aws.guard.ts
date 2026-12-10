@@ -1,18 +1,54 @@
 import { CanActivateFn, Router } from '@angular/router';
 import { inject } from '@angular/core';
 import { NavigationService, SDKService } from '@flaps/core';
-import { AuthTokens } from '@nuclia/core';
-import { catchError, of, switchMap } from 'rxjs';
+import { catchError, map, of, switchMap } from 'rxjs';
 
 export const awsGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
   const sdk = inject(SDKService);
   const navigation = inject(NavigationService);
 
+  const marketplaceFlow = route.queryParams['aws_marketplace_flow'];
+  if (marketplaceFlow === 'setup') {
+    const accountId = route.queryParams['aws_marketplace_account_id'];
+    if (!accountId) {
+      sdk.nuclia.auth.redirectToOAuth({ error: 'aws.invalid_customer_token' });
+      return false;
+    }
+    return sdk.nuclia.db.getAccounts().pipe(
+      switchMap((accounts) => {
+        const account = accounts.find(({ id }) => id === accountId);
+        if (!account) {
+          sdk.nuclia.auth.redirectToOAuth({ error: 'aws.invalid_customer_token' });
+          return of(false);
+        }
+        return sdk.setCurrentAccount(account.slug).pipe(map(() => true));
+      }),
+    );
+  }
+  if (marketplaceFlow === 'login') {
+    return sdk.nuclia.db.getAccounts().pipe(
+      switchMap((accounts) => {
+        if (accounts.length === 0) {
+          sdk.nuclia.auth.redirectToOAuth({ error: 'aws.invalid_customer_token' });
+          return of(false);
+        } else if (accounts.length === 1) {
+          return of(
+            navigation.resolveGuardRedirect(navigation.getAccountManageUrl(accounts[0].slug), {
+              withFromApp: true,
+            }),
+          );
+        } else {
+          return router.navigate([navigation.getAccountSelectUrl()]);
+        }
+      }),
+    );
+  }
+
   const customerToken = route.queryParams['customer_token'];
   if (customerToken) {
     return sdk.nuclia.rest
-      .post<AuthTokens>(`/marketplace/aws/login`, {
+      .post<{ auth_ref: string; nonce: string }>(`/marketplace/aws/login`, {
         customer_token: customerToken,
       })
       .pipe(
@@ -28,22 +64,15 @@ export const awsGuard: CanActivateFn = (route, state) => {
               return of(false);
             }
           } else {
-            sdk.nuclia.auth.authenticate(result);
-            return sdk.nuclia.db.getAccounts().pipe(
-              switchMap((accounts) => {
-                if (accounts.length === 0) {
-                  return of(true);
-                } else if (accounts.length === 1) {
-                  return of(
-                    navigation.resolveGuardRedirect(navigation.getAccountManageUrl(accounts[0].slug), {
-                      withFromApp: true,
-                    }),
-                  );
-                } else {
-                  return router.navigate([navigation.getAccountSelectUrl()]);
-                }
-              }),
+            sdk.nuclia.auth.redirectToOAuth(
+              {
+                aws_marketplace_ref: result.auth_ref,
+                aws_marketplace_nonce: result.nonce,
+                aws_marketplace_flow: 'login',
+              },
+              { prompt: 'login' },
             );
+            return of(false);
           }
         }),
       );

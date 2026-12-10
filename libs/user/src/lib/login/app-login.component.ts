@@ -16,9 +16,10 @@ export class AppLoginComponent implements OnInit {
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
       const isSamlIdpLogin = !!params['saml_ref'] && !!params['nonce'];
+      const isAwsMarketplaceLogin = !!params['aws_marketplace_ref'] && !!params['aws_marketplace_nonce'];
       this.sdk.nuclia.auth.redirectToOAuth(
         { ...params },
-        isSamlIdpLogin ? { prompt: 'login' } : undefined,
+        isSamlIdpLogin || isAwsMarketplaceLogin ? { prompt: 'login' } : undefined,
       );
     });
   }
