@@ -18,10 +18,10 @@ spec:
       heritage: "{{ .Release.Service }}"
   template:
     metadata:
-  {{- if hasKey .Values "annotations" }}
+      {{- with .Values.annotations }}
       annotations:
-{{ toYaml .Values.annotations | indent 8 }}
-  {{- end }}
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       name: {{ .Release.Name }}
       labels:
         app: {{ .Release.Name }}
