@@ -6,13 +6,19 @@ import { PaButtonModule, PaTextFieldModule } from '@guillotinaweb/pastanaga-angu
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Account, AuthTokens } from '@nuclia/core';
 import { SisToastService, SpinnerComponent } from '@nuclia/sistema';
-import { switchMap, take, tap } from 'rxjs';
+import { Observable, of, switchMap, take } from 'rxjs';
 import { AwsOnboardingPayload, Step1Component } from '../../onboarding';
 
 interface SetupAccountPayload {
   customer_token: string;
   account_slug?: string;
   customer_data?: AwsOnboardingPayload;
+}
+
+interface AwsMarketplaceAuthRef {
+  auth_ref: string;
+  nonce: string;
+  account_id: string;
 }
 
 @Component({
@@ -56,8 +62,20 @@ export class AwsSetupAccountComponent {
         }),
       )
       .subscribe({
-        next: (account) => {
-          this.next.emit(account);
+        next: (result) => {
+          if ('auth_ref' in result) {
+            this.sdk.nuclia.auth.redirectToOAuth(
+              {
+                aws_marketplace_ref: result.auth_ref,
+                aws_marketplace_nonce: result.nonce,
+                aws_marketplace_flow: 'setup',
+                aws_marketplace_account_id: result.account_id,
+              },
+              { prompt: 'login' },
+            );
+          } else {
+            this.next.emit(result);
+          }
         },
         error: (error) => {
           if (firstAttempt && error?.body?.error_code === 'AWS_MP_ACCOUNT_SLUG_ALREADY_EXISTS') {
@@ -71,12 +89,18 @@ export class AwsSetupAccountComponent {
       });
   }
 
-  setupAccount(payload: SetupAccountPayload) {
+  setupAccount(payload: SetupAccountPayload): Observable<AwsMarketplaceAuthRef | Account> {
     return this.sdk.nuclia.rest
-      .post<AuthTokens & { account_id: string }>(`/marketplace/aws/setup_account`, payload)
+      .post<AwsMarketplaceAuthRef | (AuthTokens & { account_id: string })>(`/marketplace/aws/setup_account`, payload)
       .pipe(
-        tap((result) => this.sdk.nuclia.auth.authenticate(result)),
-        switchMap((result) => this.sdk.setCurrentAccount(result.account_id)),
+        switchMap((result) => {
+          // Legacy accounting response, kept until every accounting deployment returns an OAuth login reference.
+          if ('access_token' in result) {
+            this.sdk.nuclia.auth.authenticate(result);
+            return this.sdk.setCurrentAccount(result.account_id);
+          }
+          return of(result);
+        }),
       );
   }
 }
