@@ -72,7 +72,11 @@ export class CallbackComponent implements OnInit {
             const awsMarketplaceFlow = res.state['aws_marketplace_flow'];
             if (awsMarketplaceFlow === 'setup' || awsMarketplaceFlow === 'login') {
               this.navigateAfterAwsMarketplaceLogin(awsMarketplaceFlow, res.state['aws_marketplace_account_id']);
-            } else if (res.state.saml_ref && successCameFrom && isCameFromLegit(successCameFrom, this.config.getAPIOrigin())) {
+            } else if (
+              res.state.saml_ref &&
+              successCameFrom &&
+              isCameFromLegit(successCameFrom, this.config.getAPIOrigin())
+            ) {
               this.authenticate(
                 {
                   access_token: this.sdk.nuclia.auth.getToken(),

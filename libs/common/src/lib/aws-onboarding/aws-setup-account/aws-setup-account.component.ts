@@ -1,17 +1,24 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, inject, Output } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { SDKService, STFUtils } from '@flaps/core';
 import { PaButtonModule, PaTextFieldModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { Account, AuthTokens } from '@nuclia/core';
 import { SisToastService, SpinnerComponent } from '@nuclia/sistema';
-import { switchMap, take } from 'rxjs';
+import { Observable, of, switchMap, take } from 'rxjs';
 import { AwsOnboardingPayload, Step1Component } from '../../onboarding';
 
 interface SetupAccountPayload {
   customer_token: string;
   account_slug?: string;
   customer_data?: AwsOnboardingPayload;
+}
+
+interface AwsMarketplaceAuthRef {
+  auth_ref: string;
+  nonce: string;
+  account_id: string;
 }
 
 @Component({
@@ -32,6 +39,8 @@ export class AwsSetupAccountComponent {
 
   // pa-select should be rendered once translations are ready, otherwise the selected value is hidden
   translationsReady = this.translate.get('any');
+
+  @Output() next = new EventEmitter<Account>();
 
   submit(data: AwsOnboardingPayload, firstAttempt = true) {
     this.creatingAccount = true;
@@ -54,15 +63,19 @@ export class AwsSetupAccountComponent {
       )
       .subscribe({
         next: (result) => {
-          this.sdk.nuclia.auth.redirectToOAuth(
-            {
-              aws_marketplace_ref: result.auth_ref,
-              aws_marketplace_nonce: result.nonce,
-              aws_marketplace_flow: 'setup',
-              aws_marketplace_account_id: result.account_id,
-            },
-            { prompt: 'login' },
-          );
+          if ('auth_ref' in result) {
+            this.sdk.nuclia.auth.redirectToOAuth(
+              {
+                aws_marketplace_ref: result.auth_ref,
+                aws_marketplace_nonce: result.nonce,
+                aws_marketplace_flow: 'setup',
+                aws_marketplace_account_id: result.account_id,
+              },
+              { prompt: 'login' },
+            );
+          } else {
+            this.next.emit(result);
+          }
         },
         error: (error) => {
           if (firstAttempt && error?.body?.error_code === 'AWS_MP_ACCOUNT_SLUG_ALREADY_EXISTS') {
@@ -76,11 +89,18 @@ export class AwsSetupAccountComponent {
       });
   }
 
-  setupAccount(payload: SetupAccountPayload) {
+  setupAccount(payload: SetupAccountPayload): Observable<AwsMarketplaceAuthRef | Account> {
     return this.sdk.nuclia.rest
-      .post<{ auth_ref: string; nonce: string; account_id: string }>(
-        `/marketplace/aws/setup_account`,
-        payload,
+      .post<AwsMarketplaceAuthRef | (AuthTokens & { account_id: string })>(`/marketplace/aws/setup_account`, payload)
+      .pipe(
+        switchMap((result) => {
+          // Legacy accounting response, kept until every accounting deployment returns an OAuth login reference.
+          if ('access_token' in result) {
+            this.sdk.nuclia.auth.authenticate(result);
+            return this.sdk.setCurrentAccount(result.account_id);
+          }
+          return of(result);
+        }),
       );
   }
 }

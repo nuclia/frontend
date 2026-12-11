@@ -1,7 +1,7 @@
 <nus-user-container>
   @switch (step) {
     @case (-1) {
-      <app-aws-setup-account></app-aws-setup-account>
+      <app-aws-setup-account (next)="goToBudget()"></app-aws-setup-account>
     }
     @case (1) {
       <app-step1-budget (next)="setupBudget($event)"></app-step1-budget>

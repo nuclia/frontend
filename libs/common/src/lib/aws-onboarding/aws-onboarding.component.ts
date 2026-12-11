@@ -1,11 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  OnInit,
-  ViewEncapsulation,
-} from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AccountBudget, BillingService, NavigationService, SDKService, STFUtils } from '@flaps/core';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -67,6 +61,11 @@ export class AwsOnboardingComponent implements OnInit {
     if (this.step > 1) {
       this.step = this.step - 1;
     }
+  }
+
+  goToBudget() {
+    this.step = 1;
+    this.cdr.markForCheck();
   }
 
   setupBudget(data: Partial<AccountBudget>) {
