@@ -69,7 +69,10 @@ export class CallbackComponent implements OnInit {
         next: (res) => {
           if (res.success) {
             const successCameFrom = res.state.came_from;
-            if (res.state.saml_ref && successCameFrom && isCameFromLegit(successCameFrom, this.config.getAPIOrigin())) {
+            const awsMarketplaceFlow = res.state['aws_marketplace_flow'];
+            if (awsMarketplaceFlow === 'setup' || awsMarketplaceFlow === 'login') {
+              this.navigateAfterAwsMarketplaceLogin(awsMarketplaceFlow, res.state['aws_marketplace_account_id']);
+            } else if (res.state.saml_ref && successCameFrom && isCameFromLegit(successCameFrom, this.config.getAPIOrigin())) {
               this.authenticate(
                 {
                   access_token: this.sdk.nuclia.auth.getToken(),
@@ -202,22 +205,20 @@ export class CallbackComponent implements OnInit {
   private authenticate(token: AuthTokens, state?: string): void {
     this.sdk.nuclia.auth.authenticate(token);
     const decodedState = state ? this.ssoService.decodeState(state) : undefined;
-    const awsMarketplaceFlow = decodedState?.['aws_marketplace_flow'];
-    if (awsMarketplaceFlow === 'setup' || awsMarketplaceFlow === 'login') {
-      const queryParams: Record<string, string> = { aws_marketplace_flow: awsMarketplaceFlow };
-      const accountId = decodedState?.['aws_marketplace_account_id'];
-      if (awsMarketplaceFlow === 'setup' && accountId) {
-        queryParams['aws_marketplace_account_id'] = accountId;
-      }
-      this.router.navigate(['/setup_account'], { queryParams });
-      return;
-    }
     const came_from = decodedState?.['came_from'];
     if (came_from && came_from !== window.location.origin && isCameFromLegit(came_from, this.config.getAPIOrigin())) {
       window.location.href = `${came_from}${window.location.pathname}?token=${token.access_token}&refresh_token=${token.refresh_token}`;
     } else {
       this.navigateAfterLogin(decodedState?.['redirect_after_eula']);
     }
+  }
+
+  private navigateAfterAwsMarketplaceLogin(flow: 'setup' | 'login', accountId?: string): void {
+    const queryParams: Record<string, string> = { aws_marketplace_flow: flow };
+    if (flow === 'setup' && accountId) {
+      queryParams['aws_marketplace_account_id'] = accountId;
+    }
+    this.router.navigate(['/setup_account'], { queryParams });
   }
 
   private decodeCameFrom(state: string): string | undefined {

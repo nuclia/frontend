@@ -189,6 +189,41 @@ describe('CallbackComponent', () => {
     );
   });
 
+  it('should resume the AWS Marketplace setup flow after the OAuth flow', async () => {
+    snapshotQueryParams = { code: 'code-1', state: 'aws-state' };
+    sdk.nuclia.auth.processAuthorizationResponse.mockReturnValue(
+      of({
+        success: true,
+        state: {
+          aws_marketplace_flow: 'setup',
+          aws_marketplace_account_id: 'account-1',
+          came_from: window.location.origin,
+        },
+      }),
+    );
+    await createComponent();
+
+    component.ngOnInit();
+
+    expect(router.navigate).toHaveBeenCalledWith(['/setup_account'], {
+      queryParams: { aws_marketplace_flow: 'setup', aws_marketplace_account_id: 'account-1' },
+    });
+  });
+
+  it('should resume the AWS Marketplace login flow after the OAuth flow', async () => {
+    snapshotQueryParams = { code: 'code-1', state: 'aws-state' };
+    sdk.nuclia.auth.processAuthorizationResponse.mockReturnValue(
+      of({ success: true, state: { aws_marketplace_flow: 'login', came_from: window.location.origin } }),
+    );
+    await createComponent();
+
+    component.ngOnInit();
+
+    expect(router.navigate).toHaveBeenCalledWith(['/setup_account'], {
+      queryParams: { aws_marketplace_flow: 'login' },
+    });
+  });
+
   it('should handle failed processAuthorizationResponse result', async () => {
     snapshotQueryParams = { code: 'code-1', state: 'state-1' };
     sdk.nuclia.auth.processAuthorizationResponse.mockReturnValue(of({ success: false, state: {} }));
