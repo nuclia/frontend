@@ -14,8 +14,13 @@ export const authGuard = (route: ActivatedRouteSnapshot, state: RouterStateSnaps
     authService.setSignUpToken(signup_token);
   }
   const isSamlIdpLogin = params.has('saml_ref') && params.has('nonce');
+  const isAwsMarketplaceLogin = params.has('aws_marketplace_ref') && params.has('aws_marketplace_nonce');
   const routeHasMagicToken = params.has('token') && !params.has('signup_token');
-  if ((localStorage.getItem(LOCALSTORAGE_AUTH_KEY) || routeHasMagicToken) && !isSamlIdpLogin) {
+  if (
+    (localStorage.getItem(LOCALSTORAGE_AUTH_KEY) || routeHasMagicToken) &&
+    !isSamlIdpLogin &&
+    !isAwsMarketplaceLogin
+  ) {
     return true;
   }
 

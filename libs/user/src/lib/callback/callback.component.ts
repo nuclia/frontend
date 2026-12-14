@@ -69,7 +69,14 @@ export class CallbackComponent implements OnInit {
         next: (res) => {
           if (res.success) {
             const successCameFrom = res.state.came_from;
-            if (res.state.saml_ref && successCameFrom && isCameFromLegit(successCameFrom, this.config.getAPIOrigin())) {
+            const awsMarketplaceFlow = res.state['aws_marketplace_flow'];
+            if (awsMarketplaceFlow === 'setup' || awsMarketplaceFlow === 'login') {
+              this.navigateAfterAwsMarketplaceLogin(awsMarketplaceFlow, res.state['aws_marketplace_account_id']);
+            } else if (
+              res.state.saml_ref &&
+              successCameFrom &&
+              isCameFromLegit(successCameFrom, this.config.getAPIOrigin())
+            ) {
               this.authenticate(
                 {
                   access_token: this.sdk.nuclia.auth.getToken(),
@@ -208,6 +215,14 @@ export class CallbackComponent implements OnInit {
     } else {
       this.navigateAfterLogin(decodedState?.['redirect_after_eula']);
     }
+  }
+
+  private navigateAfterAwsMarketplaceLogin(flow: 'setup' | 'login', accountId?: string): void {
+    const queryParams: Record<string, string> = { aws_marketplace_flow: flow };
+    if (flow === 'setup' && accountId) {
+      queryParams['aws_marketplace_account_id'] = accountId;
+    }
+    this.router.navigate(['/setup_account'], { queryParams });
   }
 
   private decodeCameFrom(state: string): string | undefined {

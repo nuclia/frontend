@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { AccountBudget, BillingService, NavigationService, SDKService, STFUtils } from '@flaps/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { KnowledgeBoxCreation, LearningConfigurations } from '@nuclia/core';
@@ -31,7 +32,7 @@ import { Step1BudgetComponent } from './step1-budget/step1-budget.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
-export class AwsOnboardingComponent {
+export class AwsOnboardingComponent implements OnInit {
   step = -1;
 
   account = this.sdk.currentAccount;
@@ -47,7 +48,14 @@ export class AwsOnboardingComponent {
     private toast: SisToastService,
     private navigation: NavigationService,
     private onboardingService: OnboardingService,
+    private route: ActivatedRoute,
   ) {}
+
+  ngOnInit() {
+    if (this.route.snapshot.queryParamMap.get('aws_marketplace_flow') === 'setup') {
+      this.step = 1;
+    }
+  }
 
   goBack() {
     if (this.step > 1) {
