@@ -291,7 +291,7 @@ export class AccountService {
     provider: SubscriptionProvider,
     free_tokens_per_billing_cycle: number,
   ): Observable<void> {
-    let providerStr = '';
+    let providerStr;
     if (provider === 'STRIPE') {
       providerStr = 'stripe';
     } else if (provider === 'AWS_MARKETPLACE') {

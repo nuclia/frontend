@@ -68,7 +68,7 @@ export class SearchRequestModalComponent {
     }
     const { query, filters, ...others } = params;
     const otherParams = Object.entries(others).reduce((acc, [key, value]) => {
-      let str = '';
+      let str: string;
       if (typeof value === 'boolean') {
         str = value ? 'True' : 'False';
       } else {
