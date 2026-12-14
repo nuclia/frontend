@@ -22,10 +22,10 @@ spec:
   template:
     metadata:
       name: "{{ .Release.Name }}"
-  {{- if hasKey .Values "annotations" }}
+      {{- with .Values.annotations }}
       annotations:
-{{ toYaml .Values.annotations | indent 8 }}
-  {{- end }}
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       labels:
         app: "{{ .Chart.Name }}"
         version: "{{ .Values.hash }}"
