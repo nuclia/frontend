@@ -175,7 +175,7 @@ export class UploadFilesComponent {
         // Dropped files don't have webkitRelativePath property
         const relativePath = 'relativePath' in file ? (file as DroppedFile).relativePath : file.webkitRelativePath;
         const parts = relativePath.split('/');
-        let classifications: Classification[] = [];
+        let classifications: Classification[];
         if (parts.length <= 1) {
           return file;
         } else if (parts.length === 2) {

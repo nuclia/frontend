@@ -51,7 +51,7 @@ export class NucliadbSourceComponent extends SourceFormDirective {
   }
 
   override mapFormToValue(formValue: { filter_expression: string }) {
-    let json: FilterExpression | undefined = {};
+    let json: FilterExpression | undefined;
     try {
       json = JSON.parse(formValue.filter_expression || '{}');
     } catch (e) {
