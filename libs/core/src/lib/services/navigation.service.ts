@@ -6,6 +6,7 @@ import {
   AccountEntryContextService,
   AccountEntryOriginClient,
   AuthService,
+  OAuthService,
   SDKService,
   StaticEnvironmentConfiguration,
 } from '@flaps/core';
@@ -42,6 +43,7 @@ export class NavigationService {
   constructor(
     private router: Router,
     private authService: AuthService,
+    private oAuthService: OAuthService,
     private sdk: SDKService,
     private entryContext: AccountEntryContextService,
     private backendConfig: BackendConfigurationService,
@@ -89,6 +91,13 @@ export class NavigationService {
     map(([account, kb]) => this.getKbUrl(account.slug, kb.slug)),
   );
   isOnKbHome$ = combineLatest([this.currentUrl$, this.kbUrl]).pipe(map(([url, kbUrl]) => url === kbUrl));
+
+  isPDP =
+    this.environment.client === 'auth'
+      ? this.oAuthService.cameFrom.pipe(map((cameFrom) => cameFrom?.includes('https://platform')))
+      : this.environment.client === 'admin'
+        ? of(this.entryContext.get()?.originClient === 'platform')
+        : of(false);
 
   inAragSpace(path: string): boolean {
     return IN_ARAG.test(path);

@@ -62,7 +62,7 @@
           name="validation_token"
           [value]="recaptchaToken" />
         <div class="login_policy body-xs">
-          <span [innerHTML]="'user.consent' | translate: { name: (brandName | async) || '' }"></span>
+          <span [innerHTML]="'user.consent' | translate: { name: brandName || '' }"></span>
         </div>
         <div class="login_submit">
           <pa-button

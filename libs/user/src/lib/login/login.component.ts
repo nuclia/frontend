@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, ElementRef, signal, ViewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  computed,
+  ElementRef,
+  signal,
+  ViewChild,
+} from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, combineLatest, distinctUntilChanged, map, of, switchMap } from 'rxjs';
@@ -6,9 +14,9 @@ import { catchError, combineLatest, distinctUntilChanged, map, of, switchMap } f
 import { AsyncPipe } from '@angular/common';
 import {
   BackendConfigurationService,
-  BrandService,
   FeaturesService,
   LowerCaseInputDirective,
+  NavigationService,
   OAuthLoginData,
   OAuthService,
   SAMLService,
@@ -95,17 +103,13 @@ export class LoginComponent {
     }),
     map((result) => (result ? this.samlService.ssoUrl(result.token, this.loginChallenge) : undefined)),
   );
-  isPDP = this.brandService.isPDP;
-  brandName = this.brandService.brandName;
+  isPDP = this.navigation.isPDP;
+  brandName = this.backendConfig.getBrandName();
 
-  signUpUrl = combineLatest([
-    this.featuresService.unstable.progressComSignup,
-    this.brandService.signUpUrl,
-    this.route.queryParams,
-  ]).pipe(
-    map(([hasProgressComSignup, signUpUrl]) => {
+  signUpUrl = combineLatest([this.featuresService.unstable.progressComSignup, this.route.queryParams]).pipe(
+    map(([hasProgressComSignup]) => {
       if (hasProgressComSignup) {
-        return signUpUrl;
+        return 'https://www.progress.com/agentic-rag/free-trial-sign-up';
       } else {
         const loginData: OAuthLoginData | null = this.route.snapshot.data['loginData'];
         return `${loginData?.came_from || this.oAuthService.getCameFrom()}/user/signup`;
@@ -121,8 +125,9 @@ export class LoginComponent {
     public config: BackendConfigurationService,
     private samlService: SAMLService,
     private featuresService: FeaturesService,
-    private brandService: BrandService,
+    private backendConfig: BackendConfigurationService,
     private cdr: ChangeDetectorRef,
+    private navigation: NavigationService,
   ) {
     if (this.config.useRemoteLogin()) {
       this.remoteLogin();

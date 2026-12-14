@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
-import { BackendConfigurationService, BrandService, OAuthService } from '@flaps/core';
-import { of } from 'rxjs';
+import { BackendConfigurationService, OAuthService } from '@flaps/core';
 import { ConsentComponent } from './consent.component';
 
 describe('ConsentComponent', () => {
@@ -32,10 +31,10 @@ describe('ConsentComponent', () => {
           },
         },
         {
-          provide: BrandService,
+          provide: BackendConfigurationService,
           useValue: {
-            logoPath: of('logo.svg'),
-            brandName: of('Data Platform'),
+            getLogoPath: () => 'logo.svg',
+            getBrandName: () => 'Data Platform',
           },
         },
       ],

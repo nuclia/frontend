@@ -6,7 +6,6 @@ import {
   AccountVerificationService,
   BackendConfigurationService,
   BillingService,
-  BrandService,
   FeaturesService,
   NavigationService,
   NotificationService,
@@ -63,7 +62,6 @@ export class UserMenuComponent implements OnInit {
   private readonly notificationService = inject(NotificationService);
   private readonly translate = inject(TranslateService);
   private readonly accountService = inject(AccountService);
-  private readonly brandService = inject(BrandService);
 
   @Input() set userInfo(userInfo: Welcome | undefined | null) {
     if (userInfo) {
@@ -150,7 +148,7 @@ export class UserMenuComponent implements OnInit {
   );
 
   private readonly isSubscribedToStripe = this.billing.isSubscribedToStripe;
-  private readonly isPDP = this.brandService.isPDP.pipe(map((isPDP) => !!isPDP));
+  private readonly isPDP = this.navigation.isPDP.pipe(map((isPDP) => !!isPDP));
 
   readonly sections: MenuSection[] = [
     // ── Account ────────────────────────────────────────────────────────────
