@@ -1,7 +1,14 @@
 import { ChangeDetectionStrategy, Component, DOCUMENT, inject, OnInit, signal } from '@angular/core';
 
 import { ActivatedRoute, Router } from '@angular/router';
-import { BackendConfigurationService, SAMLService, SDKService, SsoService } from '@flaps/core';
+import {
+  BackendConfigurationService,
+  cutTrailingSlash,
+  getAppBaseUrl,
+  SAMLService,
+  SDKService,
+  SsoService,
+} from '@flaps/core';
 import { TranslateService } from '@ngx-translate/core';
 import { AuthTokens } from '@nuclia/core';
 import { SisToastService } from '@nuclia/sistema';
@@ -86,7 +93,7 @@ export class CallbackComponent implements OnInit {
               );
             } else if (
               successCameFrom &&
-              successCameFrom !== window.location.origin &&
+              !this.isCurrentApp(successCameFrom) &&
               isCameFromLegit(successCameFrom, this.config.getAPIOrigin())
             ) {
               window.location.href = successCameFrom;
@@ -210,7 +217,7 @@ export class CallbackComponent implements OnInit {
     this.sdk.nuclia.auth.authenticate(token);
     const decodedState = state ? this.ssoService.decodeState(state) : undefined;
     const came_from = decodedState?.['came_from'];
-    if (came_from && came_from !== window.location.origin && isCameFromLegit(came_from, this.config.getAPIOrigin())) {
+    if (came_from && !this.isCurrentApp(came_from) && isCameFromLegit(came_from, this.config.getAPIOrigin())) {
       window.location.href = `${came_from}${window.location.pathname}?token=${token.access_token}&refresh_token=${token.refresh_token}`;
     } else {
       this.navigateAfterLogin(decodedState?.['redirect_after_eula']);
@@ -223,6 +230,11 @@ export class CallbackComponent implements OnInit {
       queryParams['aws_marketplace_account_id'] = accountId;
     }
     this.router.navigate(['/setup_account'], { queryParams });
+  }
+
+  // Several apps can share an origin (platform and admin under /admin), so compare origin + base path.
+  private isCurrentApp(cameFrom: string): boolean {
+    return cutTrailingSlash(cameFrom) === getAppBaseUrl();
   }
 
   private decodeCameFrom(state: string): string | undefined {

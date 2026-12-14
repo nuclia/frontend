@@ -4,22 +4,22 @@ describe('getSafeRedirectOrigin', () => {
   const apiOrigin = 'https://accounts.stashify.cloud';
 
   it('returns the origin when the url is a subdomain of the same main domain', () => {
-    expect(getSafeRedirectOrigin('https://admin.stashify.cloud/at/my-account', apiOrigin)).toBe(
-      'https://admin.stashify.cloud',
+    expect(getSafeRedirectOrigin('https://platform.stashify.cloud/admin/at/my-account', apiOrigin)).toBe(
+      'https://platform.stashify.cloud',
     );
   });
 
   it('returns the origin for a multi-label main domain, matching same-suffix subdomains', () => {
     expect(
       getSafeRedirectOrigin(
-        'https://admin.gcp-global-dev-1.nuclia.io/at/my-account',
+        'https://platform.gcp-global-dev-1.nuclia.io/admin/at/my-account',
         'https://accounts.gcp-global-dev-1.nuclia.io',
       ),
-    ).toBe('https://admin.gcp-global-dev-1.nuclia.io');
+    ).toBe('https://platform.gcp-global-dev-1.nuclia.io');
   });
 
   it('rejects a different main domain', () => {
-    expect(getSafeRedirectOrigin('https://admin.evil.com/at/my-account', apiOrigin)).toBeNull();
+    expect(getSafeRedirectOrigin('https://platform.evil.com/admin/at/my-account', apiOrigin)).toBeNull();
   });
 
   it('rejects a lookalike domain that only shares a suffix substring', () => {
@@ -31,7 +31,7 @@ describe('getSafeRedirectOrigin', () => {
   });
 
   it('rejects http (non-localhost)', () => {
-    expect(getSafeRedirectOrigin('http://admin.stashify.cloud/at/my-account', apiOrigin)).toBeNull();
+    expect(getSafeRedirectOrigin('http://platform.stashify.cloud/admin/at/my-account', apiOrigin)).toBeNull();
   });
 
   it('allows http://localhost for local dev, regardless of apiOrigin', () => {

@@ -1,7 +1,7 @@
 import { AsyncPipe, KeyValuePipe } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LowerCaseInputDirective, NavigationService, SDKService } from '@flaps/core';
+import { getAppBaseUrl, LowerCaseInputDirective, NavigationService, SDKService } from '@flaps/core';
 import {
   PaButtonModule,
   PaDropdownModule,
@@ -113,7 +113,7 @@ export class AccountUsersComponent implements OnDestroy, OnInit {
   }
 
   addUser() {
-    const data: InviteAccountUserPayload = this.form.getRawValue();
+    const data: InviteAccountUserPayload = { ...this.form.getRawValue(), came_from: getAppBaseUrl() };
     this.sdk.nuclia.db.inviteToAccount(this.account!.slug, data).subscribe(() => {
       this.toaster.success(this.translate.instant('account.invited_user', { user: this.email }));
       this.form.patchValue({ email: '', role: 'AMEMBER' });

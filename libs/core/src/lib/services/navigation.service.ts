@@ -24,9 +24,10 @@ import {
   take,
 } from 'rxjs';
 import { BackendConfigurationService } from '../config/backend-config.service';
-import { isAbsoluteUrl } from '../utils';
+import { cutTrailingSlash, isAbsoluteUrl } from '../utils';
 
 const IN_ARAG = /at\/[^/]+\/[^/]+\/arag/;
+const ADMIN_BASE_PATH = '/admin';
 
 @Injectable({
   providedIn: 'root',
@@ -183,8 +184,8 @@ export class NavigationService {
 
   getAdminOrigin(): string {
     // backendConfig.getAdminOrigin() is for local testing only
-    const adminOrigin = this.backendConfig.getAdminOrigin() || this.sdk.getOriginForApp('admin');
-    return adminOrigin;
+    const adminOrigin = this.backendConfig.getAdminOrigin();
+    return adminOrigin ? cutTrailingSlash(adminOrigin) : `${this.sdk.getOriginForApp('platform')}${ADMIN_BASE_PATH}`;
   }
 
   /** Navigates to `url`, which may be same-origin (internal route) or cross-origin (a real

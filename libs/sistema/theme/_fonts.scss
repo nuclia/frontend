@@ -1,8 +1,9 @@
 @forward './fonts/source-code-pro';
+@use './fonts/source-code-pro' as *;
 
 @font-face {
   font-family: 'Progress UI';
-  src: url('/assets/fonts/progress-ui/ProgressUIBeta_v1-Light.woff2') format('woff2');
+  src: url($font-path + '/progress-ui/ProgressUIBeta_v1-Light.woff2') format('woff2');
   font-style: normal;
   font-weight: 300;
   font-display: swap;
@@ -10,7 +11,7 @@
 
 @font-face {
   font-family: 'Progress UI';
-  src: url('/assets/fonts/progress-ui/ProgressUIBeta_v1-Regular.woff2') format('woff2');
+  src: url($font-path + '/progress-ui/ProgressUIBeta_v1-Regular.woff2') format('woff2');
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -18,7 +19,7 @@
 
 @font-face {
   font-family: 'Progress UI';
-  src: url('/assets/fonts/progress-ui/ProgressUIBeta_v1-Medium.woff2') format('woff2');
+  src: url($font-path + '/progress-ui/ProgressUIBeta_v1-Medium.woff2') format('woff2');
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -26,7 +27,7 @@
 
 @font-face {
   font-family: 'Progress UI';
-  src: url('/assets/fonts/progress-ui/ProgressUIBeta_v1-Bold.woff2') format('woff2');
+  src: url($font-path + '/progress-ui/ProgressUIBeta_v1-Bold.woff2') format('woff2');
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -34,7 +35,7 @@
 
 @font-face {
   font-family: 'Progress UI';
-  src: url('/assets/fonts/progress-ui/ProgressUIBeta_v1-ExtraBold.woff2') format('woff2');
+  src: url($font-path + '/progress-ui/ProgressUIBeta_v1-ExtraBold.woff2') format('woff2');
   font-style: normal;
   font-weight: 800;
   font-display: swap;

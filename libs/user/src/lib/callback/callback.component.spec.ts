@@ -173,6 +173,52 @@ describe('CallbackComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/']);
   });
 
+  describe('when the app shares its origin with another app under a base path', () => {
+    const originalLocation = window.location;
+    let location: { href: string };
+
+    beforeEach(() => {
+      location = { href: 'https://platform.progress.cloud/admin/user/callback' };
+      Object.defineProperty(window, 'location', { configurable: true, value: location });
+      const base = document.createElement('base');
+      base.setAttribute('href', 'https://platform.progress.cloud/admin/');
+      document.head.appendChild(base);
+      snapshotQueryParams = { code: 'code-1', state: 'state-1' };
+    });
+
+    afterEach(() => {
+      Object.defineProperty(window, 'location', { configurable: true, value: originalLocation });
+      document.head.querySelector('base')?.remove();
+    });
+
+    it('should stay in the app when came_from is its own base URL', async () => {
+      sdk.nuclia.auth.processAuthorizationResponse.mockReturnValue(
+        of({
+          success: true,
+          state: { came_from: 'https://platform.progress.cloud/admin', redirect_after_eula: 'platform' },
+        }),
+      );
+      await createComponent();
+
+      component.ngOnInit();
+
+      expect(router.navigate).toHaveBeenCalledWith(['/eula'], { queryParams: { redirect_after_eula: 'platform' } });
+      expect(location.href).toBe('https://platform.progress.cloud/admin/user/callback');
+    });
+
+    it('should leave the app when came_from is the bare origin, which belongs to the other app', async () => {
+      sdk.nuclia.auth.processAuthorizationResponse.mockReturnValue(
+        of({ success: true, state: { came_from: 'https://platform.progress.cloud' } }),
+      );
+      await createComponent();
+
+      component.ngOnInit();
+
+      expect(router.navigate).not.toHaveBeenCalled();
+      expect(location.href).toBe('https://platform.progress.cloud');
+    });
+  });
+
   it('should forward tokens to the target app after the SAML OAuth flow', async () => {
     snapshotQueryParams = { code: 'code-1', state: 'saml-oauth-state' };
     sdk.nuclia.auth.processAuthorizationResponse.mockReturnValue(

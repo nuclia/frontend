@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { SDKService } from '@flaps/core';
+import { getAppBaseUrl, SDKService } from '@flaps/core';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,7 +22,7 @@ export class SetAccessMethodComponent implements OnInit {
     };
     if (requireEula) {
       // Send the user to admin app to accept the EULA before redirecting to the corresponding app
-      params['came_from'] = window.location.origin;
+      params['came_from'] = getAppBaseUrl();
       params['redirect_after_eula'] = redirectAfterEula;
     } else if (cameFrom) {
       params['came_from'] = cameFrom;
