@@ -97,7 +97,9 @@ export class OnboardingService {
   getSignUpData(): Observable<SignUpInfo | null> {
     const signupToken = this.authService.getSignUpToken();
     if (signupToken) {
-      return this.sdk.nuclia.db.getSignupInfo(signupToken || '').pipe(
+      // Single use: the signup info is kept in memory from here on.
+      this.authService.removeSignUpToken();
+      return this.sdk.nuclia.db.getSignupInfo(signupToken).pipe(
         catchError((error) => {
           return of(null);
         }),

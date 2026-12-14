@@ -93,6 +93,29 @@ describe('Authentication', () => {
       expect(localStorage.getItem('JWT_ID_TOKEN_KEY')).toBeNull();
     });
 
+    it('should remove pending OAuth flow values and call onLogout on logout', () => {
+      const onLogout = vi.fn(() => {
+        throw new Error('app cleanup failed');
+      });
+      auth = new Authentication(createNuclia({ options: { onLogout } }));
+      localStorage.setItem('oauth_state', 'state');
+      localStorage.setItem('oauth_nonce', 'nonce');
+      localStorage.setItem('code_verifier', 'verifier');
+      localStorage.setItem(LOCALSTORAGE_AUTH_KEY, 'token');
+
+      try {
+        auth.logout();
+      } catch {
+        // jsdom can throw on real navigation APIs
+      }
+
+      expect(onLogout).toHaveBeenCalledTimes(1);
+      expect(localStorage.getItem('oauth_state')).toBeNull();
+      expect(localStorage.getItem('oauth_nonce')).toBeNull();
+      expect(localStorage.getItem('code_verifier')).toBeNull();
+      expect(localStorage.getItem(LOCALSTORAGE_AUTH_KEY)).toBeNull();
+    });
+
     it('should return token and refresh token', () => {
       localStorage.setItem(LOCALSTORAGE_AUTH_KEY, 'token');
       localStorage.setItem(LOCALSTORAGE_REFRESH_KEY, 'refresh');

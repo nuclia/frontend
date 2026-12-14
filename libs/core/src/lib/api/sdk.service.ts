@@ -30,6 +30,7 @@ import {
 } from 'rxjs';
 import { take } from 'rxjs/operators';
 import { BackendConfigurationService } from '../config';
+import { clearBrowserSessionData } from '../auth/auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class SDKService {
@@ -37,6 +38,7 @@ export class SDKService {
     backend: this.config.getAPIURL(),
     client: this.config.staticConf.client,
     oauth: this.config.getOAuthSettings(),
+    onLogout: clearBrowserSessionData,
   });
 
   private _account = new BehaviorSubject<Account | null>(null);

@@ -1,3 +1,10 @@
+# 1.34.2 (2026-12-14)
+
+### Improvements
+
+- `auth.logout()` also removes pending OAuth flow values (`oauth_state`, `oauth_nonce`, `code_verifier`)
+- New `onLogout` option, called by `auth.logout()` to clear application data stored in the browser
+
 # 1.34.1 (2026-11-30)
 
 ### Improvements
