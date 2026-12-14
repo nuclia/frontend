@@ -139,7 +139,7 @@ export class Authentication implements IAuthentication {
     }
     // Always include came_from in the state for OAuth flow
     if (!queryParams['came_from']) {
-      queryParams['came_from'] = window.location.origin;
+      queryParams['came_from'] = this.getAppBaseUri();
     }
     const stateToken = btoa(JSON.stringify(queryParams));
     const nonceToken = this.generateSecureToken(32);
@@ -230,6 +230,10 @@ export class Authentication implements IAuthentication {
 
   private getCallbackUri(): string {
     return `${window.location.origin}${this.getBasePath()}user/callback`;
+  }
+
+  private getAppBaseUri(): string {
+    return this.getAppRootUri().replace(/\/$/, '');
   }
 
   private getAppRootUri(): string {

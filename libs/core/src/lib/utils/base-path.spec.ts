@@ -1,4 +1,12 @@
-import { getAppBaseUrl, getPathWithoutBase } from './base-path';
+import { cutTrailingSlash, getAppBaseUrl, getPathWithoutBase } from './base-path';
+
+describe('cutTrailingSlash', () => {
+  it('removes every trailing slash and nothing else', () => {
+    expect(cutTrailingSlash('https://platform.stashify.cloud/admin/')).toBe('https://platform.stashify.cloud/admin');
+    expect(cutTrailingSlash('https://platform.stashify.cloud/admin///')).toBe('https://platform.stashify.cloud/admin');
+    expect(cutTrailingSlash('https://platform.stashify.cloud/admin')).toBe('https://platform.stashify.cloud/admin');
+  });
+});
 
 describe('getAppBaseUrl', () => {
   it('returns the bare origin with the root base', () => {

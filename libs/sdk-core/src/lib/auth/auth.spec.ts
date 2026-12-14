@@ -205,6 +205,15 @@ describe('Authentication', () => {
       expect(auth['getAppRootUri']()).toBe(window.location.origin);
     });
 
+    it('should identify the app by origin and base path without trailing slash', () => {
+      expect(auth['getAppBaseUri']()).toBe(window.location.origin);
+      const base = document.createElement('base');
+      base.setAttribute('href', '/admin/');
+      document.head.appendChild(base);
+      expect(auth['getAppBaseUri']()).toBe(`${window.location.origin}/admin`);
+      base.remove();
+    });
+
     describe('with a base href', () => {
       afterEach(() => {
         document.head.querySelector('base')?.remove();
