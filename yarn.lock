@@ -8838,17 +8838,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sveltejs/vite-plugin-svelte@npm:^7.3.2":
-  version: 7.3.2
-  resolution: "@sveltejs/vite-plugin-svelte@npm:7.3.2"
+"@sveltejs/vite-plugin-svelte@npm:^7.3.3":
+  version: 7.3.3
+  resolution: "@sveltejs/vite-plugin-svelte@npm:7.3.3"
   dependencies:
-    deepmerge: "npm:^4.3.1"
     obug: "npm:^3.0.0"
     vitefu: "npm:^1.1.2"
   peerDependencies:
     svelte: ^5.46.4
     vite: ^8.0.0-beta.7 || ^8.0.0
-  checksum: 10/28bac9f165c186b238396fe5ef2ead7b6230ace1df247cd7eb6fd04e21824bf05f4250a690c329156ffa85fbe9fa37f570f27de1f8154944bc3b886fd7a5fc82
+  checksum: 10/5736924e0257d1d1dad138cd3534269ebe5fd1de5f9846f4246c84800414b8dd5195858c77cfd3739509b9c0221937b4ef9bd373200ba37f004c1a1c8b5f5dbe
   languageName: node
   linkType: hard
 
@@ -19794,7 +19793,7 @@ __metadata:
     "@storybook/angular-vite": "npm:10.6.7"
     "@sveltejs/adapter-auto": "npm:^7.0.1"
     "@sveltejs/package": "npm:^2.0.0"
-    "@sveltejs/vite-plugin-svelte": "npm:^7.3.2"
+    "@sveltejs/vite-plugin-svelte": "npm:^7.3.3"
     "@swc-node/register": "npm:1.12.1"
     "@swc/cli": "npm:0.8.2"
     "@swc/core": "npm:1.16.21"
