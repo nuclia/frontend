@@ -484,7 +484,7 @@
             show={true}
             standaloneChat={true}
             fullscreen={false}
-            height={'auto'}
+            height="auto"
             on:close={closePanel} />
         </div>
       </div>

@@ -4,34 +4,35 @@
   }} />
 
 <script lang="ts">
-  import { AnswerOperation, Nuclia, type NucliaOptions } from '@nuclia/core';
+  import type { NucliaOptions } from '@nuclia/core';
+  import { AnswerOperation, Nuclia } from '@nuclia/core';
   import { BehaviorSubject, filter, firstValueFrom, switchMap, take, tap } from 'rxjs';
   import { onMount } from 'svelte';
   import { Button, Icon, LoadingDots } from '../../common';
   import globalCss from '../../common/global.css?inline';
   import { ChatInput } from '../../components';
+  import AragAnswer from '../../components/arag-answer/AragAnswer.svelte';
   import {
+    _,
+    addAnswerChunk,
     addAragAnswer,
-    getCurrentEntry,
+    aragAnswerState,
     getApiErrors,
+    getCurrentEntry,
+    getHistoryEntries,
     isEmptySearchQuery,
     loadFonts,
     loadSvgSprite,
     resetNuclia,
+    resetState,
     searchQuery,
     setAragError,
     setAragQuestion,
     setLang,
     triggerSearch,
-    aragAnswerState,
-    resetState,
-    _,
     widgetFeatures,
     widgetViewerEnabled,
-    addAnswerChunk,
-    getHistoryEntries,
   } from '../../core';
-  import AragAnswer from '../../components/arag-answer/AragAnswer.svelte';
 
   const _ready = new BehaviorSubject(false);
   const ready = _ready.asObservable().pipe(filter((r) => r));
