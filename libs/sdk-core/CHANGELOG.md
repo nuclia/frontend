@@ -1,3 +1,9 @@
+# 1.34.3 (unreleased)
+
+### Improvements
+
+- Add methods to create and delete data projects
+
 # 1.34.2 (2026-12-14)
 
 ### Improvements

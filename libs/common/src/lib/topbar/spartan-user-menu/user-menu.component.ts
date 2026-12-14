@@ -7,6 +7,7 @@ import {
   AccountVerificationService,
   BackendConfigurationService,
   BillingService,
+  BrandService,
   FeaturesService,
   NavigationService,
   NotificationService,
@@ -72,6 +73,7 @@ export class UserMenuComponent {
   private readonly modalService = inject(SisModalService);
   private readonly accountVerification = inject(AccountVerificationService);
   private readonly translate = inject(TranslateService);
+  private readonly brandService = inject(BrandService);
 
   readonly userInfo = input<Welcome | undefined>();
   readonly openNotifications = output<void>();
@@ -96,6 +98,7 @@ export class UserMenuComponent {
   readonly isAccountManager = toSignal(this.features.isAccountManager);
   readonly isContextBoxMode = toSignal(this.navigation.contextBoxMode);
   readonly isKbAdmin = toSignal(this.features.isKbAdmin);
+  readonly isPDP = toSignal(this.brandService.isPDP);
   readonly version = this.backendConfig.getVersion();
   readonly showBillingGroup = computed(
     () => !!this.isAccountManager() && (this.isSubscribedToStripe() || this.isStripeAvailable),
@@ -204,6 +207,12 @@ export class UserMenuComponent {
       dataCy: 'open-administration',
       visible: computed(() => this.isAccountManager() && !this.isContextBoxMode()),
       items: [
+        {
+          label: 'account.data-projects',
+          dataCy: 'go-to-projects',
+          action: () => this.goTo('administration/projects'),
+          visible: this.isPDP,
+        },
         {
           label: 'account.related_kbs',
           dataCy: 'go-to-account-kbs',

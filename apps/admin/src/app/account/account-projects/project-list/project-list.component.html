@@ -1,0 +1,68 @@
+@if (isLoading()) {
+  <div class="loading-shade">
+    <nsi-spinner></nsi-spinner>
+  </div>
+}
+
+<div class="account-projects">
+  <div class="account-projects-header">
+    <h2 class="page-subtitle">
+      {{ 'account.projects.title' | translate }}
+    </h2>
+    <p class="page-description">{{ 'account.projects.description' | translate }}</p>
+  </div>
+
+  <div class="account-projects-content">
+    @if (!projects()) {
+      <nsi-skeleton height="3rem"></nsi-skeleton>
+    } @else if (projects()?.length === 0) {
+      <nsi-info-card icon="info">{{ 'account.projects.empty-list' | translate }}</nsi-info-card>
+    } @else {
+      <pa-table
+        border
+        columns="1fr 96px">
+        <pa-table-header>
+          <pa-table-cell header>{{ 'account.projects.name' | translate }}</pa-table-cell>
+          <pa-table-cell-menu header>{{ 'generic.actions' | translate }}</pa-table-cell-menu>
+        </pa-table-header>
+        @for (project of projects(); track project.project_id) {
+          <pa-table-row>
+            <pa-table-cell>
+              <a
+                class="go-to-project"
+                (click)="goToProject(project)">
+                {{ project.name }}
+              </a>
+            </pa-table-cell>
+            <pa-table-cell-menu>
+              <div>
+                <pa-button
+                  icon="more-vertical"
+                  aspect="basic"
+                  size="small"
+                  [paPopup]="menu"
+                  paTooltip="generic.actions">
+                  {{ 'generic.actions' | translate }}
+                </pa-button>
+                <pa-dropdown #menu>
+                  <pa-option
+                    icon="trash"
+                    destructive
+                    (click)="deleteProject(project)">
+                    {{ 'account.projects.delete' | translate }}
+                  </pa-option>
+                </pa-dropdown>
+              </div>
+            </pa-table-cell-menu>
+          </pa-table-row>
+        }
+      </pa-table>
+    }
+    <pa-button
+      kind="primary"
+      class="create-project-button"
+      (click)="createProject()">
+      {{ 'account.projects.create-modal.title' | translate }}
+    </pa-button>
+  </div>
+</div>

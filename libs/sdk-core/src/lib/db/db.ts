@@ -49,6 +49,7 @@ import {
   ProcessingPullResponse,
   ProcessingPushResponse,
   Project,
+  ProjectCreation,
   Projects,
   QueryInfo,
   SignUpInfo,
@@ -1108,5 +1109,23 @@ export class Db implements IDb {
       ),
       map((response) => response.flat()),
     );
+  }
+
+  /**
+   * Creates a new project
+   */
+  createProject(accountId: string, project: ProjectCreation, zoneSlug: string): Observable<Project> {
+    return this.nuclia.rest
+      .post<
+        Omit<Project, 'zone'>
+      >(`/dataplatform/${accountId}/projects`, project, undefined, undefined, undefined, zoneSlug)
+      .pipe(map((created) => ({ ...created, zone: zoneSlug })));
+  }
+
+  /**
+   * Deletes a project
+   */
+  deleteProject(accountId: string, projectId: string, zoneSlug: string): Observable<void> {
+    return this.nuclia.rest.delete(`/dataplatform/${accountId}/projects/${projectId}`, undefined, undefined, zoneSlug);
   }
 }

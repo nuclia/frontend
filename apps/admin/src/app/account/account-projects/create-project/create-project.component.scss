@@ -1,0 +1,14 @@
+@use 'apps/dashboard/src/variables' as *;
+
+.create-project-form {
+  display: flex;
+  flex-direction: column;
+  gap: rhythm(2);
+
+  label {
+    @include title-xs();
+    color: $color-neutral-regular;
+    display: block;
+    margin-bottom: rhythm(0.5);
+  }
+}

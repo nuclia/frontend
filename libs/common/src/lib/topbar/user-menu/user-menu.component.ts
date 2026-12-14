@@ -6,6 +6,7 @@ import {
   AccountVerificationService,
   BackendConfigurationService,
   BillingService,
+  BrandService,
   FeaturesService,
   NavigationService,
   NotificationService,
@@ -62,6 +63,7 @@ export class UserMenuComponent implements OnInit {
   private readonly notificationService = inject(NotificationService);
   private readonly translate = inject(TranslateService);
   private readonly accountService = inject(AccountService);
+  private readonly brandService = inject(BrandService);
 
   @Input() set userInfo(userInfo: Welcome | undefined | null) {
     if (userInfo) {
@@ -148,6 +150,7 @@ export class UserMenuComponent implements OnInit {
   );
 
   private readonly isSubscribedToStripe = this.billing.isSubscribedToStripe;
+  private readonly isPDP = this.brandService.isPDP.pipe(map((isPDP) => !!isPDP));
 
   readonly sections: MenuSection[] = [
     // ── Account ────────────────────────────────────────────────────────────
@@ -251,6 +254,13 @@ export class UserMenuComponent implements OnInit {
       visible$: this.showAdvancedAccountSections,
       prependSeparator: true,
       items: [
+        {
+          label: 'account.data-projects',
+          icon: 'database',
+          dataCy: 'go-to-projects',
+          action: () => this.go('administration/projects'),
+          visible$: this.isPDP,
+        },
         {
           label: 'account.related_kbs',
           icon: 'knowledge-box',
