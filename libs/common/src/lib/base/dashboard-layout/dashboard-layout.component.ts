@@ -6,6 +6,7 @@ import {
   PENDING_RESOURCES_LIMIT,
   ResourceHandlingBannerComponent,
   SDKService,
+  SentryService,
   UploadEventService,
   UploadService,
 } from '@flaps/core';
@@ -40,6 +41,7 @@ export class DashboardLayoutComponent {
   private modalService = inject(SisModalService);
   private sdk = inject(SDKService);
   private uploadEventService = inject(UploadEventService);
+  private sentryService = inject(SentryService);
 
   showProgress = combineLatest([this.uploadService.progress, this.uploadService.barDisabled]).pipe(
     map(([progress, disabled]) => !progress.completed && !disabled),
@@ -69,5 +71,21 @@ export class DashboardLayoutComponent {
         this.modalService.openModal(EulaModalComponent, { data: { accountSlug: account.slug }, dismissable: false });
       }
     });
+    if (
+      this.navigationService.inAdminApp &&
+      this.sentryService.canManageTracking() &&
+      !this.sentryService.isSentryTrackingDefined()
+    ) {
+      this.modalService
+        .openConfirm({
+          title: 'profile.tracking-modal.title',
+          description: 'profile.tracking-modal.description',
+          confirmLabel: 'profile.tracking-modal.enable',
+          cancelLabel: 'generic.cancel',
+        })
+        .onClose.subscribe((result) => {
+          this.sentryService.setSentryTracking(!!result);
+        });
+    }
   }
 }
