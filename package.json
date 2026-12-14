@@ -204,5 +204,5 @@
   "overrides": {
     "stylus": "0.59.0"
   },
-  "packageManager": "yarn@4.17.0"
+  "packageManager": "yarn@4.19.0"
 }
