@@ -8076,19 +8076,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rollup/plugin-terser@npm:^1.0.2":
-  version: 1.0.2
-  resolution: "@rollup/plugin-terser@npm:1.0.2"
+"@rollup/plugin-terser@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "@rollup/plugin-terser@npm:1.1.0"
   dependencies:
     serialize-javascript: "npm:^7.0.3"
     smob: "npm:^1.0.0"
     terser: "npm:^5.49.2"
   peerDependencies:
-    rollup: ^2.0.0||^3.0.0||^4.0.0
+    rollup: ^2.0.0||^3.0.0||^4.0.0||^5.0.0
   peerDependenciesMeta:
     rollup:
       optional: true
-  checksum: 10/7b26961138ba8379c7641779662cbb64e67d0a1cb4ced69ad0d82d036a6d1c85f8aa9e2424d32e9daf990188bbb6230d1e18b5022fcdcbcda0de4c1fe603c420
+  checksum: 10/5ade082ce94c07a532a4e2ccb886882cdf414f09779534a1fc9e00fbf436f7d8261f56dc393fe435b84936c94069c20a7426065935cc1786ac51b5fa9012ca9f
   languageName: node
   linkType: hard
 
@@ -19777,7 +19777,7 @@ __metadata:
     "@nx/workspace": "npm:24.1.1"
     "@rollup/plugin-inject": "npm:^5.0.5"
     "@rollup/plugin-node-resolve": "npm:16.0.3"
-    "@rollup/plugin-terser": "npm:^1.0.2"
+    "@rollup/plugin-terser": "npm:^1.1.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@schematics/angular": "npm:22.1.7"
     "@sentry/angular": "npm:11.10.0"
