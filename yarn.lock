@@ -7683,29 +7683,32 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@posthog/browser-common@npm:^0.9.5":
-  version: 0.9.5
-  resolution: "@posthog/browser-common@npm:0.9.5"
+"@posthog/browser-common@npm:^0.15.6":
+  version: 0.15.6
+  resolution: "@posthog/browser-common@npm:0.15.6"
   dependencies:
-    "@posthog/core": "npm:^1.59.1"
-    "@posthog/types": "npm:^1.416.0"
-  checksum: 10/985cc9cb8791dee74defa1db87f24e91165011c6fd1f9f5a1bb25bc897fb3496fd702e398740cc8da19fc0c4fc0c8fd1462b24bf920e38b61a25b69bab99ec2e
+    "@posthog/core": "npm:^1.71.5"
+    "@posthog/types": "npm:^1.428.1"
+    dompurify: "npm:^3.5.0"
+    fflate: "npm:^0.4.8"
+    preact: "npm:^10.29.3"
+  checksum: 10/f0712962943bdcfc2f49b36776804ce31b8a3cbf8d5dd5225b7e21f112e995cff867e0a3c9c6107da197d064d5e1d292569502a8f9cf6ff6949bd313ba4007e8
   languageName: node
   linkType: hard
 
-"@posthog/core@npm:^1.59.1":
-  version: 1.59.1
-  resolution: "@posthog/core@npm:1.59.1"
+"@posthog/core@npm:^1.71.5":
+  version: 1.71.5
+  resolution: "@posthog/core@npm:1.71.5"
   dependencies:
-    "@posthog/types": "npm:^1.416.0"
-  checksum: 10/72aded4488e24e67604679ea9e0fe4ecaa309bcffdd98a2e3c95def75b10da340f3c43646240627f7d01ab3943b020684a785bbe3c3285b334677295bf98c999
+    "@posthog/types": "npm:^1.428.1"
+  checksum: 10/b9de071d745d81fb0fc124b4f0c7597c2719344f9c72031bb83dcb03bb1d05de5372df10fa9ab9cf969c3b563266aa6dfe6a256a3db3c766f532e10f32b10d36
   languageName: node
   linkType: hard
 
-"@posthog/types@npm:^1.416.0":
-  version: 1.416.0
-  resolution: "@posthog/types@npm:1.416.0"
-  checksum: 10/c7f9e720cc016bea739004d6455a48c66dd38d70917fa7fec380f163c70d1083b407c300ca2d7fc6caa5bb5756253b31e1587a95269a0975364d006dd28ceef1
+"@posthog/types@npm:^1.428.1":
+  version: 1.428.1
+  resolution: "@posthog/types@npm:1.428.1"
+  checksum: 10/d068e78f973c2b110e7327fe3ce7f4924a416fcbfe7122ab0a7082a4404282984ab8e076a7ded2364fe6ac752e8e5fe5608aa3483961dc7de3bc26bbc578c9d5
   languageName: node
   linkType: hard
 
@@ -14433,15 +14436,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dompurify@npm:^3.4.13":
-  version: 3.4.17
-  resolution: "dompurify@npm:3.4.17"
+"dompurify@npm:^3.5.0":
+  version: 3.5.1
+  resolution: "dompurify@npm:3.5.1"
   dependencies:
     "@types/trusted-types": "npm:^2.0.7"
   dependenciesMeta:
     "@types/trusted-types":
       optional: true
-  checksum: 10/ae03c068bd351d1201a24a9667cb302c65939f45a0c357edec8b84133108e19ac74f355c2d8b0f30baadadd7f0be2db300d269aa80d3ee15872712ca9ff4e1a8
+  checksum: 10/c992394444b553fcfbb85adeca336503d62e822d64c8b5231206367b21cd8c0679fef03fa7dea3e611fb0552ccaf4d7eb3744464107f5394ce42deaa862d4f4f
   languageName: node
   linkType: hard
 
@@ -19868,7 +19871,7 @@ __metadata:
     postcss-import: "npm:17.0.1"
     postcss-preset-env: "npm:9.3.0"
     postcss-url: "npm:10.1.3"
-    posthog-js: "npm:^1.57.2"
+    posthog-js: "npm:1.457.12"
     prettier: "npm:3.8.2"
     prettier-plugin-tailwindcss: "npm:^0.8.1"
     rehype-sanitize: "npm:^6.0.0"
@@ -21746,15 +21749,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"posthog-js@npm:^1.57.2":
-  version: 1.438.12
-  resolution: "posthog-js@npm:1.438.12"
+"posthog-js@npm:1.457.12":
+  version: 1.457.12
+  resolution: "posthog-js@npm:1.457.12"
   dependencies:
-    "@posthog/browser-common": "npm:^0.9.5"
-    "@posthog/core": "npm:^1.59.1"
-    "@posthog/types": "npm:^1.416.0"
+    "@posthog/browser-common": "npm:^0.15.6"
+    "@posthog/core": "npm:^1.71.5"
+    "@posthog/types": "npm:^1.428.1"
     core-js: "npm:^3.49.0"
-    dompurify: "npm:^3.4.13"
+    dompurify: "npm:^3.5.0"
     fflate: "npm:^0.4.8"
     preact: "npm:^10.29.3"
     query-selector-shadow-dom: "npm:^1.0.1"
@@ -21768,7 +21771,7 @@ __metadata:
       optional: true
     react:
       optional: true
-  checksum: 10/505d443ee6a0b30a075d4409158edb62d89a065a4de83f85a14cc2345cf61fca55867cf686e3136df47072d91b7eced23afe631b0ee8121c0723c28143da4c2a
+  checksum: 10/49b2ca8d1115209e0d3918377b1772eda07e14a4d74e643b2355a756f17feda1280f88069bf80c2a793778985a9ff3d7c3c1e277f46758b7bd62a4d58a95963e
   languageName: node
   linkType: hard
 

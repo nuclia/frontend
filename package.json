@@ -70,7 +70,7 @@
     "node-fetch": "^3.3.1",
     "papaparse": "^5.4.1",
     "perfect-scrollbar": "^1.5.0",
-    "posthog-js": "^1.57.2",
+    "posthog-js": "1.457.12",
     "rehype-sanitize": "^6.0.0",
     "remark-gfm": "^4.0.1",
     "run-script-os": "^1.1.6",
