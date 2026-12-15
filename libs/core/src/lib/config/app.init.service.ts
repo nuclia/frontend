@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
-import * as Sentry from '@sentry/angular';
-import { browserTracingIntegration } from '@sentry/angular';
 import { BehaviorSubject, firstValueFrom, from } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
+import { initSentry } from '../analytics/sentry';
 
 export type EnvironmentConfiguration = {
   version: string;
@@ -57,20 +56,7 @@ export class AppInitService {
         }),
       ).pipe(
         map((config) => {
-          if (config.production) {
-            Sentry.init({
-              dsn: config.backend.sentry_url,
-              integrations: [browserTracingIntegration()],
-              tracesSampleRate: 5,
-            });
-            Sentry.withScope((scope) => {
-              scope.addEventProcessor((event) => {
-                event.environment = config.backend.sentry_environment;
-                event.release = config.version;
-                return event;
-              });
-            });
-          }
+          initSentry(config, staticEnv.client);
           const apiOrigin = config.backend.apiOrigin;
           config.backend.api = `${apiOrigin}/api`;
           if (config.backend.cdn && !JS_INJECTED) {
