@@ -81,7 +81,9 @@ export class Step1Component {
 
   constructor() {
     effect(() => {
-      this.updateForm();
+      const isAws = !!this.isAws();
+      const skipInquiry = !isAws && this.hasSignupOnProgressCom();
+      this.updateForm(isAws, skipInquiry);
     });
     effect(() => {
       if (this.skipInquiry()) {
@@ -130,10 +132,7 @@ export class Step1Component {
     }
   }
 
-  private updateForm() {
-    const isAws = this.isAws();
-    const skipInquiry = this.skipInquiry();
-
+  private updateForm(isAws: boolean, skipInquiry: boolean) {
     this.onboardingForm.controls.first_name.setValidators(isAws ? [Validators.required] : []);
     this.onboardingForm.controls.last_name.setValidators(isAws ? [Validators.required] : []);
     this.onboardingForm.controls.owner_email_address.setValidators(
