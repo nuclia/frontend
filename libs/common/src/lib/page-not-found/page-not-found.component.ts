@@ -1,6 +1,6 @@
 import { Component, inject, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { APP_BASE_HREF, AsyncPipe } from '@angular/common';
-import { BrandService } from '@flaps/core';
+import { BackendConfigurationService } from '@flaps/core';
 
 @Component({
   selector: 'app-page-not-found',
@@ -12,7 +12,8 @@ import { BrandService } from '@flaps/core';
 })
 export class PageNotFoundComponent {
   baseHref = inject(APP_BASE_HREF, { optional: true }) || '/';
-  private brandService = inject(BrandService);
-  logoPath = this.brandService.logoPath;
-  brandName = this.brandService.brandName;
+  private backendConfig = inject(BackendConfigurationService);
+
+  logoPath = this.backendConfig.getLogoPath();
+  brandName = this.backendConfig.getBrandName();
 }

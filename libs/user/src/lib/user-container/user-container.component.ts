@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { booleanAttribute, ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
-import { BrandService } from '@flaps/core';
+import { BackendConfigurationService } from '@flaps/core';
 
 @Component({
   selector: 'nus-user-container',
@@ -11,7 +11,8 @@ import { BrandService } from '@flaps/core';
 })
 export class UserContainerComponent {
   @Input({ transform: booleanAttribute }) alignLeft = false;
-  private brandService = inject(BrandService);
-  logoPath = this.brandService.logoPath;
-  brandName = this.brandService.brandName;
+
+  private backendConfig = inject(BackendConfigurationService);
+  logoPath = this.backendConfig.getLogoPath();
+  brandName = this.backendConfig.getBrandName();
 }

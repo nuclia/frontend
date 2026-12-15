@@ -4,14 +4,14 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   BackendConfigurationService,
-  BrandService,
   FeaturesService,
+  NavigationService,
   OAuthLoginData,
   OAuthService,
   SAMLService,
 } from '@flaps/core';
 import { ReCaptchaV3Service } from 'ng-recaptcha-2';
-import { BehaviorSubject, firstValueFrom, Observable, of, throwError } from 'rxjs';
+import { BehaviorSubject, firstValueFrom, of, throwError } from 'rxjs';
 import type { Mock } from 'vitest';
 
 import { LoginComponent } from './login.component';
@@ -22,12 +22,12 @@ describe('LoginComponent', () => {
 
   let router: { navigate: Mock };
   let oAuthService: { getCameFrom: Mock; loginUrl: Mock };
-  let brandService: { signUpUrl: Observable<string> };
   let config: {
     useRemoteLogin: Mock;
     getRecaptchaKey: Mock;
     getAPIOrigin: Mock;
     getSocialLogin: Mock;
+    getBrandName: Mock;
   };
   let reCaptchaV3Service: { execute: Mock };
   let samlService: { checkDomain: Mock; ssoUrl: Mock };
@@ -58,7 +58,7 @@ describe('LoginComponent', () => {
         { provide: BackendConfigurationService, useValue: config },
         { provide: SAMLService, useValue: samlService },
         { provide: FeaturesService, useValue: featuresService },
-        { provide: BrandService, useValue: brandService },
+        { provide: NavigationService, useValue: { isPDP: of(false) } },
       ],
       schemas: [NO_ERRORS_SCHEMA],
     })
@@ -82,14 +82,12 @@ describe('LoginComponent', () => {
       getCameFrom: vi.fn(() => 'http://app.local'),
       loginUrl: vi.fn(() => 'http://oauth.here/login'),
     };
-    brandService = {
-      signUpUrl: of('http://oauth.here/sign-up'),
-    };
     config = {
       useRemoteLogin: vi.fn(() => false),
       getRecaptchaKey: vi.fn(() => 'captcha-key'),
       getAPIOrigin: vi.fn(() => 'http://api.local'),
       getSocialLogin: vi.fn(() => false),
+      getBrandName: vi.fn(() => 'Data platform'),
     };
     reCaptchaV3Service = {
       execute: vi.fn(() => of('captcha-token')),
@@ -111,11 +109,6 @@ describe('LoginComponent', () => {
   it('should create', async () => {
     await buildComponent();
     expect(component).toBeTruthy();
-  });
-
-  it('should build signUpUrl from cameFrom', async () => {
-    await buildComponent();
-    await expect(firstValueFrom(component.signUpUrl)).resolves.toBe('http://app.local/user/signup');
   });
 
   it('should navigate to recover page when initial password is required', async () => {

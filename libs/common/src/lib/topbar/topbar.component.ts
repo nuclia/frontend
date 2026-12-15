@@ -1,8 +1,14 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, inject, Output } from '@angular/core';
 import { Router } from '@angular/router';
-import { AccountEntryContextService, BrandService, NavigationService, SDKService, UserService } from '@flaps/core';
-import { combineLatest, map, of, switchMap, take } from 'rxjs';
+import {
+  AccountEntryContextService,
+  BackendConfigurationService,
+  NavigationService,
+  SDKService,
+  UserService,
+} from '@flaps/core';
+import { map, of, switchMap, take } from 'rxjs';
 import { KbSwitchComponent } from './kb-switch/kb-switch.component';
 import { PlanStatusComponent } from './plan-status/plan-status.component';
 import { UserMenuComponent } from './user-menu/user-menu.component';
@@ -23,16 +29,16 @@ export class TopbarComponent {
   showKbSwitch =
     !this.inAdminApp || this.navigationService.fromApp('rao') || this.navigationService.fromApp('dashboard');
 
-  private brandService = inject(BrandService);
+  private backendConfig = inject(BackendConfigurationService);
   private entryContext = inject(AccountEntryContextService);
-  brandName = this.brandService.brandName;
+  brandName = this.backendConfig.getBrandName();
   contextBoxMode = this.navigationService.contextBoxMode;
-  logoPath = combineLatest([this.contextBoxMode, this.brandService.logoPath]).pipe(
-    map(([isCowork, logoPath]) => {
+  logoPath = this.contextBoxMode.pipe(
+    map((isCowork) => {
       if (isCowork) {
         return 'assets/logos/logo-context-box.svg';
       } else {
-        return logoPath;
+        return this.backendConfig.getLogoPath();
       }
     }),
   );

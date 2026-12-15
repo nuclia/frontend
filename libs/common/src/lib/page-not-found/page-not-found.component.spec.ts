@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BrandService } from '@flaps/core';
+import { BackendConfigurationService } from '@flaps/core';
 import { MockProvider } from 'ng-mocks';
 import { PageNotFoundComponent } from './page-not-found.component';
 
@@ -11,7 +11,7 @@ describe('PageNotFoundComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PageNotFoundComponent],
-      providers: [MockProvider(BrandService)],
+      providers: [MockProvider(BackendConfigurationService)],
     }).compileComponents();
   });
 

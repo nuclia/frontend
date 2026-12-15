@@ -7,7 +7,6 @@ import {
   AccountVerificationService,
   BackendConfigurationService,
   BillingService,
-  BrandService,
   FeaturesService,
   NavigationService,
   NotificationService,
@@ -73,7 +72,6 @@ export class UserMenuComponent {
   private readonly modalService = inject(SisModalService);
   private readonly accountVerification = inject(AccountVerificationService);
   private readonly translate = inject(TranslateService);
-  private readonly brandService = inject(BrandService);
 
   readonly userInfo = input<Welcome | undefined>();
   readonly openNotifications = output<void>();
@@ -98,7 +96,7 @@ export class UserMenuComponent {
   readonly isAccountManager = toSignal(this.features.isAccountManager);
   readonly isContextBoxMode = toSignal(this.navigation.contextBoxMode);
   readonly isKbAdmin = toSignal(this.features.isKbAdmin);
-  readonly isPDP = toSignal(this.brandService.isPDP);
+  readonly isPDP = toSignal(this.navigation.isPDP);
   readonly version = this.backendConfig.getVersion();
   readonly showBillingGroup = computed(
     () => !!this.isAccountManager() && (this.isSubscribedToStripe() || this.isStripeAvailable),

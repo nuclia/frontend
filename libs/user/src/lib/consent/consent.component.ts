@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { BrandService, OAuthConsentData, OAuthService } from '@flaps/core';
+import { BackendConfigurationService, OAuthConsentData, OAuthService } from '@flaps/core';
 import { PaAvatarModule, PaButtonModule, PaIconModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -15,20 +15,19 @@ const INVISIBLE_SCOPES = ['offline'];
   imports: [PaAvatarModule, PaIconModule, FormsModule, PaButtonModule, TranslatePipe],
 })
 export class ConsentComponent implements OnInit {
+  private route = inject(ActivatedRoute);
+  private oAuthService = inject(OAuthService);
+  private backendConfig = inject(BackendConfigurationService);
+
   consentChallenge: string | null = null;
   consentData: OAuthConsentData | undefined;
   error: string | null = null;
-  logoPath = this.brandService.logoPath;
-  brandName = this.brandService.brandName;
+
+  logoPath = this.backendConfig.getLogoPath();
+  brandName = this.backendConfig.getBrandName();
 
   @ViewChild('form') form: ElementRef | undefined;
   @ViewChild('rejectForm') rejectForm: ElementRef | undefined;
-
-  constructor(
-    private route: ActivatedRoute,
-    private oAuthService: OAuthService,
-    private brandService: BrandService,
-  ) {}
 
   ngOnInit(): void {
     const params = this.route.snapshot.queryParamMap;
