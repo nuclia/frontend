@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, effect, EventEmitter, inject, Input, Output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  EventEmitter,
+  inject,
+  input,
+  Input,
+  Output,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -35,20 +45,16 @@ export class Step1Component {
       this.onboardingForm.patchValue({ ...value, phoneInternationalCode, phoneNumber });
     }
   }
-  @Input() set isAws(value: boolean | undefined) {
-    this._isAws = !!value;
-    this.updateForm(this._isAws);
-  }
-  get isAws() {
-    return this._isAws;
-  }
-  private _isAws = false;
+  readonly isAws = input<boolean | undefined>(false);
 
   @Output() submitStep1 = new EventEmitter<OnboardingPayload | null>();
   @Output() submitStep1Aws = new EventEmitter<AwsOnboardingPayload>();
 
   private featuresService = inject(FeaturesService);
-  hasSignupOnProgressCom = toSignal(this.featuresService.unstable.progressComSignup, { initialValue: false });
+  private readonly hasSignupOnProgressCom = toSignal(this.featuresService.unstable.progressComSignup, {
+    initialValue: false,
+  });
+  readonly skipInquiry = computed(() => !this.isAws() && this.hasSignupOnProgressCom());
   onboardingForm = new FormGroup({
     first_name: new FormControl<string>('', { nonNullable: true }),
     last_name: new FormControl<string>('', { nonNullable: true }),
@@ -75,10 +81,12 @@ export class Step1Component {
 
   constructor() {
     effect(() => {
-      this.updateForm(this._isAws);
+      const isAws = !!this.isAws();
+      const skipInquiry = !isAws && this.hasSignupOnProgressCom();
+      this.updateForm(isAws, skipInquiry);
     });
     effect(() => {
-      if (this.hasSignupOnProgressCom()) {
+      if (this.skipInquiry()) {
         this.submitStep1.emit(null);
       }
     });
@@ -112,7 +120,7 @@ export class Step1Component {
       receive_updates: formValue.getUpdates,
       accept_privacy_policy: formValue.acceptPrivacyPolicy,
     };
-    if (this.isAws) {
+    if (this.isAws()) {
       this.submitStep1Aws.emit({
         ...data,
         first_name: formValue.first_name,
@@ -124,24 +132,22 @@ export class Step1Component {
     }
   }
 
-  updateForm(isAws: boolean) {
-    const hideInquiryFields = this.hasSignupOnProgressCom();
-
-    this.onboardingForm.controls.first_name.setValidators(isAws && !hideInquiryFields ? [Validators.required] : []);
-    this.onboardingForm.controls.last_name.setValidators(isAws && !hideInquiryFields ? [Validators.required] : []);
+  private updateForm(isAws: boolean, skipInquiry: boolean) {
+    this.onboardingForm.controls.first_name.setValidators(isAws ? [Validators.required] : []);
+    this.onboardingForm.controls.last_name.setValidators(isAws ? [Validators.required] : []);
     this.onboardingForm.controls.owner_email_address.setValidators(
-      isAws && !hideInquiryFields ? [Validators.required, Validators.email] : [],
+      isAws ? [Validators.required, Validators.email] : [],
     );
-    this.onboardingForm.controls.company.setValidators(hideInquiryFields ? [] : [Validators.required]);
-    this.onboardingForm.controls.use_case.setValidators(hideInquiryFields ? [] : [Validators.required]);
-    this.onboardingForm.controls.role.setValidators(hideInquiryFields ? [] : [Validators.required]);
-    this.onboardingForm.controls.organization_size.setValidators(hideInquiryFields ? [] : [Validators.required]);
-    this.onboardingForm.controls.country.setValidators(hideInquiryFields ? [] : [Validators.required]);
+    this.onboardingForm.controls.company.setValidators(skipInquiry ? [] : [Validators.required]);
+    this.onboardingForm.controls.use_case.setValidators(skipInquiry ? [] : [Validators.required]);
+    this.onboardingForm.controls.role.setValidators(skipInquiry ? [] : [Validators.required]);
+    this.onboardingForm.controls.organization_size.setValidators(skipInquiry ? [] : [Validators.required]);
+    this.onboardingForm.controls.country.setValidators(skipInquiry ? [] : [Validators.required]);
     this.onboardingForm.controls.phoneInternationalCode.setValidators(
-      hideInquiryFields ? [] : [Validators.required, Validators.pattern(PHONE_INTERNATIONAL_CODE)],
+      skipInquiry ? [] : [Validators.required, Validators.pattern(PHONE_INTERNATIONAL_CODE)],
     );
     this.onboardingForm.controls.phoneNumber.setValidators(
-      hideInquiryFields ? [] : [Validators.required, Validators.pattern(PHONE_NUMBER)],
+      skipInquiry ? [] : [Validators.required, Validators.pattern(PHONE_NUMBER)],
     );
     this.onboardingForm.controls.first_name.updateValueAndValidity();
     this.onboardingForm.controls.last_name.updateValueAndValidity();

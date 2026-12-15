@@ -2,8 +2,8 @@
   [formGroup]="onboardingForm"
   (ngSubmit)="submitForm()">
   <div class="onboarding-form">
-    @if (!hasSignupOnProgressCom()) {
-      @if (isAws) {
+    @if (!skipInquiry()) {
+      @if (isAws()) {
         <div class="field">
           <label
             class="title-s"
