@@ -12,7 +12,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FeaturesService } from '@flaps/core';
+import { BackendConfigurationService, FeaturesService } from '@flaps/core';
 import { PaButtonModule, PaIconModule, PaTextFieldModule, PaTogglesModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { COUNTRIES, CountrySelectComponent, StickyFooterComponent } from '@nuclia/sistema';
@@ -50,6 +50,9 @@ export class Step1Component {
   @Output() submitStep1 = new EventEmitter<OnboardingPayload | null>();
   @Output() submitStep1Aws = new EventEmitter<AwsOnboardingPayload>();
 
+  private readonly brandName = inject(BackendConfigurationService).getBrandName();
+  // AWS Marketplace only sells Progress Agentic RAG, and its consent links to that product's EULA.
+  readonly consentProductName = computed(() => (this.isAws() ? 'Progress Agentic RAG' : this.brandName));
   private featuresService = inject(FeaturesService);
   private readonly hasSignupOnProgressCom = toSignal(this.featuresService.unstable.progressComSignup, {
     initialValue: false,

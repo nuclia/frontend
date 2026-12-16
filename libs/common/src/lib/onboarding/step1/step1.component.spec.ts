@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FeaturesService } from '@flaps/core';
+import { BackendConfigurationService, FeaturesService } from '@flaps/core';
 import { mockResizeObserver } from '@nuclia/test';
 import { MockProvider } from 'ng-mocks';
 import { of } from 'rxjs';
@@ -17,6 +17,7 @@ describe('Step1Component', () => {
     await TestBed.configureTestingModule({
       imports: [Step1Component],
       providers: [
+        MockProvider(BackendConfigurationService, { getBrandName: () => 'Data Platform' }),
         MockProvider(FeaturesService, {
           unstable: {
             progressComSignup: of(progressComSignup),
