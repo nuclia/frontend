@@ -180,7 +180,7 @@ export class CheckoutComponent {
   }
 
   updatePaymentMethod() {
-    const isProd = location.hostname === 'rag.progress.cloud';
+    const isProd = location.hostname.endsWith('.progress.cloud');
     window.open(
       isProd
         ? 'https://billing.stripe.com/p/login/28EaEY6Icfkf6Uuek46c000'
