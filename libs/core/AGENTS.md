@@ -115,7 +115,7 @@ Central source of truth for the currently active account/KB/ARAG. Application-le
 | `aragList`         | `Observable<IRetrievalAgentItem[]>` | All ARAGs for current account                                     |
 | `isAdminOrContrib` | `Observable<boolean>`               | True when the current KB or agent grants admin/contributor access |
 
-**Key methods:** `setCurrentAccount(slug)`, `setCurrentKnowledgeBox(accountId, kbId, zone?, force?)`, `setCurrentRetrievalAgent(accountId, aragId, zone?, force?)`, `refreshKbList()`, `refreshAragList()`, `cleanAccount()`, `getOriginForApp(prefix)` (builds another first-party app's origin — `rag`/`rao`/`admin`/`platform` — by swapping the subdomain prefix; used by `NavigationService` for cross-app links).
+**Key methods:** `setCurrentAccount(slug)`, `setCurrentKnowledgeBox(accountId, kbId, zone?, force?)`, `setCurrentRetrievalAgent(accountId, aragId, zone?, force?)`, `refreshKbList()`, `refreshAragList()`, `cleanAccount()`, `getOriginForApp(prefix)` (builds another first-party app's origin — `rag`/`rao`/`admin`/`platform` — by swapping the subdomain prefix; used by `NavigationService` for cross-app links). Apps served under the platform host (`rag` → `<platform origin>/rag`) return that origin plus base path, without trailing slash. Use `getSafeRedirectBaseUrl()` (not `getSafeRedirectOrigin()`) to validate a `came_from` URL while keeping its base path.
 
 ---
 

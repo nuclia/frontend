@@ -5,6 +5,7 @@ import {
   BackendConfigurationService,
   cutTrailingSlash,
   getAppBaseUrl,
+  getSafeRedirectBaseUrl,
   SAMLService,
   SDKService,
   SsoService,
@@ -76,6 +77,7 @@ export class CallbackComponent implements OnInit {
         next: (res) => {
           if (res.success) {
             const successCameFrom = res.state.came_from;
+            const safeCameFrom = this.getSafeCameFrom(successCameFrom);
             const awsMarketplaceFlow = res.state['aws_marketplace_flow'];
             if (awsMarketplaceFlow === 'setup' || awsMarketplaceFlow === 'login') {
               this.navigateAfterAwsMarketplaceLogin(awsMarketplaceFlow, res.state['aws_marketplace_account_id']);
@@ -91,12 +93,8 @@ export class CallbackComponent implements OnInit {
                 },
                 queryParams['state'],
               );
-            } else if (
-              successCameFrom &&
-              !this.isCurrentApp(successCameFrom) &&
-              isCameFromLegit(successCameFrom, this.config.getAPIOrigin())
-            ) {
-              window.location.href = successCameFrom;
+            } else if (safeCameFrom && !this.isCurrentApp(safeCameFrom)) {
+              window.location.href = safeCameFrom;
             } else {
               this.navigateAfterLogin(res.state?.['redirect_after_eula']);
             }
@@ -216,8 +214,8 @@ export class CallbackComponent implements OnInit {
   private authenticate(token: AuthTokens, state?: string): void {
     this.sdk.nuclia.auth.authenticate(token);
     const decodedState = state ? this.ssoService.decodeState(state) : undefined;
-    const came_from = decodedState?.['came_from'];
-    if (came_from && !this.isCurrentApp(came_from) && isCameFromLegit(came_from, this.config.getAPIOrigin())) {
+    const came_from = this.getSafeCameFrom(decodedState?.['came_from']);
+    if (came_from && !this.isCurrentApp(came_from)) {
       window.location.href = `${came_from}${window.location.pathname}?token=${token.access_token}&refresh_token=${token.refresh_token}`;
     } else {
       this.navigateAfterLogin(decodedState?.['redirect_after_eula']);
@@ -233,6 +231,11 @@ export class CallbackComponent implements OnInit {
   }
 
   // Several apps can share an origin (platform and admin under /admin), so compare origin + base path.
+  /** `came_from` comes from the client-supplied state: only the origin and a known app base path are kept. */
+  private getSafeCameFrom(cameFrom?: string): string | null {
+    return cameFrom ? getSafeRedirectBaseUrl(cameFrom, this.config.getAPIOrigin()) : null;
+  }
+
   private isCurrentApp(cameFrom: string): boolean {
     return cutTrailingSlash(cameFrom) === getAppBaseUrl();
   }
@@ -249,8 +252,9 @@ export class CallbackComponent implements OnInit {
   // the originating app (came_from) itself. Land on its root instead of a specific route
   // (e.g. /user/login-redirect) so we don't assume a route convention product teams may not share.
   private restartOAuthFromOriginatingApp(message: string, came_from?: string): void {
-    if (came_from && isCameFromLegit(came_from, this.config.getAPIOrigin())) {
-      const url = new URL(came_from);
+    const safeCameFrom = this.getSafeCameFrom(came_from);
+    if (safeCameFrom) {
+      const url = new URL(`${safeCameFrom}/`);
       url.searchParams.set('message', message);
       this.document.location.href = url.toString();
     } else {

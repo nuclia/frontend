@@ -30,6 +30,7 @@ import {
 } from 'rxjs';
 import { take } from 'rxjs/operators';
 import { BackendConfigurationService } from '../config';
+import { PLATFORM_APP_BASE_PATHS } from '../utils/base-path';
 import { clearBrowserSessionData } from '../auth/auth.service';
 
 @Injectable({ providedIn: 'root' })
@@ -407,7 +408,11 @@ export class SDKService {
       .subscribe();
   }
 
+  /** Root URL of an app, without trailing slash: `<prefix>.<domain>`, or `platform.<domain>/<path>` for platform-hosted apps. */
   getOriginForApp(prefix: string): string {
-    return replaceSubdomainInUrl(this.config.getAPIOrigin(), prefix);
+    const basePath = PLATFORM_APP_BASE_PATHS[prefix];
+    return basePath
+      ? `${replaceSubdomainInUrl(this.config.getAPIOrigin(), 'platform')}${basePath}`
+      : replaceSubdomainInUrl(this.config.getAPIOrigin(), prefix);
   }
 }

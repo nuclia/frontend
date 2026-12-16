@@ -36,6 +36,12 @@ describe('fallbackRedirectGuard', () => {
     expect(location.href).toBe('https://rag.nuclia.cloud/user/onboarding?foo=bar');
   });
 
+  it('should keep the base path of an app served under the platform host', () => {
+    cameFrom = 'https://platform.nuclia.cloud/rag';
+    expect(run()).toBe(false);
+    expect(location.href).toBe('https://platform.nuclia.cloud/rag/user/onboarding?foo=bar');
+  });
+
   it('should allow the 404 page when the origin belongs to another domain', () => {
     cameFrom = 'https://rag.evil.com';
     expect(run()).toBe(true);

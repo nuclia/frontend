@@ -217,6 +217,21 @@ describe('CallbackComponent', () => {
       expect(router.navigate).not.toHaveBeenCalled();
       expect(location.href).toBe('https://platform.progress.cloud');
     });
+
+    it('should keep a known app base path but drop any other path from came_from', async () => {
+      sdk.nuclia.auth.processAuthorizationResponse.mockReturnValue(
+        of({ success: true, state: { came_from: 'https://platform.progress.cloud/rag' } }),
+      );
+      await createComponent();
+      component.ngOnInit();
+      expect(location.href).toBe('https://platform.progress.cloud/rag');
+
+      sdk.nuclia.auth.processAuthorizationResponse.mockReturnValue(
+        of({ success: true, state: { came_from: 'https://platform.progress.cloud/some/section?x=1' } }),
+      );
+      component.ngOnInit();
+      expect(location.href).toBe('https://platform.progress.cloud');
+    });
   });
 
   it('should forward tokens to the target app after the SAML OAuth flow', async () => {

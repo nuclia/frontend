@@ -166,7 +166,7 @@ Start by creating an account with an email and password (as SSO doesn't work loc
   nx serve dashboard -c local-prod
   ```
 
-  Note: the login page will automatically redirect you to the https://nuclia.cloud so you can login and will redirect back to http://localhost:4200 with the auth token.
+  Note: the login page will automatically redirect you to the https://nuclia.cloud so you can login and will redirect back to http://localhost:4200/rag with the auth token.
 
 ## Widget
 
@@ -232,7 +232,6 @@ Commands to create the certificates:
 cd ./local_server
 mkcert -install
 mkcert auth.gcp-global-dev-1.nuclia.io
-mkcert rag.gcp-global-dev-1.nuclia.io
 mkcert platform.gcp-global-dev-1.nuclia.io
 ```
 
@@ -243,14 +242,12 @@ Finally, using sudo, in `/etc/hosts`, add commented proxies for stage and dev cl
 ```bash
 # ----- Local Auth Proxy -----
 #127.0.0.1   localhost auth.stashify.cloud
-#127.0.0.1   localhost rag.stashify.cloud
 #127.0.0.1   localhost platform.stashify.cloud
 #127.0.0.1   localhost auth.gcp-global-dev-1.nuclia.io
-#127.0.0.1   localhost rag.gcp-global-dev-1.nuclia.io
 #127.0.0.1   localhost platform.gcp-global-dev-1.nuclia.io
 ```
 
-The admin app is served under `https://platform.<env>/admin/`.
+The dashboard app is served under `https://platform.<env>/rag/` and the admin app under `https://platform.<env>/admin/`.
 
 You will uncomment the lines corresponding to the cluster (dev or stage) you want to use whenever you need it.
 

@@ -45,6 +45,14 @@ describe('fallbackRedirectGuard', () => {
     expect(location.href).toBe('https://rag.nuclia.cloud/unknown/page?foo=bar');
   });
 
+  it('should keep the base path of an originating app served under the platform host', () => {
+    setBase('/admin/');
+    TestBed.overrideProvider(OAuthService, { useValue: { getCameFrom: () => 'https://platform.nuclia.cloud/rag' } });
+    location.href = 'https://platform.nuclia.cloud/admin/unknown/page?foo=bar';
+    expect(run()).toBe(false);
+    expect(location.href).toBe('https://platform.nuclia.cloud/rag/unknown/page?foo=bar');
+  });
+
   it('should show the 404 page when the origin is not trusted', () => {
     setBase('/admin/');
     TestBed.overrideProvider(OAuthService, { useValue: { getCameFrom: () => 'https://rag.evil.com' } });

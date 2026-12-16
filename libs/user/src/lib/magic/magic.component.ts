@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
+import { getKnownBasePath } from '@flaps/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { filter, map, Subject, switchMap, takeUntil } from 'rxjs';
 import { getLoginErrorMessageKey } from '../login-error.util';
@@ -75,8 +76,9 @@ export class MagicComponent implements OnInit, OnDestroy {
     // sanitize_came_from at token-creation time), so it's trusted as-is here, unlike
     // callback.component.ts's came_from which is decoded from a client-supplied OAuth state param.
     if (this.readyCameFrom) {
-      // Strip down to the origin in case the backend ever sends came_from with a path/query.
-      const url = new URL(new URL(this.readyCameFrom).origin);
+      // Strip down to the origin and the app base path (e.g. `/rag`) in case the backend ever sends came_from with another path/query.
+      const cameFrom = new URL(this.readyCameFrom);
+      const url = new URL(`${cameFrom.origin}${getKnownBasePath(cameFrom.pathname)}/`);
       url.searchParams.set('message', message);
       location.href = url.toString();
     } else {

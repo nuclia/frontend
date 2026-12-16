@@ -15,6 +15,7 @@ import { AsyncPipe } from '@angular/common';
 import {
   BackendConfigurationService,
   FeaturesService,
+  getAppBaseUrl,
   LowerCaseInputDirective,
   NavigationService,
   OAuthLoginData,
@@ -205,6 +206,6 @@ export class LoginComponent {
 
   private remoteLogin() {
     // Use the current origin, not a hardcoded one, so this works for any app/port.
-    location.href = `${this.config.getAPIOrigin()}/redirect?redirect=${window.location.origin}`;
+    location.href = `${this.config.getAPIOrigin()}/redirect?redirect=${getAppBaseUrl()}`;
   }
 }
