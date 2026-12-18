@@ -37,6 +37,7 @@ libs/core/src/lib/
 │   ├── user.service.ts             # Current user info
 │   └── zone.service.ts             # Available deployment zones
 ├── auth/
+│   ├── fallback-redirect.guard.ts  # fallbackRedirectGuard — `**` catch-all: sends the user back to the app in `cameFrom` (validated), keeping path + query
 │   ├── auth.guard.ts               # authGuard (functional) — checks JWT_KEY or ?token= or ?signup_token=; SAML IdP-initiated logins always go through login
 │   ├── auth.service.ts             # Stores pre-login redirect URL in localStorage; setSignUpToken()
 │   ├── login.service.ts            # Password auth REST calls
@@ -184,7 +185,7 @@ Account-management pages live on their own app (`apps/admin`), so several `Navig
 
 ## Guards
 
-Most guards live in `libs/common/src/lib/guards/`; `authGuard` and `redirectToSignUp` are defined in this lib (`src/lib/auth/auth.guard.ts`). All are wired into app routing via `@flaps/core`:
+Most guards live in `libs/common/src/lib/guards/`; `authGuard` and `redirectToSignUp` (`src/lib/auth/auth.guard.ts`) and `fallbackRedirectGuard` (`src/lib/auth/fallback-redirect.guard.ts`, the `**` catch-all of `apps/auth` and `apps/admin`) are defined in this lib. All are wired into app routing via `@flaps/core`:
 
 | Guard                          | Enforces                                                                                                                                                                                                                                                                      |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -253,12 +253,12 @@ export class CallbackComponent implements OnInit {
     this.router.navigate(['/setup_account'], { queryParams });
   }
 
-  // Several apps can share an origin (platform and admin under /admin), so compare origin + base path.
-  /** `came_from` comes from the client-supplied state: only the origin and a known app base path are kept. */
+  // `came_from` comes from the client-supplied state: only the origin and a known app base path are kept.
   private getSafeCameFrom(cameFrom?: string): string | null {
     return cameFrom ? getSafeRedirectBaseUrl(cameFrom, this.config.getAPIOrigin()) : null;
   }
 
+  // Several apps can share an origin (e.g. `/rag` and `/admin` on the platform host), so compare origin + base path.
   private isCurrentApp(cameFrom: string): boolean {
     return cutTrailingSlash(cameFrom) === getAppBaseUrl();
   }
