@@ -131,6 +131,31 @@ describe('CallbackComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/user/signup'], { relativeTo: route });
   });
 
+  it('should restart the OAuth flow from the originating app on request_forbidden', async () => {
+    sessionStorage.clear();
+    snapshotQueryParams = { error: 'request_forbidden', error_description: 'No CSRF value', state: 'state-1' };
+    ssoService.decodeState.mockReturnValue({ came_from: window.location.origin });
+    await createComponent();
+
+    component.ngOnInit();
+
+    expect(router.navigate).not.toHaveBeenCalled();
+    const url = new URL(mockLocation.href);
+    expect(url.origin).toBe(window.location.origin);
+    expect(url.searchParams.get('message')).toBe('login.error.session_expired');
+  });
+
+  it('should fall back to signup when request_forbidden repeats right after a restart', async () => {
+    sessionStorage.setItem('OAUTH_FORBIDDEN_RESTART', String(Date.now()));
+    snapshotQueryParams = { error: 'request_forbidden', error_description: 'No CSRF value' };
+    await createComponent();
+
+    component.ngOnInit();
+
+    expect(router.navigate).toHaveBeenCalledWith(['/user/signup'], { relativeTo: route });
+    sessionStorage.clear();
+  });
+
   it('should call loadUrlToken when token and refresh_token are present', async () => {
     snapshotQueryParams = { token: 'a', refresh_token: 'b' };
     await createComponent();

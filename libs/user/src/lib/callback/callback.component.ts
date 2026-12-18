@@ -17,6 +17,9 @@ import { take } from 'rxjs';
 import { getLoginErrorMessageKey, isCameFromLegit } from '../login-error.util';
 import { UserContainerComponent } from '../user-container';
 
+const FORBIDDEN_RESTART_KEY = 'OAUTH_FORBIDDEN_RESTART';
+const FORBIDDEN_RESTART_WINDOW_MS = 60_000;
+
 @Component({
   selector: 'stf-user-callback',
   templateUrl: './callback.component.html',
@@ -42,6 +45,16 @@ export class CallbackComponent implements OnInit {
   ngOnInit() {
     const queryParams = this.route.snapshot.queryParams;
     if (queryParams['error']) {
+      if (queryParams['error'] === 'request_forbidden' && this.canRestartAfterForbidden()) {
+        // Hydra ties the login to the browser session that started the OAuth flow. A login_challenge carried by an
+        // email link (setup/reset) and finished in another browser or private window has no CSRF cookie there.
+        // Start a fresh flow in this browser instead of treating the user as unregistered.
+        this.restartOAuthFromOriginatingApp(
+          'login.error.session_expired',
+          queryParams['state'] ? this.decodeCameFrom(queryParams['state']) : undefined,
+        );
+        return;
+      }
       this.toaster.error(queryParams['error_description'] || 'login.error.oops');
       this.router.navigate(['/user/signup'], {
         relativeTo: this.route,
@@ -198,6 +211,16 @@ export class CallbackComponent implements OnInit {
         },
       });
     }
+  }
+
+  // Guards against a restart loop if Hydra keeps refusing the request.
+  private canRestartAfterForbidden(): boolean {
+    const lastRestart = Number(sessionStorage.getItem(FORBIDDEN_RESTART_KEY));
+    if (lastRestart && Date.now() - lastRestart < FORBIDDEN_RESTART_WINDOW_MS) {
+      return false;
+    }
+    sessionStorage.setItem(FORBIDDEN_RESTART_KEY, String(Date.now()));
+    return true;
   }
 
   private getProvider() {
