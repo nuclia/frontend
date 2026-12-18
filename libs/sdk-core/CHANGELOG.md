@@ -1,8 +1,9 @@
-# 1.34.3 (unreleased)
+# 1.34.3 (2026-12-15)
 
 ### Improvements
 
 - Add methods to create and delete data projects
+- Support OAuth callback and logout redirects when the app is hosted under a base path.
 
 # 1.34.2 (2026-12-14)
 
@@ -10,6 +11,7 @@
 
 - `auth.logout()` also removes pending OAuth flow values (`oauth_state`, `oauth_nonce`, `code_verifier`)
 - New `onLogout` option, called by `auth.logout()` to clear application data stored in the browser
+- Reduce memory use for large file uploads by avoiding a full in-memory buffer copy.
 
 # 1.34.1 (2026-11-30)
 
