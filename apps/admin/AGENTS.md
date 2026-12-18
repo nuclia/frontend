@@ -41,7 +41,6 @@ apps/admin/src/
 │   ├── app-routing.module.ts      # Root routes as a legacy NgModule wrapper (see below)
 │   ├── app-title.strategy.ts      # Page title strategy
 │   ├── capture-entry-context.guard.ts # Persists `from`/`app` query params (see Guards)
-│   ├── fallback-redirect.guard.ts # Catch-all: redirects unknown routes to dashboard
 │   └── account/                   # Lazy AccountModule (see "Account routes")
 ├── environments/
 │   ├── environment.ts             # Dev: client='admin'
@@ -108,7 +107,7 @@ Checkout: `CheckoutComponent` (plan checkout, `/billing/checkout`) and `Checkout
 | `captureEntryContextGuard` | `apps/admin` (local) | Reads `from`/`app` query params on `/at/:account` and persists them via `AccountEntryContextService` (`ENTRY_CONTEXT` in localStorage) for later "back to workspace" navigation and `inRaoApp`/`inPlatformApp`/`inDashboard` faking. Never blocks — always returns `true`. |
 | `setAccountGuard`          | `@flaps/common`      | Loads the account by slug from `/at/:account`, sets it as current in SDK state.                                                                                                                                                                                            |
 | `awsGuard`                 | `@flaps/common`      | Only allows access during AWS Marketplace onboarding flow.                                                                                                                                                                                                                 |
-| `fallbackRedirectGuard`    | `apps/admin` (local) | Catch-all `**` route. Validates `cameFrom` via the shared `getSafeRedirectOrigin()` util (`@flaps/core`) before redirecting to dashboard; otherwise renders the 404 page.                                                                                                  |
+| `fallbackRedirectGuard`    | `@flaps/core`        | Catch-all `**` route, shared with `apps/auth`. Validates `cameFrom` via `getSafeRedirectBaseUrl()` before redirecting to the originating app; otherwise renders the 404 page.                                                                                              |
 
 ---
 

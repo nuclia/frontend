@@ -1,3 +1,5 @@
+import { getKnownBasePath } from './base-path';
+
 /**
  * Security boundary against open-redirect: only allow `https:` (or `http://localhost` for
  * local dev) origins that share the backend's main domain. Returns the normalized origin, or
@@ -20,4 +22,9 @@ export function getSafeRedirectOrigin(url: string, apiOrigin: string): string | 
   } catch {
     return null;
   }
+}
+
+export function getSafeRedirectBaseUrl(url: string, apiOrigin: string): string | null {
+  const origin = getSafeRedirectOrigin(url, apiOrigin);
+  return origin ? `${origin}${getKnownBasePath(new URL(url).pathname)}` : null;
 }

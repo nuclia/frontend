@@ -10,7 +10,12 @@ import { combineLatest, filter, from, map, switchMap, take } from 'rxjs';
 
 // Security boundary: fixed allowlist of local origins allowed to receive a live token here.
 // Keep it a literal list — never derive it from the request — to avoid an open redirect.
-const AUTHORIZED_REDIRECTS = new Set(['http://localhost:4200', 'http://localhost:4300']);
+const AUTHORIZED_REDIRECTS = new Set([
+  'http://localhost:4200',
+  'http://localhost:4200/rag',
+  'http://localhost:4300',
+  'http://localhost:4300/admin',
+]);
 const AUTHORIZED_REDIRECTS_REGEX = [/^chrome-extension:\/\/[a-z]+\/options\/options\.html$/];
 
 @Component({

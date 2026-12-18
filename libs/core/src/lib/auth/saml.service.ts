@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AuthTokens } from '@nuclia/core';
 import { SDKService } from '../api';
+import { getAppBaseUrl } from '../utils/base-path';
 
 @Injectable({
   providedIn: 'root',
@@ -21,7 +22,7 @@ export class SAMLService {
       url += `&login_challenge=${loginChallenge}`;
     }
     // Add came_from parameter for migration process
-    url += `&came_from=${encodeURIComponent(window.location.origin)}`;
+    url += `&came_from=${encodeURIComponent(getAppBaseUrl())}`;
     return url;
   }
 

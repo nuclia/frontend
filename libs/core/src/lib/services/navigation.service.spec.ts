@@ -150,9 +150,11 @@ describe('NavigationService', () => {
 
     it('builds the admin url on the platform host under /admin when no local override is configured', () => {
       const service = setup({ client: 'dashboard' });
-      const originSpy = vi.spyOn(service['sdk'], 'getOriginForApp').mockReturnValue('https://platform.stashify.cloud');
+      const originSpy = vi
+        .spyOn(service['sdk'], 'getOriginForApp')
+        .mockReturnValue('https://platform.stashify.cloud/admin');
       expect(service.getAccountManageUrl('my-account')).toBe('https://platform.stashify.cloud/admin/at/my-account');
-      expect(originSpy).toHaveBeenCalledWith('platform');
+      expect(originSpy).toHaveBeenCalledWith('admin');
     });
 
     it('prefers the local-dev adminOrigin override when configured', () => {

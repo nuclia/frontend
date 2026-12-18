@@ -4,6 +4,7 @@ import { deDuplicateList } from '@nuclia/core';
 import { BehaviorSubject, combineLatest, filter, Observable, switchMap, take } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { SDKService } from '../api';
+import { getPathWithoutBase } from '../utils/base-path';
 import { ResourceListParams, searchResources } from './resource-list.model';
 
 interface ResourceNavigationModel extends ResourceListParams {
@@ -81,9 +82,12 @@ export class ResourceNavigationService {
   private navigateToNextResource(currentData: ResourceNavigationModel, nextIndex: number) {
     const resourceId = currentData.resourceIdList[nextIndex];
     const snapshot = this._currentRoute?.snapshot;
+    // the router works with paths relative to the app base path
+    const currentPath = getPathWithoutBase(location.href);
     let newUrl = currentData.isArag
-      ? location.pathname.replace(/\/sessions\/[a-z0-9]+\/edit/, `/sessions/${resourceId}/edit`)
-      : location.pathname.replace(/\/resources\/[a-z0-9]+\/edit/, `/resources/${resourceId}/edit`);
+      ? currentPath.replace(/\/sessions\/[a-z0-9]+\/edit/, `/sessions/${resourceId}/edit`)
+      : currentPath.replace(/\/resources\/[a-z0-9]+\/edit/, `/resources/${resourceId}/edit`);
+
     const lastPath = snapshot?.routeConfig?.path?.split('/')[0];
     if (lastPath && lastPath !== 'resource') {
       newUrl = `${newUrl.split(lastPath)[0]}${lastPath}`;

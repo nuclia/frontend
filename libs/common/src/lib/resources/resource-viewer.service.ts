@@ -1,7 +1,7 @@
 import { Location } from '@angular/common';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { FeaturesService, NavigationService, SDKService } from '@flaps/core';
+import { FeaturesService, getPathWithoutBase, NavigationService, SDKService } from '@flaps/core';
 import { TranslateService } from '@ngx-translate/core';
 import { FieldFullId } from '@nuclia/core';
 import { SisModalService } from '@nuclia/sistema';
@@ -162,7 +162,7 @@ export class ResourceViewerService {
       const initialPath = window.location.pathname;
 
       // Add history entry
-      this.location.go(window.location.pathname, window.location.search, this.location.getState());
+      this.location.go(getPathWithoutBase(window.location.href), window.location.search, this.location.getState());
 
       // Close the viewer if the browser back button is clicked
       const subs = this.location.subscribe(() => {
