@@ -356,11 +356,15 @@ describe('Authentication', () => {
       localStorage.setItem(LOCALSTORAGE_AUTH_KEY, 'token');
       localStorage.setItem(LOCALSTORAGE_REFRESH_KEY, 'refresh');
 
+      const loggedOut = vi.fn();
+      auth.hasLoggedOut().subscribe(loggedOut);
+
       await firstValueFrom(auth.deleteAuthenticatedUser());
 
       expect(nuclia.rest.delete).toHaveBeenCalledWith('/user');
-      expect(localStorage.getItem(LOCALSTORAGE_AUTH_KEY)).toBe('');
-      expect(localStorage.getItem(LOCALSTORAGE_REFRESH_KEY)).toBe('');
+      expect(localStorage.getItem(LOCALSTORAGE_AUTH_KEY)).toBeNull();
+      expect(localStorage.getItem(LOCALSTORAGE_REFRESH_KEY)).toBeNull();
+      expect(loggedOut).not.toHaveBeenCalled();
     });
 
     it('should call getAuthInfo endpoint with and without ip info', async () => {

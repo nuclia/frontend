@@ -1,3 +1,7 @@
+# 1.34.4 (2026-12-21)
+
+- Fix `deleteAuthenticatedUser()` to remove the stored token without emitting `isAuthenticated(false)` after a successful `DELETE /user`.
+
 # 1.34.3 (2026-12-15)
 
 ### Improvements

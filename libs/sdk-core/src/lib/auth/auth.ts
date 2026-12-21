@@ -394,7 +394,16 @@ export class Authentication implements IAuthentication {
     ```
    */
   deleteAuthenticatedUser(): Observable<void> {
-    return this.nuclia.rest.delete('/user').pipe(tap(() => this.storeTokens({ access_token: '', refresh_token: '' })));
+    return this.nuclia.rest.delete('/user').pipe(
+      tap(() => {
+        // Clear the tokens silently: emitting `isAuthenticated(false)` would trigger the apps' logout redirect
+        // and prevent them from displaying the farewell page.
+        this.timerSubscription?.unsubscribe();
+        localStorage.removeItem(LOCALSTORAGE_AUTH_KEY);
+        localStorage.removeItem(LOCALSTORAGE_REFRESH_KEY);
+        localStorage.removeItem(LOCALSTORAGE_ID_TOKEN_KEY);
+      }),
+    );
   }
 
   /**
