@@ -28,8 +28,10 @@ export const authGuard = (route: ActivatedRouteSnapshot, state: RouterStateSnaps
   const url: string = state.url.split('?')[0];
   const queryParams = { ...route.queryParams };
   // The signup token is already stored on its own above; keep it out of NEXT_URL_PARAMS.
+  // `message` is only meant for the login screen (it still gets it through `queryParams` below).
   const nextParams = { ...queryParams };
   delete nextParams['signup_token'];
+  delete nextParams['message'];
   authService.setNextParams(nextParams);
   authService.setNextUrl(url);
 
