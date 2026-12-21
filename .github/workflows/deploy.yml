@@ -255,6 +255,7 @@ jobs:
             appId=app 
             appFolder=dashboard 
             noRelativeCss=true
+            cssBasePath=/rag/
           file: docker/Dockerfile
           image-name: ${{ env.APP_IMAGE_NAME }}
           image-version: ${{ env.SHORT_SHA }}

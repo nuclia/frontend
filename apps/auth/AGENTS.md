@@ -18,7 +18,7 @@ It is deployed as a standalone Angular app and receives callbacks from external 
 ```bash
 nx serve auth        # Dev server (default port)
 nx build auth        # Production build
-nx test auth         # Vitest via @angular/build:unit-test (smoke specs: AppComponent, fallbackRedirectGuard)
+nx test auth         # Vitest via @angular/build:unit-test (smoke spec: AppComponent)
 ```
 
 ---
@@ -32,7 +32,6 @@ apps/auth/src/
 │   ├── app.component.ts         # Root component — translations, logout → OAuth redirect, splash screen
 │   ├── app-routing.module.ts    # Root routes (see below) — the only NgModule besides lazy-user.module.ts
 │   ├── app-title.strategy.ts    # Page title strategy
-│   ├── fallback-redirect.guard.ts # Catch-all: redirects unknown routes to rag app
 │   └── lazy-user.module.ts      # Lazy loader for @nuclia/user authRoutes
 ├── environments/
 │   ├── environment.ts           # Dev: client='rao', social_login=true
@@ -80,12 +79,12 @@ this app. Never add auth logic directly to `apps/auth/src` — it belongs in `li
 
 ## Guards
 
-| Guard                   | From                | What it enforces                                                                                                                                                                                                                                            |
-| ----------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `authGuard`             | `@flaps/core`       | User must be authenticated; redirects to `/user/login-redirect` if not. That path isn't a route in this app (it only exists in dashboard/platform/rao/manager-v2), so it falls through to `**` and `fallbackRedirectGuard` bounces the user to the rag app. |
-| `rootGuard`             | `@flaps/common`     | Redirects authenticated users to their home dashboard                                                                                                                                                                                                       |
-| `awsGuard`              | `@flaps/common`     | Only allows access during AWS Marketplace onboarding flow                                                                                                                                                                                                   |
-| `fallbackRedirectGuard` | `apps/auth` (local) | Catches ALL unmatched routes (`**`). Validates `cameFrom` via `getSafeOrigin()` (must be https + same main domain as backend). If valid, redirects to rag app preserving path + query. If invalid, returns `true` and shows the 404 page.                   |
+| Guard                   | From            | What it enforces                                                                                                                                                                                                                                                                         |
+| ----------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `authGuard`             | `@flaps/core`   | User must be authenticated; redirects to `/user/login-redirect` if not. That path isn't a route in this app (it only exists in dashboard/platform/rao/manager-v2), so it falls through to `**` and `fallbackRedirectGuard` bounces the user to the rag app.                              |
+| `rootGuard`             | `@flaps/common` | Redirects authenticated users to their home dashboard                                                                                                                                                                                                                                    |
+| `awsGuard`              | `@flaps/common` | Only allows access during AWS Marketplace onboarding flow                                                                                                                                                                                                                                |
+| `fallbackRedirectGuard` | `@flaps/core`   | Catches ALL unmatched routes (`**`). Validates `cameFrom` via `getSafeRedirectBaseUrl()` (must be https + same main domain as backend). If valid, redirects to the originating app preserving path + query. If invalid, returns `true` and shows the 404 page. Shared with `apps/admin`. |
 
 ---
 
@@ -135,7 +134,7 @@ The `BackendConfigurationService` from `@flaps/core` reads this config.
 ## Testing
 
 Runner: `@angular/build:unit-test` (Vitest 5, zoneless) using the `auth:build:unit-test` build configuration and
-`vitest-base.config.mts` (coverage dir). Specs in `apps/auth/src/app` cover `AppComponent` and `fallbackRedirectGuard`;
+`vitest-base.config.mts` (coverage dir). Specs in `apps/auth/src/app` cover `AppComponent`;
 the auth flow tests live in `libs/user`. Keep at least one spec here: the builder fails with "No tests found" and has
 no `passWithNoTests` option.
 

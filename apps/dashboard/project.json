@@ -83,6 +83,7 @@
       },
       "configurations": {
         "production": {
+          "baseHref": "/rag/",
           "optimization": {
             "scripts": true,
             "styles": {
@@ -136,6 +137,7 @@
           ]
         },
         "local-stage": {
+          "baseHref": "/rag/",
           "aot": false,
           "subresourceIntegrity": false,
           "optimization": false,
@@ -179,6 +181,7 @@
           ]
         },
         "local-stage-proxy": {
+          "baseHref": "/rag/",
           "aot": false,
           "subresourceIntegrity": false,
           "optimization": false,
@@ -233,6 +236,7 @@
           "namedChunks": true
         },
         "local-dev": {
+          "baseHref": "/rag/",
           "aot": false,
           "subresourceIntegrity": false,
           "optimization": false,
@@ -276,6 +280,7 @@
           ]
         },
         "local-dev-proxy": {
+          "baseHref": "/rag/",
           "aot": false,
           "subresourceIntegrity": false,
           "optimization": false,
@@ -319,6 +324,7 @@
           ]
         },
         "local-prod": {
+          "baseHref": "/rag/",
           "aot": false,
           "subresourceIntegrity": false,
           "optimization": false,
@@ -369,7 +375,12 @@
       "continuous": true,
       "options": {
         "buildTarget": "dashboard:build",
-        "allowedHosts": ["rag.stashify.cloud", "rag.gcp-global-dev-1.nuclia.io"]
+        "allowedHosts": [
+          "rag.stashify.cloud",
+          "rag.gcp-global-dev-1.nuclia.io",
+          "platform.stashify.cloud",
+          "platform.gcp-global-dev-1.nuclia.io"
+        ]
       },
       "configurations": {
         "production": {

@@ -1,4 +1,4 @@
-import { getSafeRedirectOrigin } from './safe-redirect';
+import { getSafeRedirectBaseUrl, getSafeRedirectOrigin } from './safe-redirect';
 
 describe('getSafeRedirectOrigin', () => {
   const apiOrigin = 'https://accounts.stashify.cloud';
@@ -48,5 +48,32 @@ describe('getSafeRedirectOrigin', () => {
 
   it('returns null for an empty string', () => {
     expect(getSafeRedirectOrigin('', apiOrigin)).toBeNull();
+  });
+});
+
+describe('getSafeRedirectBaseUrl', () => {
+  const apiOrigin = 'https://accounts.stashify.cloud';
+
+  it('keeps the app base path without trailing slash', () => {
+    expect(getSafeRedirectBaseUrl('https://platform.stashify.cloud/rag/', apiOrigin)).toBe(
+      'https://platform.stashify.cloud/rag',
+    );
+  });
+
+  it('returns the bare origin when the url has no base path', () => {
+    expect(getSafeRedirectBaseUrl('https://rao.stashify.cloud', apiOrigin)).toBe('https://rao.stashify.cloud');
+  });
+
+  it('drops a path that is not a known app base path', () => {
+    expect(getSafeRedirectBaseUrl('https://platform.stashify.cloud/some/section', apiOrigin)).toBe(
+      'https://platform.stashify.cloud',
+    );
+    expect(getSafeRedirectBaseUrl('https://platform.stashify.cloud/ragged', apiOrigin)).toBe(
+      'https://platform.stashify.cloud',
+    );
+  });
+
+  it('rejects a different main domain', () => {
+    expect(getSafeRedirectBaseUrl('https://platform.evil.com/rag', apiOrigin)).toBeNull();
   });
 });

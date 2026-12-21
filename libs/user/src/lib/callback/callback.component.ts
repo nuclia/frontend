@@ -5,6 +5,7 @@ import {
   BackendConfigurationService,
   cutTrailingSlash,
   getAppBaseUrl,
+  getSafeRedirectBaseUrl,
   SAMLService,
   SDKService,
   SsoService,
@@ -15,6 +16,9 @@ import { SisToastService } from '@nuclia/sistema';
 import { take } from 'rxjs';
 import { getLoginErrorMessageKey, isCameFromLegit } from '../login-error.util';
 import { UserContainerComponent } from '../user-container';
+
+const FORBIDDEN_RESTART_KEY = 'OAUTH_FORBIDDEN_RESTART';
+const FORBIDDEN_RESTART_WINDOW_MS = 60_000;
 
 @Component({
   selector: 'stf-user-callback',
@@ -41,6 +45,16 @@ export class CallbackComponent implements OnInit {
   ngOnInit() {
     const queryParams = this.route.snapshot.queryParams;
     if (queryParams['error']) {
+      if (queryParams['error'] === 'request_forbidden' && this.canRestartAfterForbidden()) {
+        // Hydra ties the login to the browser session that started the OAuth flow. A login_challenge carried by an
+        // email link (setup/reset) and finished in another browser or private window has no CSRF cookie there.
+        // Start a fresh flow in this browser instead of treating the user as unregistered.
+        this.restartOAuthFromOriginatingApp(
+          'login.error.session_expired',
+          queryParams['state'] ? this.decodeCameFrom(queryParams['state']) : undefined,
+        );
+        return;
+      }
       this.toaster.error(queryParams['error_description'] || 'login.error.oops');
       this.router.navigate(['/user/signup'], {
         relativeTo: this.route,
@@ -76,6 +90,7 @@ export class CallbackComponent implements OnInit {
         next: (res) => {
           if (res.success) {
             const successCameFrom = res.state.came_from;
+            const safeCameFrom = this.getSafeCameFrom(successCameFrom);
             const awsMarketplaceFlow = res.state['aws_marketplace_flow'];
             if (awsMarketplaceFlow === 'setup' || awsMarketplaceFlow === 'login') {
               this.navigateAfterAwsMarketplaceLogin(awsMarketplaceFlow, res.state['aws_marketplace_account_id']);
@@ -91,12 +106,8 @@ export class CallbackComponent implements OnInit {
                 },
                 queryParams['state'],
               );
-            } else if (
-              successCameFrom &&
-              !this.isCurrentApp(successCameFrom) &&
-              isCameFromLegit(successCameFrom, this.config.getAPIOrigin())
-            ) {
-              window.location.href = successCameFrom;
+            } else if (safeCameFrom && !this.isCurrentApp(safeCameFrom)) {
+              window.location.href = safeCameFrom;
             } else {
               this.navigateAfterLogin(res.state?.['redirect_after_eula']);
             }
@@ -202,6 +213,16 @@ export class CallbackComponent implements OnInit {
     }
   }
 
+  // Guards against a restart loop if Hydra keeps refusing the request.
+  private canRestartAfterForbidden(): boolean {
+    const lastRestart = Number(sessionStorage.getItem(FORBIDDEN_RESTART_KEY));
+    if (lastRestart && Date.now() - lastRestart < FORBIDDEN_RESTART_WINDOW_MS) {
+      return false;
+    }
+    sessionStorage.setItem(FORBIDDEN_RESTART_KEY, String(Date.now()));
+    return true;
+  }
+
   private getProvider() {
     if (this.route.snapshot.data['google']) {
       return 'Google';
@@ -216,8 +237,8 @@ export class CallbackComponent implements OnInit {
   private authenticate(token: AuthTokens, state?: string): void {
     this.sdk.nuclia.auth.authenticate(token);
     const decodedState = state ? this.ssoService.decodeState(state) : undefined;
-    const came_from = decodedState?.['came_from'];
-    if (came_from && !this.isCurrentApp(came_from) && isCameFromLegit(came_from, this.config.getAPIOrigin())) {
+    const came_from = this.getSafeCameFrom(decodedState?.['came_from']);
+    if (came_from && !this.isCurrentApp(came_from)) {
       window.location.href = `${came_from}${window.location.pathname}?token=${token.access_token}&refresh_token=${token.refresh_token}`;
     } else {
       this.navigateAfterLogin(decodedState?.['redirect_after_eula']);
@@ -232,7 +253,12 @@ export class CallbackComponent implements OnInit {
     this.router.navigate(['/setup_account'], { queryParams });
   }
 
-  // Several apps can share an origin (platform and admin under /admin), so compare origin + base path.
+  // `came_from` comes from the client-supplied state: only the origin and a known app base path are kept.
+  private getSafeCameFrom(cameFrom?: string): string | null {
+    return cameFrom ? getSafeRedirectBaseUrl(cameFrom, this.config.getAPIOrigin()) : null;
+  }
+
+  // Several apps can share an origin (e.g. `/rag` and `/admin` on the platform host), so compare origin + base path.
   private isCurrentApp(cameFrom: string): boolean {
     return cutTrailingSlash(cameFrom) === getAppBaseUrl();
   }
@@ -249,8 +275,9 @@ export class CallbackComponent implements OnInit {
   // the originating app (came_from) itself. Land on its root instead of a specific route
   // (e.g. /user/login-redirect) so we don't assume a route convention product teams may not share.
   private restartOAuthFromOriginatingApp(message: string, came_from?: string): void {
-    if (came_from && isCameFromLegit(came_from, this.config.getAPIOrigin())) {
-      const url = new URL(came_from);
+    const safeCameFrom = this.getSafeCameFrom(came_from);
+    if (safeCameFrom) {
+      const url = new URL(`${safeCameFrom}/`);
       url.searchParams.set('message', message);
       this.document.location.href = url.toString();
     } else {

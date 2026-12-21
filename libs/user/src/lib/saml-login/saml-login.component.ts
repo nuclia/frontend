@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { BackendConfigurationService } from '@flaps/core';
+import { BackendConfigurationService, getKnownBasePath } from '@flaps/core';
 import { isCameFromLegit } from '../login-error.util';
 
 @Component({
@@ -28,7 +28,8 @@ export class SamlLoginComponent implements OnInit {
         return;
       }
 
-      target.pathname = '/';
+      // Only the root or a known app base path (e.g. `/rag/`) is allowed, any other path is dropped.
+      target.pathname = `${getKnownBasePath(target.pathname)}/`;
       target.search = '';
       target.hash = '';
       target.searchParams.set('saml_ref', ref);

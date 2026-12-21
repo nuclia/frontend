@@ -21,7 +21,7 @@ import {
   tap,
   timer,
 } from 'rxjs';
-import { SDKService } from '@flaps/core';
+import { getAppBaseUrl, SDKService } from '@flaps/core';
 import { Account, FullAccountUser, FullKbUser, InviteKbData, KBRoles, WritableKnowledgeBox } from '@nuclia/core';
 import { SisModalService, SisToastService } from '@nuclia/sistema';
 import { SORTED_KB_ROLES } from '../utils';
@@ -149,7 +149,7 @@ export class UsersManageService {
   inviteUser(data: InviteKbData): Observable<void> {
     return this._kb.pipe(
       take(1),
-      switchMap((kb) => kb.inviteToKb(data)),
+      switchMap((kb) => kb.inviteToKb({ ...data, came_from: data.came_from || getAppBaseUrl() })),
       tap(() => this.updateUsers()),
     );
   }

@@ -97,7 +97,7 @@ export class TestPageModalComponent {
       if (this.featureFlagService.isStageOrDev) {
         params.append('env', 'dev');
       }
-      this.url.set(`${location.origin}/assets/test/index.html?${params.toString()}`);
+      this.url.set(`${new URL('assets/test/index.html', document.baseURI).href}?${params.toString()}`);
       this.form.markAsPristine();
     });
   }

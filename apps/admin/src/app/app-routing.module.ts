@@ -14,7 +14,7 @@ import {
   selectAccountManageGuard,
   setAccountGuard,
 } from '@flaps/common';
-import { authGuard, redirectToSignUp } from '@flaps/core';
+import { authGuard, fallbackRedirectGuard, redirectToSignUp } from '@flaps/core';
 import {
   AppLoginComponent,
   CallbackComponent,
@@ -26,7 +26,6 @@ import {
 } from '@nuclia/user';
 import { FeedbackComponent } from './account/billing/feedback/feedback.component';
 import { captureEntryContextGuard } from './capture-entry-context.guard';
-import { fallbackRedirectGuard } from './fallback-redirect.guard';
 import { EulaComponent } from './account/eula/eula.component';
 
 const routes: Routes = [

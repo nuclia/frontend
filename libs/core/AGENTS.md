@@ -37,6 +37,7 @@ libs/core/src/lib/
 │   ├── user.service.ts             # Current user info
 │   └── zone.service.ts             # Available deployment zones
 ├── auth/
+│   ├── fallback-redirect.guard.ts  # fallbackRedirectGuard — `**` catch-all: sends the user back to the app in `cameFrom` (validated), keeping path + query
 │   ├── auth.guard.ts               # authGuard (functional) — checks JWT_KEY or ?token= or ?signup_token=; SAML IdP-initiated logins always go through login
 │   ├── auth.service.ts             # Stores pre-login redirect URL in localStorage; setSignUpToken()
 │   ├── login.service.ts            # Password auth REST calls
@@ -115,7 +116,7 @@ Central source of truth for the currently active account/KB/ARAG. Application-le
 | `aragList`         | `Observable<IRetrievalAgentItem[]>` | All ARAGs for current account                                     |
 | `isAdminOrContrib` | `Observable<boolean>`               | True when the current KB or agent grants admin/contributor access |
 
-**Key methods:** `setCurrentAccount(slug)`, `setCurrentKnowledgeBox(accountId, kbId, zone?, force?)`, `setCurrentRetrievalAgent(accountId, aragId, zone?, force?)`, `refreshKbList()`, `refreshAragList()`, `cleanAccount()`, `getOriginForApp(prefix)` (builds another first-party app's origin — `rag`/`rao`/`admin`/`platform` — by swapping the subdomain prefix; used by `NavigationService` for cross-app links).
+**Key methods:** `setCurrentAccount(slug)`, `setCurrentKnowledgeBox(accountId, kbId, zone?, force?)`, `setCurrentRetrievalAgent(accountId, aragId, zone?, force?)`, `refreshKbList()`, `refreshAragList()`, `cleanAccount()`, `getOriginForApp(prefix)` (builds another first-party app's origin — `rag`/`rao`/`admin`/`platform` — by swapping the subdomain prefix; used by `NavigationService` for cross-app links). Apps served under the platform host (`rag` → `<platform origin>/rag`) return that origin plus base path, without trailing slash. Use `getSafeRedirectBaseUrl()` (not `getSafeRedirectOrigin()`) to validate a `came_from` URL while keeping its base path.
 
 ---
 
@@ -184,7 +185,7 @@ Account-management pages live on their own app (`apps/admin`), so several `Navig
 
 ## Guards
 
-Most guards live in `libs/common/src/lib/guards/`; `authGuard` and `redirectToSignUp` are defined in this lib (`src/lib/auth/auth.guard.ts`). All are wired into app routing via `@flaps/core`:
+Most guards live in `libs/common/src/lib/guards/`; `authGuard` and `redirectToSignUp` (`src/lib/auth/auth.guard.ts`) and `fallbackRedirectGuard` (`src/lib/auth/fallback-redirect.guard.ts`, the `**` catch-all of `apps/auth` and `apps/admin`) are defined in this lib. All are wired into app routing via `@flaps/core`:
 
 | Guard                          | Enforces                                                                                                                                                                                                                                                                      |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
