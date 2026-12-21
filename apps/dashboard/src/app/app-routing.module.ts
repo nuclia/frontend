@@ -45,7 +45,8 @@ import {
   WorkflowsComponent,
   WorkflowsListComponent,
 } from '@flaps/common';
-import { AppLoginComponent, CallbackComponent, FarewellComponent, RedirectComponent } from '@nuclia/user';
+import { AppLoginComponent, CallbackComponent, RedirectComponent } from '@nuclia/user';
+import { FarewellComponent } from '@progress/pdp-auth';
 
 import { authGuard, redirectToSignUp } from '@flaps/core';
 import { KnowledgeBoxComponent, KnowledgeBoxHomeComponent } from './knowledge-box';

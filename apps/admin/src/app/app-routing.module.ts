@@ -18,15 +18,15 @@ import { authGuard, fallbackRedirectGuard, redirectToSignUp } from '@flaps/core'
 import {
   AppLoginComponent,
   CallbackComponent,
-  FarewellComponent,
   RedirectComponent,
   SetAccessMethodComponent,
   TemporaryContextBoxSignupComponent,
   TestingAppSignupComponent,
 } from '@nuclia/user';
+import { FarewellComponent } from '@progress/pdp-auth';
 import { FeedbackComponent } from './account/billing/feedback/feedback.component';
-import { captureEntryContextGuard } from './capture-entry-context.guard';
 import { EulaComponent } from './account/eula/eula.component';
+import { captureEntryContextGuard } from './capture-entry-context.guard';
 
 const routes: Routes = [
   {
