@@ -1,19 +1,19 @@
-import { Inject, Injectable } from '@angular/core';
+import { inject, Inject, Injectable } from '@angular/core';
 import { Account } from '@nuclia/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
-import { SDKService } from '../api';
 import { StaticEnvironmentConfiguration } from '../config';
 
 @Injectable({
   providedIn: 'root',
 })
 export class SelectAccountKbService {
+  private sdk = inject(SDKService);
   private readonly accountsSubject = new BehaviorSubject<Account[] | null>(null);
 
   readonly accounts = this.accountsSubject.asObservable();
 
   constructor(
-    private sdk: SDKService,
     @Inject('staticEnvironmentConfiguration') private environment: StaticEnvironmentConfiguration,
   ) {}
 

@@ -1,16 +1,15 @@
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { inject, Injectable } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { BackendConfigurationService, SDKService } from '@flaps/core';
+import { BackendConfigurationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { forkJoin, map, of, switchMap, take } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AppTitleStrategy extends TitleStrategy {
+  private sdk = inject(SDKService);
   private backendConfig = inject(BackendConfigurationService);
-  constructor(
-    private readonly title: Title,
-    private sdk: SDKService,
-  ) {
+  constructor(private readonly title: Title) {
     super();
   }
 

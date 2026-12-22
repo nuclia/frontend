@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { catchError, combineLatest, filter, map, Observable, of, switchMap, take } from 'rxjs';
-import { BillingService, FeaturesService, NavigationService, SDKService } from '@flaps/core';
+import { BillingService, FeaturesService, NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { Account } from '@nuclia/core';
 import { SisModalService } from '@nuclia/sistema';
 import { ModalConfig, ModalRef } from '@guillotinaweb/pastanaga-angular';

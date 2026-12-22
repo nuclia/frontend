@@ -4,7 +4,7 @@ import { DatedRangeChartData, GroupedBarChartData, RangeChartData } from '../cha
 import { TranslateService } from '@ngx-translate/core';
 import { endOfDay, format, startOfDay, subDays, subHours } from 'date-fns';
 import { RemiQueryCriteria, RemiQueryResponse, RemiQueryResponseContextDetails, UsageAggregation } from '@nuclia/core';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { catchError } from 'rxjs/operators';
 import {
   RemiHealthAggregate,

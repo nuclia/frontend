@@ -1,6 +1,6 @@
 import type { Mock } from 'vitest';
 import { TestBed } from '@angular/core/testing';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { MockProvider } from 'ng-mocks';
 import { of, throwError } from 'rxjs';
 import { EMAIL_BATCH_SIZE, EmailService, getEmailErrorMessage } from './email.service';

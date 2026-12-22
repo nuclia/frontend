@@ -9,8 +9,8 @@ import {
   FeaturesService,
   NavigationService,
   NotificationService,
-  SDKService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   AvatarModel,
   PaAvatarModule,

@@ -2,13 +2,15 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  inject,
   OnDestroy,
   OnInit,
   ViewChild,
   ViewContainerRef,
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { BackendConfigurationService, SDKService, STFUtils } from '@flaps/core';
+import { BackendConfigurationService, STFUtils } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService as PaTranslateService, TranslationEntries } from '@guillotinaweb/pastanaga-angular';
 import { TranslateService } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
@@ -24,6 +26,7 @@ const userLocaleKey = 'NUCLIA_USER_LOCALE';
   imports: [RouterOutlet],
 })
 export class MainComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   @ViewChild('toastsContainer', { read: ViewContainerRef, static: true }) toastsContainer?: ViewContainerRef;
   version?: string;
 
@@ -33,7 +36,6 @@ export class MainComponent implements OnInit, OnDestroy {
     private paTranslate: PaTranslateService,
     private config: BackendConfigurationService,
     private ngxTranslate: TranslateService,
-    private sdk: SDKService,
     private cdr: ChangeDetectorRef,
   ) {
     const userLocale = localStorage.getItem(userLocaleKey);

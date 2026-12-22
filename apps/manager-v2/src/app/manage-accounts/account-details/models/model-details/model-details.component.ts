@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { combineLatest, filter, forkJoin, map, of, shareReplay, Subject, switchMap, takeUntil, tap } from 'rxjs';
 import { ManagerStore } from '../../../../manager.store';
@@ -7,7 +7,7 @@ import { PaButtonModule, PaTogglesModule } from '@guillotinaweb/pastanaga-angula
 import { ActivatedRoute } from '@angular/router';
 import { SisToastService } from '@nuclia/sistema';
 import { CustomModel } from '@nuclia/core';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 
 @Component({
   imports: [CommonModule, PaButtonModule, PaTogglesModule, ReactiveFormsModule],
@@ -15,6 +15,7 @@ import { SDKService } from '@flaps/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ModelDetailsComponent implements OnDestroy, OnInit {
+  private sdk = inject(SDKService);
   private unsubscribeAll = new Subject<void>();
 
   kbForm = new FormGroup<{ [key: string]: FormControl<boolean> }>({});
@@ -28,7 +29,6 @@ export class ModelDetailsComponent implements OnDestroy, OnInit {
 
   constructor(
     private store: ManagerStore,
-    private sdk: SDKService,
     private route: ActivatedRoute,
     private toast: SisToastService,
     private cdr: ChangeDetectorRef,

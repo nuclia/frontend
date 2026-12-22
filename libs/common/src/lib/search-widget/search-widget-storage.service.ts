@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { LOCAL_STORAGE } from '@ng-web-apis/common';
 import { AgenticConfig, SearchConfig, SearchConfigs, Widget } from '@nuclia/core';
 import { compareDesc } from 'date-fns';

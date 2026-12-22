@@ -1,7 +1,8 @@
 import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FeaturesService, ResourceListService, SDKService, UploadService } from '@flaps/core';
+import { FeaturesService, ResourceListService, UploadService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { SisToastService } from '@nuclia/sistema';
 import { EMPTY, of, Subject } from 'rxjs';
 import { ResourceCacheService } from '../resource-cache.service';

@@ -1,7 +1,7 @@
 import pagesData from './pages.json';
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { Account, Ask, RetrievalAgent, WritableKnowledgeBox } from '@nuclia/core';
 import { TranslateService } from '@ngx-translate/core';
 import { combineLatest, map, Observable, shareReplay, startWith, switchMap, take, throwError } from 'rxjs';

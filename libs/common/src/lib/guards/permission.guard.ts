@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
-import { NavigationService, SDKService } from '@flaps/core';
+import { NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { of } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
 

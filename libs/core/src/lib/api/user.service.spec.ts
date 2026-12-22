@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
+import { SDKService } from '@progress/pdp-app-core';
 import { of } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
-import { SDKService } from './sdk.service';
 
 import { RouterModule } from '@angular/router';
 import { UserService } from './user.service';

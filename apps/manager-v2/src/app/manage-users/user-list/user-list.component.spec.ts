@@ -13,7 +13,7 @@ import { of } from 'rxjs';
 import { UserService } from '../user.service';
 import { UserListComponent } from './user-list.component';
 import { ManagerStore } from '../../manager.store';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 
 describe('UserListComponent', () => {
   let component: UserListComponent;

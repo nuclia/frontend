@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { SDKService, UploadEventService } from '@flaps/core';
+import { UploadEventService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaIconModule, PaTogglesModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ExternalConnection, SyncConfigurationCreate } from '@nuclia/core';

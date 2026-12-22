@@ -1,7 +1,15 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, ViewEncapsulation } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  inject,
+  OnInit,
+  ViewEncapsulation,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { AccountBudget, BillingService, NavigationService, SDKService, STFUtils } from '@flaps/core';
+import { AccountBudget, BillingService, NavigationService, STFUtils } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { KnowledgeBoxCreation, LearningConfigurations } from '@nuclia/core';
 import { SisToastService, SpinnerComponent } from '@nuclia/sistema';
@@ -33,6 +41,7 @@ import { Step1BudgetComponent } from './step1-budget/step1-budget.component';
   encapsulation: ViewEncapsulation.None,
 })
 export class AwsOnboardingComponent implements OnInit {
+  private sdk = inject(SDKService);
   step = -1;
 
   account = this.sdk.currentAccount;
@@ -43,7 +52,6 @@ export class AwsOnboardingComponent implements OnInit {
 
   constructor(
     private cdr: ChangeDetectorRef,
-    private sdk: SDKService,
     private billing: BillingService,
     private toast: SisToastService,
     private navigation: NavigationService,

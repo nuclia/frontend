@@ -2,7 +2,8 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { FeaturesService, SDKService, ZoneService } from '@flaps/core';
+import { FeaturesService, ZoneService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   HeaderCell,
   PaButtonModule,

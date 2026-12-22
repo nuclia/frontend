@@ -1,12 +1,13 @@
 import { AsyncPipe, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MetricsService } from '@flaps/common';
-import { FeaturesService, NavigationService, SDKService } from '@flaps/core';
+import { FeaturesService, NavigationService } from '@flaps/core';
 import { ModalConfig, PaIconModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IKnowledgeBoxItem, UsagePoint, UsageType } from '@nuclia/core';
 import { SisModalService } from '@nuclia/sistema';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   combineLatest,
   filter,
@@ -19,6 +20,7 @@ import {
   take,
   takeUntil,
 } from 'rxjs';
+
 import { InviteCollaboratorsModalComponent } from '../invite-collaborators-modal';
 import { NucliaTokensComponent } from '../nuclia-tokens/nuclia-tokens.component';
 
@@ -30,6 +32,7 @@ import { NucliaTokensComponent } from '../nuclia-tokens/nuclia-tokens.component'
   imports: [NucliaTokensComponent, PaIconModule, AsyncPipe, DecimalPipe, TranslatePipe],
 })
 export class AccountHomeComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   unsubscribeAll = new Subject<void>();
   account$ = this.metrics.account$;
   isTrial = this.features.isTrial;
@@ -42,7 +45,6 @@ export class AccountHomeComponent implements OnInit, OnDestroy {
   tokensCount?: { [key: string]: number };
 
   constructor(
-    private sdk: SDKService,
     private cdr: ChangeDetectorRef,
     private navigation: NavigationService,
     private metrics: MetricsService,

@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { getAppBaseUrl, LowerCaseInputDirective, NavigationService, SDKService, UserService } from '@flaps/core';
+import { getAppBaseUrl, LowerCaseInputDirective, NavigationService, UserService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalRef,
   PaButtonModule,
@@ -34,6 +35,7 @@ import { catchError, take } from 'rxjs/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InviteCollaboratorsModalComponent {
+  private sdk = inject(SDKService);
   selectedRadio: 'kb' | 'sso' | 'invite' = 'kb';
   accountSettingsUrl = '';
 
@@ -46,7 +48,6 @@ export class InviteCollaboratorsModalComponent {
     private cdr: ChangeDetectorRef,
     private navigation: NavigationService,
     private toast: SisToastService,
-    private sdk: SDKService,
     private translate: TranslateService,
     private router: Router,
     private userService: UserService,

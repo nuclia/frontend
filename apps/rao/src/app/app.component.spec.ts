@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { BackendConfigurationService, SDKService, STFSplashScreenService, UserService } from '@flaps/core';
+import { BackendConfigurationService, STFSplashScreenService, UserService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService as PaTranslateService } from '@guillotinaweb/pastanaga-angular';
 import { TranslateService } from '@ngx-translate/core';
 import { Subject } from 'rxjs';

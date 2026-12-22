@@ -1,9 +1,9 @@
 import { inject, Inject, Injectable } from '@angular/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { BehaviorSubject, combineLatest, map, Observable, of, shareReplay, switchMap } from 'rxjs';
 import { fromFetch } from 'rxjs/fetch';
 import SparkMD5 from 'spark-md5';
 import { BackendConfigurationService, StaticEnvironmentConfiguration } from '../config';
-import { SDKService } from '../api/sdk.service';
 
 export interface Features {
   [key: string]: boolean | undefined;
@@ -28,6 +28,7 @@ const stageFeatures: Features = {};
 
 @Injectable({ providedIn: 'root' })
 export class FeatureFlagService {
+  private sdk = inject(SDKService);
   private backendConfig = inject(BackendConfigurationService);
   private accountMd5 = this.sdk.hasAccount.pipe(
     switchMap((hasAccount) =>
@@ -105,7 +106,6 @@ export class FeatureFlagService {
     !this.environment.production;
 
   constructor(
-    private sdk: SDKService,
     @Inject('staticEnvironmentConfiguration') private environment: StaticEnvironmentConfiguration,
   ) {}
 

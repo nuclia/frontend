@@ -3,7 +3,8 @@ import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { TokenDialogComponent } from '@flaps/common';
-import { FeaturesService, NavigationService, SDKService } from '@flaps/core';
+import { FeaturesService, NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaDateTimeModule, PaTableModule, PaTooltipModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NUAClient } from '@nuclia/core';
@@ -20,6 +21,7 @@ import { ClientDialogComponent, ClientDialogData } from './client-dialog/client-
   imports: [PaTableModule, PaTooltipModule, PaDateTimeModule, PaButtonModule, AsyncPipe, DecimalPipe, TranslatePipe],
 })
 export class AccountNUAComponent {
+  private sdk = inject(SDKService);
   private destroyRef = inject(DestroyRef);
 
   clients$ = this.nua.clients;
@@ -28,7 +30,6 @@ export class AccountNUAComponent {
   constructor(
     private nua: AccountNUAService,
     private router: Router,
-    private sdk: SDKService,
     private navigation: NavigationService,
     private features: FeaturesService,
     private modalService: SisModalService,

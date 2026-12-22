@@ -20,7 +20,8 @@ import {
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { cloneDeep, FeaturesService, NavigationService, SDKService, STFUtils } from '@flaps/core';
+import { cloneDeep, FeaturesService, NavigationService, STFUtils } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   AccordionBodyDirective,
   AccordionComponent,

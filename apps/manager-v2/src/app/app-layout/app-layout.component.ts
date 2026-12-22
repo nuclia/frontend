@@ -1,7 +1,8 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { BackendConfigurationService, SDKService, UserService } from '@flaps/core';
+import { BackendConfigurationService, UserService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { AvatarModel, PaAvatarModule, PaDropdownModule, PaPopupModule } from '@guillotinaweb/pastanaga-angular';
 import { SisModalService } from '@nuclia/sistema';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -24,6 +25,7 @@ import { ManagerStore } from '../manager.store';
   ],
 })
 export class AppLayoutComponent {
+  private sdk = inject(SDKService);
   userInfo = this.userService.userInfo;
   avatar: Observable<AvatarModel> = this.userInfo.pipe(
     filter((userInfo) => !!userInfo),
@@ -43,7 +45,6 @@ export class AppLayoutComponent {
 
   constructor(
     private userService: UserService,
-    private sdk: SDKService,
     private modalService: SisModalService,
   ) {
     this.showDeprecationModal();

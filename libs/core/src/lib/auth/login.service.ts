@@ -1,5 +1,7 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { Observable } from 'rxjs';
+import { BackendConfigurationService } from '../config';
 import {
   RecoverData,
   ResetData,
@@ -10,16 +12,14 @@ import {
   SignupData,
   SignupResponse,
 } from '../models';
-import { SDKService } from '../api';
-import { BackendConfigurationService } from '../config';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LoginService {
+  private sdk = inject(SDKService);
   constructor(
     private config: BackendConfigurationService,
-    private sdk: SDKService,
   ) {}
 
   recover(data: RecoverData, token: string): Observable<ResetResponse> {

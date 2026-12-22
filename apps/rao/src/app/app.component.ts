@@ -1,7 +1,16 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+  ViewContainerRef,
+} from '@angular/core';
 
 import { RouterOutlet } from '@angular/router';
-import { BackendConfigurationService, SDKService, STFSplashScreenService, STFUtils, UserService } from '@flaps/core';
+import { BackendConfigurationService, STFSplashScreenService, STFUtils, UserService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService as PaTranslateService, TranslationEntries } from '@guillotinaweb/pastanaga-angular';
 import { TranslateService } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
@@ -15,6 +24,7 @@ import { takeUntil } from 'rxjs/operators';
   imports: [RouterOutlet],
 })
 export class AppComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   @ViewChild('toastsContainer', { read: ViewContainerRef, static: true }) toastsContainer?: ViewContainerRef;
 
   private unsubscribeAll: Subject<void>;
@@ -27,7 +37,6 @@ export class AppComponent implements OnInit, OnDestroy {
     private config: BackendConfigurationService,
     private paTranslate: PaTranslateService,
     private ngxTranslate: TranslateService,
-    private sdk: SDKService,
   ) {
     this.unsubscribeAll = new Subject();
 

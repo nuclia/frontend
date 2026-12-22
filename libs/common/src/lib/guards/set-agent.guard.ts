@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
-import { FeaturesService, SDKService } from '@flaps/core';
+import { FeaturesService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { filter, map, of, switchMap, take } from 'rxjs';
 
 export const setAgentGuard = (route: ActivatedRouteSnapshot) => {

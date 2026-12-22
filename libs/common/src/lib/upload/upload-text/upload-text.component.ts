@@ -1,6 +1,7 @@
 import { DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
-import { PENDING_RESOURCES_LIMIT, SDKService, UploadService } from '@flaps/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
+import { PENDING_RESOURCES_LIMIT, UploadService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   markForCheck,
   ModalRef,
@@ -41,6 +42,7 @@ interface Row {
   ],
 })
 export class UploadTextComponent {
+  private sdk = inject(SDKService);
   isUploading = false;
   csv: Row[] = [];
   pendingResourcesLimit = PENDING_RESOURCES_LIMIT;
@@ -50,7 +52,6 @@ export class UploadTextComponent {
     private uploadService: UploadService,
     private toaster: SisToastService,
     private cdr: ChangeDetectorRef,
-    private sdk: SDKService,
   ) {}
 
   close(): void {

@@ -1,7 +1,8 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
-import { BackendConfigurationService, SDKService, SelectAccountKbService } from '@flaps/core';
+import { BackendConfigurationService, SelectAccountKbService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaIconModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Account } from '@nuclia/core';

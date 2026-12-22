@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@angular/core';
+import { inject, Inject, Injectable } from '@angular/core';
 import { NavigationEnd, Router, UrlTree } from '@angular/router';
 import { WINDOW } from '@ng-web-apis/common';
 // eslint-disable-next-line @nx/enforce-module-boundaries
@@ -7,9 +7,9 @@ import {
   AccountEntryOriginClient,
   AuthService,
   OAuthService,
-  SDKService,
   StaticEnvironmentConfiguration,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   BehaviorSubject,
   combineLatest,
@@ -33,6 +33,7 @@ const IN_ARAG = /at\/[^/]+\/[^/]+\/arag/;
   providedIn: 'root',
 })
 export class NavigationService {
+  private sdk = inject(SDKService);
   inAdminApp = this.environment.client === 'admin';
   inRaoApp = this.environment.client === 'rao';
   inDashboard = this.environment.client === 'dashboard';
@@ -43,7 +44,6 @@ export class NavigationService {
     private router: Router,
     private authService: AuthService,
     private oAuthService: OAuthService,
-    private sdk: SDKService,
     private entryContext: AccountEntryContextService,
     private backendConfig: BackendConfigurationService,
     @Inject(WINDOW) private window: Window,

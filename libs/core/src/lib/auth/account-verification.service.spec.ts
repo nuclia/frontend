@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { SDKService } from '@progress/pdp-app-core';
 import { MockProvider } from 'ng-mocks';
-import { SDKService } from '../api';
-import { AuthService } from './auth.service';
+import { of } from 'rxjs';
 import { AccountVerificationService, PENDING_ACCOUNT_DELETE_KEY } from './account-verification.service';
+import { AuthService } from './auth.service';
 
 describe('AccountVerificationService', () => {
   let service: AccountVerificationService;

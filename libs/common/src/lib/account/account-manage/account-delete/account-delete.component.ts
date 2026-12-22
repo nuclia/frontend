@@ -1,8 +1,9 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { AccountVerificationService, NavigationService, SDKService, UserService } from '@flaps/core';
+import { AccountVerificationService, NavigationService, UserService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { ModalRef, PaButtonModule, PaModalModule, PaTogglesModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SisToastService, SpinnerComponent } from '@nuclia/sistema';
@@ -25,6 +26,7 @@ import { OtpInputComponent } from './otp-input/otp-input.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountDeleteComponent implements OnInit {
+  private sdk = inject(SDKService);
   loading = signal(false);
   deleteAccount = signal(false);
   keepUser = signal<'yes' | 'no' | undefined>(undefined);
@@ -43,7 +45,6 @@ export class AccountDeleteComponent implements OnInit {
 
   constructor(
     public modal: ModalRef,
-    private sdk: SDKService,
     private toaster: SisToastService,
     private router: Router,
     private navigation: NavigationService,

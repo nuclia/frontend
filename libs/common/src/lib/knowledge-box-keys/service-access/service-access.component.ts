@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { ReactiveFormsModule, UntypedFormBuilder, Validators } from '@angular/forms';
-import { FeaturesService, HintComponent, SDKService } from '@flaps/core';
+import { FeaturesService, HintComponent } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaTextFieldModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ServiceAccount, ServiceAccountCreation } from '@nuclia/core';
@@ -19,6 +20,7 @@ import { KB_ROLE_TITLES, SORTED_KB_ROLES } from '../../utils';
   imports: [TranslatePipe, PaButtonModule, ReactiveFormsModule, PaTextFieldModule, CommonModule, HintComponent],
 })
 export class ServiceAccessComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   isTrial = this.features.isTrial;
   serviceAccess: ServiceAccount[] | undefined;
   expandedSAs: string[] = [];
@@ -53,7 +55,6 @@ export class ServiceAccessComponent implements OnInit, OnDestroy {
     private formBuilder: UntypedFormBuilder,
     private cdr: ChangeDetectorRef,
     private modalService: SisModalService,
-    private sdk: SDKService,
     private features: FeaturesService,
     private toaster: SisToastService,
   ) {}

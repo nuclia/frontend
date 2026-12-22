@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { UserService } from './user.service';
 import { MockProvider } from 'ng-mocks';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { of } from 'rxjs';
 
 describe('UserService', () => {

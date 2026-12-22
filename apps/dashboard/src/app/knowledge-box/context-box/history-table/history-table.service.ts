@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { ConversationField, FIELD_TYPE, IResource, Message, Resource, Search, SortField } from '@nuclia/core';
 import { BehaviorSubject, finalize, forkJoin, map, Observable, of, shareReplay, switchMap, take, tap } from 'rxjs';
 import { DEFAULT_PAGE_SIZE, HISTORY_FIELD, HISTORY_LABEL } from '../context-box/context-box.service';

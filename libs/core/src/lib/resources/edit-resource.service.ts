@@ -24,6 +24,7 @@ import {
   UserClassification,
 } from '@nuclia/core';
 import { SisModalService, SisToastService } from '@nuclia/sistema';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   BehaviorSubject,
   catchError,
@@ -41,7 +42,6 @@ import {
   throwError,
 } from 'rxjs';
 import { FeaturesService } from '../analytics';
-import { SDKService } from '../api';
 import { generatedEntitiesColor, getNerFamilyTitle } from '../models/ner.model';
 import { NavigationService } from '../services/navigation.service';
 import {

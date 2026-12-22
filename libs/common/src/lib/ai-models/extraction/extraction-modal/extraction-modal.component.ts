@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { FormControl, FormControlStatus, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FeaturesService, SDKService } from '@flaps/core';
+import { FeaturesService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalRef,
   PaButtonModule,

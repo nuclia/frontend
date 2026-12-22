@@ -6,14 +6,15 @@ import {
   ChangeDetectorRef,
   Component,
   ElementRef,
+  inject,
   Input,
   OnChanges,
   ViewChild,
   ViewEncapsulation,
 } from '@angular/core';
 import { PaButtonModule, PaExpanderModule, PaIconModule } from '@guillotinaweb/pastanaga-angular';
+import { SDKService } from '@progress/pdp-app-core';
 import { delay, map, take } from 'rxjs';
-import { SDKService } from '../../api';
 
 @Component({
   selector: 'ncom-hint',
@@ -24,6 +25,7 @@ import { SDKService } from '../../api';
   imports: [PaExpanderModule, PaIconModule, PaButtonModule],
 })
 export class HintComponent implements AfterContentInit, AfterViewInit, OnChanges {
+  private sdk = inject(SDKService);
   @Input() learnMore?: string;
   @Input() label?: string;
   @Input() values?: { [key: string]: string } | null;
@@ -40,7 +42,6 @@ export class HintComponent implements AfterContentInit, AfterViewInit, OnChanges
   copyIcon: 'copy' | 'check' = 'copy';
 
   constructor(
-    private sdk: SDKService,
     private cdr: ChangeDetectorRef,
   ) {}
 

@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
-import { OAuthService, SDKService, SelectAccountKbService, UserService } from '@flaps/core';
+import { OAuthService, SelectAccountKbService, UserService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { catchError, forkJoin, of, switchMap } from 'rxjs';
 import { filter, map, take } from 'rxjs/operators';
 

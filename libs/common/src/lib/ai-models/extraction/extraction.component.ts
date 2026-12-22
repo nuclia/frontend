@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
-import { FeaturesService, SDKService } from '@flaps/core';
+import { FeaturesService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { ModalConfig, PaButtonModule, PaTableModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {

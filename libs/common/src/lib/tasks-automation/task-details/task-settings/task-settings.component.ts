@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { LabelModule, ParametersTableComponent, SDKService } from '@flaps/core';
+import { LabelModule, ParametersTableComponent } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaTableModule, PaTextFieldModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import {

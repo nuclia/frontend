@@ -4,11 +4,11 @@ import { ActivatedRoute } from '@angular/router';
 import {
   AnalyticsService,
   NavigationService,
-  SDKService,
   SelectAccountKbService,
   STFUtils,
   UserService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Account, KnowledgeBoxCreation, LearningConfigurations, SignUpInfo, WorkflowType } from '@nuclia/core';

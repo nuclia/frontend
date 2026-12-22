@@ -1,26 +1,27 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Welcome } from '@nuclia/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { BehaviorSubject, catchError, EMPTY, filter, map, Observable, switchMap } from 'rxjs';
-import { AuthService } from '../auth/auth.service';
+
+import { AuthService } from '../auth';
 import { getPathWithoutBase } from '../utils/base-path';
-import { SDKService } from './sdk.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
+  private route = inject(ActivatedRoute);
+  private sdk = inject(SDKService);
+  private authService = inject(AuthService);
+
   private userInfoSubject = new BehaviorSubject<Welcome | undefined>(undefined);
   readonly userInfo = this.userInfoSubject.asObservable();
   readonly userPrefs = this.userInfoSubject.pipe(map((user) => user?.preferences));
   readonly userType = this.userPrefs.pipe(map((pref) => pref?.type));
   readonly hasOwnAccount = this.userInfo.pipe(map((info) => (info?.dependant_accounts.length || 0) > 0));
 
-  constructor(
-    private sdk: SDKService,
-    private authService: AuthService,
-    private route: ActivatedRoute,
-  ) {
+  constructor() {
     this.sdk.nuclia.auth
       .isAuthenticated()
       .pipe(

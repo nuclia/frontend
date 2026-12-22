@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { Observable } from 'rxjs';
-import { SDKService } from '../api';
 import { getPathWithoutBase } from '../utils/base-path';
 import { AuthService } from './auth.service';
 
@@ -15,8 +15,8 @@ type PendingDeleteMap = Record<string, number>;
   providedIn: 'root',
 })
 export class AccountVerificationService {
+  private sdk = inject(SDKService);
   constructor(
-    private sdk: SDKService,
     private authService: AuthService,
   ) {}
 

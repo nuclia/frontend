@@ -9,9 +9,9 @@ import {
   FileDropDirective,
   FileSelectDirective,
   getFilesGroupedByType,
-  SDKService,
   SizePipe,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalConfig,
   PaButtonModule,

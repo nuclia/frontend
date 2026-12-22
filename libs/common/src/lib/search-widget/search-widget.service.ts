@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { BackendConfigurationService, SDKService, STFUtils } from '@flaps/core';
+import { BackendConfigurationService, STFUtils } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { ModalConfig } from '@guillotinaweb/pastanaga-angular';
 import { LOCAL_STORAGE } from '@ng-web-apis/common';
 import { TranslateService } from '@ngx-translate/core';

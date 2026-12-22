@@ -6,13 +6,13 @@ import {
   injectScript,
   NavigationService,
   RecurrentPriceInterval,
-  SDKService,
   StripeCustomer,
   StripeSubscription,
   StripeSubscriptionCreation,
   SubscriptionError,
   UserService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService } from '@ngx-translate/core';
 import { Account } from '@nuclia/core';
 import { SisModalService, SisToastService } from '@nuclia/sistema';

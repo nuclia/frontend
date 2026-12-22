@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { MockProvider } from 'ng-mocks';
 import { ReplaySubject } from 'rxjs';
-import { FeaturesService, SDKService, GETTING_STARTED_DONE_KEY } from '@flaps/core';
+import { FeaturesService, GETTING_STARTED_DONE_KEY } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { WritableKnowledgeBox } from '@nuclia/core';
 import { KbOnboardingStateService } from './kb-onboarding-state.service';
 import { KbOnboardingEntry } from './kb-onboarding-state.model';

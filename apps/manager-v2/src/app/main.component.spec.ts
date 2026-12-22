@@ -1,7 +1,8 @@
 import { EventEmitter } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
-import { BackendConfigurationService, SDKService } from '@flaps/core';
+import { BackendConfigurationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService as PaTranslateService } from '@guillotinaweb/pastanaga-angular';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import { MockProvider } from 'ng-mocks';

@@ -1,21 +1,21 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { EntitiesGroup, IKnowledgeBox } from '@nuclia/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { BehaviorSubject, EMPTY, Observable } from 'rxjs';
 import { catchError, filter, switchMap, take, tap } from 'rxjs/operators';
-import { SDKService } from '../api';
 import { getNerFamilyTitle, NerFamily } from '../models/ner.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class NerService {
+  private sdk = inject(SDKService);
   private entitiesSubject = new BehaviorSubject<{ [key: string]: NerFamily } | null>(null);
 
   entities = this.entitiesSubject.asObservable();
 
   constructor(
-    private sdk: SDKService,
     private translate: TranslateService,
   ) {
     this.sdk.currentKb

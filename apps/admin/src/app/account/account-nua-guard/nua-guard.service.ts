@@ -1,5 +1,5 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { NuaGuardPolicy, NuaGuardPolicyPayload } from '@nuclia/core';
 import { Observable, switchMap, take, tap } from 'rxjs';
 

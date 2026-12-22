@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { NavigationService, SDKService } from '@flaps/core';
+import { NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { combineLatest, filter, forkJoin, map, merge, of, shareReplay, Subject, switchMap, take, tap } from 'rxjs';
 import {
   AutomatedTask,

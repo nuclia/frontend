@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
-import { SDKService } from '@flaps/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { ModalRef, PaButtonModule, PaModalModule, PaTableModule, PaTabsModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BadgeComponent, InfoCardComponent } from '@nuclia/sistema';
@@ -23,6 +23,7 @@ const OMITTED_HEADERS = new Set(['Authorization', 'x-ndb-client']);
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchRequestModalComponent {
+  private sdk = inject(SDKService);
   url = this.sdk.nuclia.rest.getFullUrl(this.modal.config?.data?.['endpoint'] || '');
 
   payload = Object.entries(this.modal.config?.data?.['params'] || {})
@@ -50,7 +51,6 @@ export class SearchRequestModalComponent {
 
   constructor(
     public modal: ModalRef<{ [key: string]: any }>,
-    private sdk: SDKService,
     private cdr: ChangeDetectorRef,
   ) {}
 

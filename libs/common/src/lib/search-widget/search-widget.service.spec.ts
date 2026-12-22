@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { DomSanitizer } from '@angular/platform-browser';
-import { BackendConfigurationService, SDKService } from '@flaps/core';
+import { BackendConfigurationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { LOCAL_STORAGE } from '@ng-web-apis/common';
 import { TranslateService } from '@ngx-translate/core';
 import { NUCLIA_STANDARD_SEARCH_CONFIG, Widget } from '@nuclia/core';

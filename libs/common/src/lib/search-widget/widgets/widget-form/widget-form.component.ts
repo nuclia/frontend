@@ -12,7 +12,8 @@ import {
 } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { deepEqual, FeaturesService, NavigationService, SDKService } from '@flaps/core';
+import { deepEqual, FeaturesService, NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   AccordionBodyDirective,
   AccordionItemComponent,

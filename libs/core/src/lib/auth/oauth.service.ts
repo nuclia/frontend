@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { OAuthConsentData, OAuthLoginData } from '../models';
-import { SDKService } from '../api';
 
 export type OAuthErrors =
   | 'login_error'

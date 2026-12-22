@@ -1,5 +1,5 @@
 import { AsyncPipe, CurrencyPipe, NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, Inject, OnDestroy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import {
@@ -8,9 +8,9 @@ import {
   Currency,
   FeaturesService,
   NavigationService,
-  SDKService,
   STFPipesModule,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaIconModule } from '@guillotinaweb/pastanaga-angular';
 import { WINDOW } from '@ng-web-apis/common';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -52,6 +52,7 @@ import { ManualSubscriptionComponent } from './manual-subscription/manual-subscr
   ],
 })
 export class SubscriptionsComponent implements OnDestroy {
+  private sdk = inject(SDKService);
   accountType = this.billing.type.pipe(shareReplay(1));
   currency = new BehaviorSubject<Currency | undefined>(undefined);
   canSelectCurrency = false;
@@ -87,7 +88,6 @@ export class SubscriptionsComponent implements OnDestroy {
     private accountService: AccountService,
     private subscriptionService: SubscriptionService,
     private features: FeaturesService,
-    private sdk: SDKService,
     private navigation: NavigationService,
     private router: Router,
     @Inject(WINDOW) private window: Window,

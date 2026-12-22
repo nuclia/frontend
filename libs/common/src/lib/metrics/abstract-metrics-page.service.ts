@@ -1,7 +1,7 @@
 import { DestroyRef, Signal, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY, Observable, Subject, catchError, exhaustMap, switchMap } from 'rxjs';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService } from '@ngx-translate/core';
 
 /**

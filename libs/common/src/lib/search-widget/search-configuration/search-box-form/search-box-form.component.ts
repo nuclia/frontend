@@ -10,7 +10,8 @@ import {
   Output,
 } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { FeaturesService, FilterExpressionModalComponent, LabelsService, SDKService } from '@flaps/core';
+import { FeaturesService, FilterExpressionModalComponent, LabelsService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalConfig,
   OptionModel,

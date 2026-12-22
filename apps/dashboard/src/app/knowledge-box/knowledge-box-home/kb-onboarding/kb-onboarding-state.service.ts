@@ -1,6 +1,7 @@
 import { DestroyRef, inject, Injectable } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FeaturesService, GETTING_STARTED_DONE_KEY, SDKService, UploadEventService } from '@flaps/core';
+import { FeaturesService, GETTING_STARTED_DONE_KEY, UploadEventService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { BehaviorSubject, combineLatest, distinctUntilChanged, map, Observable, Subscription } from 'rxjs';
 import { KbOnboardingEntry, KbOnboardingStateMap, OnboardingStep } from './kb-onboarding-state.model';
 

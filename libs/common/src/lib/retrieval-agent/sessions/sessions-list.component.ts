@@ -18,9 +18,9 @@ import {
   PAGE_SIZES,
   ResourceListParams,
   ResourceNavigationService,
-  SDKService,
   searchResources,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   DropdownComponent,
   HeaderCell,

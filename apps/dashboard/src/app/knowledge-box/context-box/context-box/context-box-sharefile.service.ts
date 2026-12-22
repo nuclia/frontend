@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { ExternalConnection, NucliaDBConfig, SyncConfig, SyncConfiguration, SyncDriver } from '@nuclia/core';
 // eslint-disable-next-line @nx/enforce-module-boundaries
 import { ISyncEntity, SyncService } from '@nuclia/sync';

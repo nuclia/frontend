@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  inject,
   OnDestroy,
   OnInit,
   ViewEncapsulation,
@@ -18,9 +19,9 @@ import {
   isOriginalFieldId,
   NavigationService,
   ResourceNavigationService,
-  SDKService,
   UNAUTHORIZED_ICON,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalConfig,
   PaButtonModule,
@@ -65,6 +66,7 @@ const AUTO_FILE_FIELD_ID = /^[a-z0-9]{32}$/;
   ],
 })
 export class EditResourceComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   unsubscribeAll = new Subject<void>();
   isArag = combineLatest([this.route.data, this.features.unstable.retrievalAgents]).pipe(
     map(([data, isAragEnabled]) => isAragEnabled && data['mode'] === 'arag'),
@@ -137,7 +139,6 @@ export class EditResourceComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     private modal: SisModalService,
     private features: FeaturesService,
-    private sdk: SDKService,
     public resourceNavigationService: ResourceNavigationService,
     private resourceCacheService: ResourceCacheService,
   ) {

@@ -1,7 +1,8 @@
 import type { Mock } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MetricsService } from '@flaps/common';
-import { FeaturesService, NavigationService, SDKService, Zone, ZoneService } from '@flaps/core';
+import { FeaturesService, NavigationService, Zone, ZoneService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { IKnowledgeBoxItem, NUAClient, UsagePoint } from '@nuclia/core';
 import { MockProvider } from 'ng-mocks';
 import { BehaviorSubject, of, Subject } from 'rxjs';

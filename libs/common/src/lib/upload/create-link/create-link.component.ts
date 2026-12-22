@@ -1,14 +1,14 @@
 import { AsyncPipe, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   ExtractionSelectComponent,
   FeaturesService,
   LabelModule,
   PENDING_RESOURCES_LIMIT,
-  SDKService,
   UploadService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   IErrorMessages,
   ModalRef,
@@ -56,6 +56,7 @@ type UploadOption = 'one' | 'multiple' | 'csv';
   ],
 })
 export class CreateLinkComponent {
+  private sdk = inject(SDKService);
   linkForm = new FormGroup({
     link: new FormControl<string>('', { nonNullable: true, validators: [Validators.pattern(/^http(s?):\/\//)] }),
     links: new FormControl<string>('', {
@@ -100,7 +101,6 @@ export class CreateLinkComponent {
   constructor(
     public modal: ModalRef,
     private uploadService: UploadService,
-    private sdk: SDKService,
     private toaster: SisToastService,
     private cdr: ChangeDetectorRef,
     private features: FeaturesService,

@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal, ViewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
-import { SDKService, ZoneService } from '@flaps/core';
+import { ZoneService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   DropdownComponent,
   PaButtonModule,

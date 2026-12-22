@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { BackendConfigurationService, SDKService } from '@flaps/core';
+import { BackendConfigurationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService } from '@ngx-translate/core';
 import { FieldId, Resource } from '@nuclia/core';
 import { combineLatest, distinctUntilKeyChanged, filter, map, Observable, of, switchMap, tap } from 'rxjs';

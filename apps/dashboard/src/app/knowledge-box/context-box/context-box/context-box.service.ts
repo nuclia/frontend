@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { NotificationService, SDKService, STATUS_FACET, STFUtils, UploadService } from '@flaps/core';
+import { NotificationService, STATUS_FACET, STFUtils, UploadService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService } from '@ngx-translate/core';
 import {
   Ask,

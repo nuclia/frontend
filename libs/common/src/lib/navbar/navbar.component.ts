@@ -1,14 +1,14 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import {
   BackendConfigurationService,
   FeatureFlagService,
   FeaturesService,
   NavigationService,
-  SDKService,
   UnauthorizedFeatureDirective,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaFocusableModule, PaIconModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { combineLatest, filter, map, merge, Observable, of, Subject, switchMap, takeUntil } from 'rxjs';
@@ -29,6 +29,7 @@ import { combineLatest, filter, map, merge, Observable, of, Subject, switchMap, 
   ],
 })
 export class NavbarComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   unsubscribeAll = new Subject<void>();
   properKbId = combineLatest([this.sdk.currentAccount, this.sdk.currentKb]).pipe(
     map(([account, kb]) => {
@@ -100,7 +101,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
   constructor(
     private cdr: ChangeDetectorRef,
     private features: FeaturesService,
-    private sdk: SDKService,
     private router: Router,
     private navigationService: NavigationService,
     private backendConfig: BackendConfigurationService,

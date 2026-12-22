@@ -7,7 +7,7 @@ import { of } from 'rxjs';
 import { ManagerStore } from '../../manager.store';
 import { UserService } from '../user.service';
 import { UserDetailsComponent } from './user-details.component';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 
 describe('UserDetailsComponent', () => {
   let component: UserDetailsComponent;

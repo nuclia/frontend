@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService, FeaturesService, NavigationService, SDKService, STFUtils, UserService } from '@flaps/core';
+import { AuthService, FeaturesService, NavigationService, STFUtils, UserService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   Account,
   AccountModification,
@@ -26,6 +27,7 @@ const COWORK_STEPS = [1, 3, 4, 5];
   providedIn: 'root',
 })
 export class OnboardingService {
+  private sdk = inject(SDKService);
   private _onboardingStep: BehaviorSubject<number> = new BehaviorSubject<number>(1);
   private _onboardingState = new BehaviorSubject<OnboardingStatus>({
     creating: false,
@@ -47,7 +49,6 @@ export class OnboardingService {
   raoSteps = of([1, 4, 5]);
 
   constructor(
-    private sdk: SDKService,
     private router: Router,
     private toaster: SisToastService,
     private user: UserService,

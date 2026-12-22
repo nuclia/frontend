@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { WINDOW } from '@ng-web-apis/common';
+import { SDKService } from '@progress/pdp-app-core';
 import { MockProvider } from 'ng-mocks';
 import { EMPTY, of } from 'rxjs';
-import { SDKService } from '../api';
 import { AuthService } from '../auth';
 import { AccountEntryContextService } from '../auth/account-entry-context.service';
 import { BackendConfigurationService } from '../config/backend-config.service';

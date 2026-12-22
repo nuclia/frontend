@@ -1,9 +1,9 @@
 import { inject, Injectable } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, map, Observable, of } from 'rxjs';
 import { AccountTypes } from '@nuclia/core';
+import { SDKService } from '@progress/pdp-app-core';
+import { catchError, map, Observable, of } from 'rxjs';
 import { AccountTypeDefaults } from '../models';
-import { SDKService } from './sdk.service';
 import { ZoneService } from './zone.service';
 
 @Injectable({

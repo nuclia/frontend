@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { SDKService, UserService } from '@flaps/core';
+import { UserService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService } from '@ngx-translate/core';
 import { SisToastService } from '@nuclia/sistema';
 import { MockProvider } from 'ng-mocks';

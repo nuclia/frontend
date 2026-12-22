@@ -3,8 +3,8 @@ import { ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output
 import { PaIconModule, PaPopupModule, PaTextFieldModule, PaTogglesModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { InfoCardComponent } from '@nuclia/sistema';
+import { SDKService } from '@progress/pdp-app-core';
 import { shareReplay, switchMap, take } from 'rxjs';
-import { SDKService } from '../../api';
 
 @Component({
   selector: 'app-extraction-select',

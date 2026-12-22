@@ -8,9 +8,9 @@ import {
   MenuAction,
   PAGE_SIZES,
   ResourceListService,
-  SDKService,
   UNAUTHORIZED_ICON,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { HeaderCell, IconModel, ModalConfig } from '@guillotinaweb/pastanaga-angular';
 import { TranslateService } from '@ngx-translate/core';
 import { HIDDEN_PREFIX, Resource, RESOURCE_STATUS, ResourceProperties, SortField, SortOption } from '@nuclia/core';

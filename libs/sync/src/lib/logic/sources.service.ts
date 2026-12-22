@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { baseLogoPath } from './models';
-import { FeaturesService, SDKService } from '@flaps/core';
+import { FeaturesService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { combineLatest, map, Observable, switchMap, take } from 'rxjs';
 import { AgenticSource } from '@nuclia/core';
 

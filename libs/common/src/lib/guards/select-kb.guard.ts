@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
-import { NavigationService, SDKService, SelectAccountKbService, ZoneService } from '@flaps/core';
+import { NavigationService, SelectAccountKbService, ZoneService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { combineLatest, filter, of, switchMap } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { OnboardingService } from '../onboarding';

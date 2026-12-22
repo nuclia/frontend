@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { AnswerOperation, RetrievalAgent, Session } from '@nuclia/core';
 import { SisToastService } from '@nuclia/sistema';
 import { catchError, map, Observable, switchMap, take, tap, throwError } from 'rxjs';

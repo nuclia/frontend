@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { ModalRef, PaButtonModule, PaExpanderModule, PaModalModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {
@@ -11,8 +11,8 @@ import {
   LabelSetKind,
 } from '@nuclia/core';
 import { SisToastService } from '@nuclia/sistema';
+import { SDKService } from '@progress/pdp-app-core';
 import { catchError, concatMap, forkJoin, map, Observable, of, shareReplay, switchMap, take, toArray } from 'rxjs';
-import { SDKService } from '../../../api';
 import { LabelsService } from '../../labels.service';
 import { LABEL_MAIN_COLORS } from '../utils';
 
@@ -23,6 +23,7 @@ import { LABEL_MAIN_COLORS } from '../utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MissingLabelsDialogComponent {
+  private sdk = inject(SDKService);
   saving = false;
   private _allLabels: Observable<{ [labelSet: string]: string[] }> = this.sdk.currentKb.pipe(
     take(1),
@@ -77,7 +78,6 @@ export class MissingLabelsDialogComponent {
 
   constructor(
     public modal: ModalRef,
-    private sdk: SDKService,
     private labelsService: LabelsService,
     private toaster: SisToastService,
     private translate: TranslateService,

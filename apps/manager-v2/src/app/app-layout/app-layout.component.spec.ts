@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
-import { BackendConfigurationService, SDKService, UserService } from '@flaps/core';
+import { BackendConfigurationService, UserService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaAvatarModule, PaDropdownModule, PaPopupModule } from '@guillotinaweb/pastanaga-angular';
 import { SisModalService } from '@nuclia/sistema';
 import { MockModule, MockProvider } from 'ng-mocks';

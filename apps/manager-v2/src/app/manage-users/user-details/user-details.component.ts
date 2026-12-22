@@ -23,7 +23,7 @@ import { filter, map, Subject, switchMap } from 'rxjs';
 import { ManagerStore } from '../../manager.store';
 import { User } from '../user.models';
 import { UserService } from '../user.service';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 
 @Component({
   templateUrl: './user-details.component.html',

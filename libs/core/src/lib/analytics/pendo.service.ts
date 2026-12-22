@@ -1,7 +1,8 @@
 import { inject, Injectable } from '@angular/core';
-import { combineLatest, distinctUntilChanged, filter, map, merge, startWith } from 'rxjs';
 import { Account } from '@nuclia/core';
-import { SDKService, UserService } from '../api';
+import { SDKService } from '@progress/pdp-app-core';
+import { combineLatest, distinctUntilChanged, filter, map, merge, startWith } from 'rxjs';
+import { UserService } from '../api';
 
 type PendoRole = 'owner' | 'contributor' | 'reader';
 

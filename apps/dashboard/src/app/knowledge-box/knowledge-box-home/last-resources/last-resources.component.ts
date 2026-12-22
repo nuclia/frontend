@@ -2,7 +2,8 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
-import { NavigationService, NotificationService, SDKService, searchResources, UploadService } from '@flaps/core';
+import { NavigationService, NotificationService, searchResources, UploadService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   PaButtonModule,
   PaDateTimeModule,

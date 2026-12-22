@@ -1,14 +1,14 @@
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { inject, Injectable } from '@angular/core';
 import { AuthTokens } from '@nuclia/core';
-import { SDKService } from '../api';
+import { SDKService } from '@progress/pdp-app-core';
+import { Observable } from 'rxjs';
 import { getAppBaseUrl } from '../utils/base-path';
 
 @Injectable({
   providedIn: 'root',
 })
 export class SAMLService {
-  constructor(private sdk: SDKService) {}
+  private sdk = inject(SDKService);
 
   checkDomain(domain: string): Observable<{ token: string }> {
     const authUrl = this.sdk.nuclia.auth.getAuthUrl();

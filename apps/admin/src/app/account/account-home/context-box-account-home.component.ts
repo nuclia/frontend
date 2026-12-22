@@ -1,12 +1,13 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MetricsService, ProfileComponent } from '@flaps/common';
-import { AccountEntryContextService, FeaturesService, NavigationService, SDKService } from '@flaps/core';
+import { AccountEntryContextService, FeaturesService, NavigationService } from '@flaps/core';
 import { PaTabsModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { UsagePoint } from '@nuclia/core';
 import { BackButtonComponent } from '@nuclia/sistema';
+import { SDKService } from '@progress/pdp-app-core';
 import { combineLatest, map, of, ReplaySubject, shareReplay, Subject, switchMap, take, takeUntil } from 'rxjs';
 import { AccountUsersComponent } from '../account-users/account-users.component';
 import { SubscriptionsComponent } from '../billing/subscriptions/subscriptions.component';
@@ -29,6 +30,7 @@ import { NucliaTokensComponent } from '../nuclia-tokens/nuclia-tokens.component'
   ],
 })
 export class ContextBoxAccountHomeComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   selectedTab: 'consumption' | 'subscriptions' | 'users' | 'preferences' = 'consumption';
   unsubscribeAll = new Subject<void>();
   account$ = this.metrics.account$;
@@ -40,7 +42,6 @@ export class ContextBoxAccountHomeComponent implements OnInit, OnDestroy {
   usage?: { [key: string]: UsagePoint[] };
 
   constructor(
-    private sdk: SDKService,
     private cdr: ChangeDetectorRef,
     private navigation: NavigationService,
     private metrics: MetricsService,

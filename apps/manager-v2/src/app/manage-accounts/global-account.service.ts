@@ -1,5 +1,5 @@
-import { Injectable } from '@angular/core';
-import { SDKService } from '@flaps/core';
+import { inject, Injectable } from '@angular/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { AccountBlockingState, AccountLimitsPatchPayload, AccountTypes } from '@nuclia/core';
 import { Observable } from 'rxjs';
 import { AccountConfigurationPayload, BlockedFeatureFormValues } from './account-ui.models';
@@ -28,7 +28,7 @@ const ACCOUNT_ENDPOINT = '/manage/@account';
   providedIn: 'root',
 })
 export class GlobalAccountService {
-  constructor(private sdk: SDKService) {}
+  private sdk = inject(SDKService);
 
   getAccounts(): Observable<AccountSummary[]> {
     return this.sdk.nuclia.rest.get<AccountSummary[]>(ACCOUNTS_ENDPOINT);

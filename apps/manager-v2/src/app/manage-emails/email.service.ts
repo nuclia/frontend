@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { catchError, concatMap, from, Observable, of, scan } from 'rxjs';
 import { BroadcastEmailRequest, BroadcastEmailResponse, BroadcastProgress } from './email.models';
 

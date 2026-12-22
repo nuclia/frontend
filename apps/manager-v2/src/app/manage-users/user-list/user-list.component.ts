@@ -1,7 +1,7 @@
 import { AsyncPipe, SlicePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   PaButtonModule,
   PaDateTimeModule,
@@ -30,6 +30,7 @@ import { UserService } from '../user.service';
   ],
 })
 export class UserListComponent {
+  private sdk = inject(SDKService);
   private _allUsers: BehaviorSubject<UserSummary[]> = new BehaviorSubject<UserSummary[]>([]);
   private store = inject(ManagerStore);
   canDelete = this.store.canDelete;
@@ -50,7 +51,6 @@ export class UserListComponent {
   lastIndex = 100;
 
   constructor(
-    private sdk: SDKService,
     private userService: UserService,
     private modalService: SisModalService,
     private toast: SisToastService,

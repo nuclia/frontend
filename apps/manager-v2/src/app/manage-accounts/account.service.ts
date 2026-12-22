@@ -3,9 +3,9 @@ import {
   AccountSubscription,
   AccountTypeDefaults,
   AccountService as CoreAccountService,
-  SDKService,
   SubscriptionProvider,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { AccountLimitsPatchPayload, AccountTypes, NucliaTokensMetric } from '@nuclia/core';
 import { forkJoin, map, Observable, of, shareReplay, switchMap, take, tap, throwError } from 'rxjs';
 import { ManagerStore } from '../manager.store';

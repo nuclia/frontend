@@ -1,5 +1,5 @@
 import { AsyncPipe, CurrencyPipe, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   AccountService,
@@ -7,9 +7,9 @@ import {
   BillingUsageType,
   NavigationService,
   RecurrentPriceInterval,
-  SDKService,
   SubscriptionStatus,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalConfig,
   PaButtonModule,
@@ -38,6 +38,7 @@ import { UnsubscribeComponent, UnsubscribeModalData } from './unsubscribe.compon
   ],
 })
 export class MySubscriptionComponent {
+  private sdk = inject(SDKService);
   type = this.billingService.type;
   usage = this.billingService.getAccountUsage().pipe(shareReplay(1));
   currency$ = this.usage.pipe(map((usage) => usage.currency));
@@ -77,7 +78,6 @@ export class MySubscriptionComponent {
     private modalService: SisModalService,
     private billingService: BillingService,
     private accountService: AccountService,
-    private sdk: SDKService,
     private router: Router,
     private toaster: SisToastService,
     private navigation: NavigationService,

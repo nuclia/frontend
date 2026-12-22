@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UserKeysComponent, UserKeysForm } from '@flaps/common';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { OptionModel, PaButtonModule, PaTextFieldModule } from '@guillotinaweb/pastanaga-angular';
 import { convertEnumProperties, ModelType } from '@nuclia/core';
 import { SisToastService } from '@nuclia/sistema';
@@ -18,6 +18,7 @@ import { RegionalAccountService } from '../../../regional-account.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AddModelComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   unsubscribeAll = new Subject<void>();
 
   modelForm = new FormGroup({
@@ -75,7 +76,6 @@ export class AddModelComponent implements OnInit, OnDestroy {
   constructor(
     private store: ManagerStore,
     private regionalService: RegionalAccountService,
-    private sdk: SDKService,
     private zoneService: ZoneService,
     private toast: SisToastService,
     private router: Router,

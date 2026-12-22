@@ -1,12 +1,12 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import {
   BackendConfigurationService,
   ColoredLabel,
   FeaturesService,
   NotificationService,
-  SDKService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   BrowseOptions,
   ExternalConnection,
@@ -50,6 +50,7 @@ export const SYNC_SERVER_TYPE_KEY = 'NUCLIA_SYNC_SERVER_TYPE';
 
 @Injectable({ providedIn: 'root' })
 export class SyncService {
+  private sdk = inject(SDKService);
   connectors: {
     [id: string]: {
       definition: ConnectorDefinition;
@@ -198,7 +199,6 @@ export class SyncService {
   useCloudSync = this._useCloudSync.asObservable();
 
   constructor(
-    private sdk: SDKService,
     private http: HttpClient,
     private config: BackendConfigurationService,
     private notificationService: NotificationService,

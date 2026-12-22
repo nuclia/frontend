@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, UntypedFormBuilder, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AccountDeleteComponent, Sluggable } from '@flaps/common';
@@ -7,10 +7,10 @@ import {
   AccountVerificationService,
   BillingService,
   NavigationService,
-  SDKService,
   STFUtils,
   SubscriptionStatus,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { IErrorMessages, PaButtonModule, PaDropdownModule, PaTextFieldModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Account, SamlConfig } from '@nuclia/core';
@@ -35,6 +35,7 @@ import { catchError, concatMap, map, shareReplay, takeUntil, tap } from 'rxjs/op
   ],
 })
 export class AccountManageComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   unsubscribeAll = new Subject<void>();
   account: Account | undefined;
 
@@ -78,7 +79,6 @@ export class AccountManageComponent implements OnInit, OnDestroy {
 
   constructor(
     private formBuilder: UntypedFormBuilder,
-    private sdk: SDKService,
     private cdr: ChangeDetectorRef,
     private navigation: NavigationService,
     private modalService: SisModalService,

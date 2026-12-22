@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { SDKService, STATUS_FACET } from '@flaps/core';
+import { STATUS_FACET } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { KBRoles, Nuclia } from '@nuclia/core';
 import { catchError, forkJoin, map, Observable, of, switchMap, take, tap } from 'rxjs';
 import { ZoneSummary } from '../manage-zones/zone.models';

@@ -2,7 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 
 import { RouterModule } from '@angular/router';
-import { FeaturesService, SDKService } from '@flaps/core';
+import { FeaturesService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { WritableKnowledgeBox } from '@nuclia/core';
 import { SisModalService } from '@nuclia/sistema';
 import { MockProvider } from 'ng-mocks';

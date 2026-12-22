@@ -1,5 +1,5 @@
-import { Injectable } from '@angular/core';
-import { SDKService } from '@flaps/core';
+import { inject, Injectable } from '@angular/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { BehaviorSubject, map, Observable, of, tap } from 'rxjs';
 import { catchError, shareReplay, switchMap, take } from 'rxjs/operators';
 import { EventList, NUAClient } from '@nuclia/core';
@@ -14,6 +14,7 @@ export interface Activity {
   providedIn: 'root',
 })
 export class NuaActivityService {
+  private sdk = inject(SDKService);
   private _resourceNames: { [key: string]: Observable<string> } = {};
   private _userNames: { [key: string]: Observable<string> } = {};
 
@@ -29,8 +30,6 @@ export class NuaActivityService {
   get hasMore() {
     return this._hasMore.asObservable();
   }
-
-  constructor(private sdk: SDKService) {}
 
   loadActivity(accountId: string, client: NUAClient): Observable<EventList> {
     this._nuaClient = { accountId: accountId, clientId: client.client_id, zoneSlug: client.zone };

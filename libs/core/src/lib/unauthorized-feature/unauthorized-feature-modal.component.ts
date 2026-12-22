@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 // eslint-disable-next-line @nx/enforce-module-boundaries
-import { NavigationService, SDKService } from '@flaps/core';
+import { NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { ModalRef, PaButtonModule, PaIconModule, PaModalModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { BadgeComponent } from '@nuclia/sistema';
@@ -15,6 +16,7 @@ import { take } from 'rxjs/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UnauthorizedFeatureModalComponent {
+  private sdk = inject(SDKService);
   featureList = [
     { name: 'llm', icon: 'settings' },
     { name: 'prompt', icon: 'prompt' },
@@ -29,7 +31,6 @@ export class UnauthorizedFeatureModalComponent {
   constructor(
     public modal: ModalRef<{ feature: string }>,
     private navigationService: NavigationService,
-    private sdk: SDKService,
   ) {
     this.currentFeature = modal.config.data?.['feature'] || '';
   }

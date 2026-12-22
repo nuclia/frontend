@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 // eslint-disable-next-line @nx/enforce-module-boundaries
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { LabelSet, LabelSetKind, LabelSets } from '@nuclia/core';
 import {
   BehaviorSubject,

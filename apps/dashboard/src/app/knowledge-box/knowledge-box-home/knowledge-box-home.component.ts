@@ -14,10 +14,10 @@ import {
   FeaturesService,
   GETTING_STARTED_DONE_KEY,
   NavigationService,
-  SDKService,
   UploadEventService,
   ZoneService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalConfig,
   OptionModel,
@@ -84,6 +84,7 @@ const POLLING_DELAY = 30000; // 30 seconds
   ],
 })
 export class KnowledgeBoxHomeComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   private unsubscribeAll = new Subject<void>();
 
   locale: Observable<string> = this.app.currentLocale;
@@ -183,7 +184,6 @@ export class KnowledgeBoxHomeComponent implements OnInit, OnDestroy {
 
   constructor(
     private app: AppService,
-    private sdk: SDKService,
     private features: FeaturesService,
     private navigationService: NavigationService,
     private metrics: MetricsService,

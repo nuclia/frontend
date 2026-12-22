@@ -12,7 +12,8 @@ import {
   Output,
 } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { AssumeRoleModalComponent, HintComponent, ParametersTableComponent, SDKService } from '@flaps/core';
+import { AssumeRoleModalComponent, HintComponent, ParametersTableComponent } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { ModalConfig, PaButtonModule, PaTextFieldModule, PaTogglesModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AssumeRoleInfo } from '@nuclia/core';

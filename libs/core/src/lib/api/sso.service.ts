@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
-import { SsoLoginResponse } from '../models';
 import { OAuthService } from '../auth/oauth.service';
-import { SDKService } from './sdk.service';
+import { SsoLoginResponse } from '../models';
 
 @Injectable({
   providedIn: 'root',

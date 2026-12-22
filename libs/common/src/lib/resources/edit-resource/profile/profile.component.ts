@@ -4,6 +4,7 @@ import {
   ChangeDetectorRef,
   Component,
   ElementRef,
+  inject,
   OnDestroy,
   OnInit,
   ViewChild,
@@ -17,9 +18,9 @@ import {
   FileSelectDirective,
   HintComponent,
   ResourceNavigationService,
-  SDKService,
   Thumbnail,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   AccordionBodyDirective,
   AccordionComponent,
@@ -65,6 +66,7 @@ import { ThumbnailComponent } from './thumbnail/thumbnail.component';
   ],
 })
 export class ResourceProfileComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   @ViewChild('thumbnailFileInput') thumbnailFileInput?: ElementRef;
 
   unsubscribeAll = new Subject<void>();
@@ -139,7 +141,6 @@ export class ResourceProfileComponent implements OnInit, OnDestroy {
 
   constructor(
     private editResource: EditResourceService,
-    private sdk: SDKService,
     private cdr: ChangeDetectorRef,
     private route: ActivatedRoute,
     private resourceNavigation: ResourceNavigationService,
