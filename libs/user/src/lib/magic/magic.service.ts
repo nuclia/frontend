@@ -43,14 +43,6 @@ export class MagicService {
 
   private _execute(action: MagicAction): void {
     switch (action.action) {
-      case 'create':
-        this.router.navigate(['/edit/' + action.path], {
-          queryParams: { create: true },
-        });
-        break;
-      case 'edit':
-        this.router.navigate(['/edit/' + action.path]);
-        break;
       case 'goaccount':
         if (action.needs_initial_setpassword === false && this.cameFrom) {
           this.goToCameFromWithMessage('/select', 'login.invite_accepted_please_login');
@@ -69,15 +61,6 @@ export class MagicService {
           });
         }
         break;
-      case 'goselectaccount':
-        this.router.navigate(['/select']);
-        break;
-      case 'gosetpassword':
-        this.router.navigate(['/setup/password'], {
-          queryParams: { signup: true },
-        });
-        break;
-      case 'gosetupaccount':
       case 'startonboarding':
         if (action.consent_url) {
           location.href = action.consent_url;
