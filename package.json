@@ -162,7 +162,7 @@
     "globals": "17.14.0",
     "husky": "^9.1.7",
     "jiti": "2.4.2",
-    "jsdom": "^26.1.0",
+    "jsdom": "^31.3.0",
     "lint-staged": "^16.4.0",
     "mrs-developer": "2.3.3",
     "ng-mocks": "14.18.6",
