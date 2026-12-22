@@ -14,7 +14,6 @@ import { AsyncPipe } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { ChatAdviceBubbleComponent, FeaturesModalComponent } from '@flaps/common';
 import {
-  BackendConfigurationService,
   FeaturesService,
   LabelsService,
   PendoService,
@@ -22,10 +21,10 @@ import {
   STFUtils,
   UserService,
 } from '@flaps/core';
-import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService as PaTranslateService, TranslationEntries } from '@guillotinaweb/pastanaga-angular';
 import { TranslateService } from '@ngx-translate/core';
 import { SisModalService } from '@nuclia/sistema';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 

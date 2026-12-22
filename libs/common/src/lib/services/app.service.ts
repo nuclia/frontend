@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { BackendConfigurationService } from '@flaps/core';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
+import { BackendConfigurationService } from '@progress/pdp-app-core';
 import { BehaviorSubject } from 'rxjs';
 
 @Injectable({

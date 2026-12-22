@@ -11,10 +11,10 @@ import {
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
-import { BackendConfigurationService, STFSplashScreenService, STFUtils, UserService } from '@flaps/core';
-import { SDKService } from '@progress/pdp-app-core';
+import { STFSplashScreenService, STFUtils, UserService } from '@flaps/core';
 import { TranslateService as PaTranslateService, TranslationEntries } from '@guillotinaweb/pastanaga-angular';
 import { TranslateService } from '@ngx-translate/core';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 
 @Component({
   selector: 'app-root',
@@ -25,6 +25,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class AppComponent implements OnInit, OnDestroy {
   private sdk = inject(SDKService);
+  private config = inject(BackendConfigurationService);
   @ViewChild('toastsContainer', { read: ViewContainerRef, static: true }) toastsContainer?: ViewContainerRef;
 
   private destroyRef = inject(DestroyRef);
@@ -36,7 +37,6 @@ export class AppComponent implements OnInit, OnDestroy {
     // Injected only to force instantiation (providedIn: 'root' services are lazy) — the service
     // hides the splash screen itself once routing settles and the app becomes stable.
     private splashScreenService: STFSplashScreenService,
-    private config: BackendConfigurationService,
     private paTranslate: PaTranslateService,
     private ngxTranslate: TranslateService,
   ) {

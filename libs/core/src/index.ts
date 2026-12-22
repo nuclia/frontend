@@ -4,7 +4,6 @@
 export * from './lib/analytics';
 export * from './lib/api';
 export * from './lib/auth';
-export * from './lib/config';
 export * from './lib/filter-expression-modal';
 export * from './lib/label';
 export * from './lib/models';

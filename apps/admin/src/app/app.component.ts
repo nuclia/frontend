@@ -11,16 +11,10 @@ import {
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
-import {
-  BackendConfigurationService,
-  PendoService,
-  STFSplashScreenService,
-  STFUtils,
-  UserService,
-} from '@flaps/core';
-import { SDKService } from '@progress/pdp-app-core';
+import { PendoService, STFSplashScreenService, STFUtils, UserService } from '@flaps/core';
 import { TranslateService as PaTranslateService, TranslationEntries } from '@guillotinaweb/pastanaga-angular';
 import { TranslateService } from '@ngx-translate/core';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 
 @Component({
   selector: 'app-root',

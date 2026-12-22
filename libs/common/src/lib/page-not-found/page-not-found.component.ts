@@ -1,6 +1,6 @@
-import { Component, inject, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { APP_BASE_HREF, AsyncPipe } from '@angular/common';
-import { BackendConfigurationService } from '@flaps/core';
+import { ChangeDetectionStrategy, Component, inject, ViewEncapsulation } from '@angular/core';
+import { BackendConfigurationService } from '@progress/pdp-app-core';
 
 @Component({
   selector: 'app-page-not-found',

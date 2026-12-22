@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { BackendConfigurationService, FeaturesService } from '@flaps/core';
+import { FeaturesService } from '@flaps/core';
 import { mockResizeObserver } from '@nuclia/test';
+import { BackendConfigurationService } from '@progress/pdp-app-core';
 import { MockProvider } from 'ng-mocks';
 import { of } from 'rxjs';
 import { Step1Component } from './step1.component';

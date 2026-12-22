@@ -1,8 +1,7 @@
-import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { inject, Injectable } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { BackendConfigurationService } from '@flaps/core';
-import { SDKService } from '@progress/pdp-app-core';
+import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { forkJoin, map, of, switchMap, take } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })

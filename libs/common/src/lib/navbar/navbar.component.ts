@@ -1,16 +1,10 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
-import {
-  BackendConfigurationService,
-  FeatureFlagService,
-  FeaturesService,
-  NavigationService,
-  UnauthorizedFeatureDirective,
-} from '@flaps/core';
-import { SDKService } from '@progress/pdp-app-core';
+import { FeatureFlagService, FeaturesService, NavigationService, UnauthorizedFeatureDirective } from '@flaps/core';
 import { PaFocusableModule, PaIconModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { combineLatest, filter, map, merge, Observable, of, Subject, switchMap, takeUntil } from 'rxjs';
 
 @Component({

@@ -1,17 +1,24 @@
+import { DOCUMENT } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { WINDOW } from '@ng-web-apis/common';
-import { SDKService } from '@progress/pdp-app-core';
+import {
+  BackendConfigurationService,
+  SDKService,
+  STATIC_ENVIRONMENT,
+  StaticEnvironmentConfiguration,
+} from '@progress/pdp-app-core';
+import { AuthService } from '@progress/pdp-auth';
 import { MockProvider } from 'ng-mocks';
 import { EMPTY, of } from 'rxjs';
-import { AuthService } from '../auth';
 import { AccountEntryContextService } from '../auth/account-entry-context.service';
-import { BackendConfigurationService } from '../config/backend-config.service';
 import { NavigationService } from './navigation.service';
 
-const STATIC_ENV = { client: 'dashboard' };
-
 describe('NavigationService', () => {
+  const environment: StaticEnvironmentConfiguration = {
+    production: false,
+    client: 'dashboard',
+    backend: { social_login: true },
+  };
   let router: Router;
   let backendConfig: BackendConfigurationService;
   let fakeWindow: { location: { href: string } };
@@ -24,6 +31,7 @@ describe('NavigationService', () => {
     TestBed.configureTestingModule({
       providers: [
         NavigationService,
+        { provide: STATIC_ENVIRONMENT, useValue: { ...environment, ...overrides } },
         MockProvider(Router, {
           url: '/',
           events: EMPTY,
@@ -45,8 +53,7 @@ describe('NavigationService', () => {
         MockProvider(BackendConfigurationService, {
           getAdminOrigin: vi.fn().mockReturnValue(undefined),
         }),
-        { provide: WINDOW, useFactory: () => fakeWindow },
-        { provide: 'staticEnvironmentConfiguration', useValue: { ...STATIC_ENV, ...overrides } },
+        { provide: DOCUMENT, useValue: fakeWindow },
       ],
     });
     router = TestBed.inject(Router);

@@ -7,10 +7,11 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { bootstrapApplication, BrowserModule } from '@angular/platform-browser';
 import { TitleStrategy } from '@angular/router';
 import { BaseModule, EntitiesModule, SelectAccountKbModule, TopbarModule, UploadModule } from '@flaps/common';
-import { BackendConfigurationService, LabelSetsModule, STFConfigModule, STFPipesModule } from '@flaps/core';
+import { LabelSetsModule, STFPipesModule } from '@flaps/core';
 import { PaToastModule, SPRITE_CACHE_VERSION } from '@guillotinaweb/pastanaga-angular';
 import { provideTranslateService, TranslatePipe } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
+import { BackendConfigurationService, provideAppCore } from '@progress/pdp-app-core';
 
 import { AngularSvgIconModule } from 'angular-svg-icon';
 import { AppRoutingModule } from './app/app-routing.module';
@@ -38,7 +39,6 @@ bootstrapApplication(AppComponent, {
       BrowserModule,
       ReactiveFormsModule,
       AngularSvgIconModule.forRoot(),
-      STFConfigModule.forRoot(environment),
       OverlayModule,
       STFPipesModule,
       TopbarModule,
@@ -56,6 +56,7 @@ bootstrapApplication(AppComponent, {
     },
     TranslatePipe,
     { provide: TitleStrategy, useClass: AppTitleStrategy },
+    provideAppCore(environment),
     provideHttpClient(withInterceptorsFromDi()),
     provideZonelessChangeDetection(),
     provideTranslateService({

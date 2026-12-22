@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { UserContainerComponent } from './user-container.component';
+import { BackendConfigurationService } from '@progress/pdp-app-core';
 import { MockProvider } from 'ng-mocks';
-import { BackendConfigurationService } from '@flaps/core';
+import { UserContainerComponent } from './user-container.component';
 
 describe('UserContainerComponent', () => {
   let component: UserContainerComponent;

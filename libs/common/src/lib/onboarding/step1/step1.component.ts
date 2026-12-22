@@ -12,10 +12,11 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { BackendConfigurationService, FeaturesService } from '@flaps/core';
+import { FeaturesService } from '@flaps/core';
 import { PaButtonModule, PaIconModule, PaTextFieldModule, PaTogglesModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { COUNTRIES, CountrySelectComponent, StickyFooterComponent } from '@nuclia/sistema';
+import { BackendConfigurationService } from '@progress/pdp-app-core';
 import { AwsOnboardingPayload, OnboardingPayload } from '../onboarding.models';
 
 const PHONE_INTERNATIONAL_CODE = new RegExp(/^[+][0-9s]+$/);

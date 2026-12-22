@@ -9,10 +9,10 @@ import {
 } from '@angular/core';
 
 import { RouterOutlet } from '@angular/router';
-import { BackendConfigurationService, STFSplashScreenService, STFUtils, UserService } from '@flaps/core';
-import { SDKService } from '@progress/pdp-app-core';
+import { STFSplashScreenService, STFUtils, UserService } from '@flaps/core';
 import { TranslateService as PaTranslateService, TranslationEntries } from '@guillotinaweb/pastanaga-angular';
 import { TranslateService } from '@ngx-translate/core';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 

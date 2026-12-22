@@ -1,6 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { SDKService } from '@progress/pdp-app-core';
-import { BackendConfigurationService } from '../config';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { getSafeRedirectOrigin } from '../utils';
 
 export const ACCOUNT_ENTRY_CONTEXT_KEY = 'ENTRY_CONTEXT';

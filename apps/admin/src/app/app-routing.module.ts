@@ -14,7 +14,7 @@ import {
   selectAccountManageGuard,
   setAccountGuard,
 } from '@flaps/common';
-import { authGuard, fallbackRedirectGuard, redirectToSignUp } from '@flaps/core';
+import { authGuard, fallbackRedirectGuard, redirectToSignUp } from '@progress/pdp-auth';
 
 import { AppLoginComponent, CallbackComponent, FarewellComponent, SetAccessMethodComponent } from '@progress/pdp-auth';
 import { FeedbackComponent } from './account/billing/feedback/feedback.component';

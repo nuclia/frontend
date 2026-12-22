@@ -2,9 +2,8 @@ import { inject, Injectable } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Welcome } from '@nuclia/core';
 import { SDKService } from '@progress/pdp-app-core';
+import { AuthService } from '@progress/pdp-auth';
 import { BehaviorSubject, catchError, EMPTY, filter, map, Observable, switchMap } from 'rxjs';
-
-import { AuthService } from '../auth';
 import { getPathWithoutBase } from '../utils/base-path';
 
 @Injectable({

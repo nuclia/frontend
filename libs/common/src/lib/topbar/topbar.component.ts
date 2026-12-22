@@ -1,13 +1,8 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, inject, Output } from '@angular/core';
 import { Router } from '@angular/router';
-import {
-  AccountEntryContextService,
-  BackendConfigurationService,
-  NavigationService,
-  UserService,
-} from '@flaps/core';
-import { SDKService } from '@progress/pdp-app-core';
+import { AccountEntryContextService, NavigationService, UserService } from '@flaps/core';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { map, of, switchMap, take } from 'rxjs';
 import { KbSwitchComponent } from './kb-switch/kb-switch.component';
 import { PlanStatusComponent } from './plan-status/plan-status.component';

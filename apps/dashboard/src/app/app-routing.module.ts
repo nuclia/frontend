@@ -45,8 +45,13 @@ import {
   WorkflowsComponent,
   WorkflowsListComponent,
 } from '@flaps/common';
-import { authGuard, redirectToSignUp } from '@flaps/core';
-import { AppLoginComponent, CallbackComponent, FarewellComponent } from '@progress/pdp-auth';
+import {
+  AppLoginComponent,
+  authGuard,
+  CallbackComponent,
+  FarewellComponent,
+  redirectToSignUp,
+} from '@progress/pdp-auth';
 import { KnowledgeBoxComponent, KnowledgeBoxHomeComponent } from './knowledge-box';
 
 const routes: Routes = [

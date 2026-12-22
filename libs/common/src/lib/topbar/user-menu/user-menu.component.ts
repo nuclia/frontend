@@ -4,13 +4,11 @@ import { Router } from '@angular/router';
 import {
   AccountService,
   AccountVerificationService,
-  BackendConfigurationService,
   BillingService,
   FeaturesService,
   NavigationService,
   NotificationService,
 } from '@flaps/core';
-import { SDKService } from '@progress/pdp-app-core';
 import {
   AvatarModel,
   PaAvatarModule,
@@ -21,6 +19,7 @@ import {
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Welcome } from '@nuclia/core';
 import { SisModalService } from '@nuclia/sistema';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { BehaviorSubject, combineLatest, map, Observable, shareReplay, switchMap, take } from 'rxjs';
 import { AccountDeleteComponent } from '../../account/account-manage/account-delete/account-delete.component';
 

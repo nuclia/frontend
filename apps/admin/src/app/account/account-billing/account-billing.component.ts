@@ -2,10 +2,11 @@ import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, OnDestroy, OnInit } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { BackendConfigurationService, BillingService, injectScript } from '@flaps/core';
+import { BillingService, injectScript } from '@flaps/core';
 import { PaTabsModule } from '@guillotinaweb/pastanaga-angular';
 import { WINDOW } from '@ng-web-apis/common';
 import { TranslatePipe } from '@ngx-translate/core';
+import { BackendConfigurationService } from '@progress/pdp-app-core';
 import { AccountPageBase } from '../account-page-base';
 import { AccountPageLayoutComponent } from '../account-page-layout/account-page-layout.component';
 
