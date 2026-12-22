@@ -45,10 +45,8 @@ import {
   WorkflowsComponent,
   WorkflowsListComponent,
 } from '@flaps/common';
-import { AppLoginComponent, CallbackComponent, RedirectComponent } from '@nuclia/user';
-import { FarewellComponent } from '@progress/pdp-auth';
-
 import { authGuard, redirectToSignUp } from '@flaps/core';
+import { AppLoginComponent, CallbackComponent, FarewellComponent } from '@progress/pdp-auth';
 import { KnowledgeBoxComponent, KnowledgeBoxHomeComponent } from './knowledge-box';
 
 const routes: Routes = [
@@ -62,10 +60,11 @@ const routes: Routes = [
         component: EmptyComponent,
         canActivate: [rootGuard],
       },
-      {
-        path: 'redirect',
-        component: RedirectComponent,
-      },
+      // TODO waiting for Carles response to know if still required for AWS signup
+      // {
+      //   path: 'redirect',
+      //   component: RedirectComponent,
+      // },
       {
         path: `at/:account`,
         component: DashboardLayoutComponent,

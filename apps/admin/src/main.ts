@@ -11,7 +11,7 @@ import { BackendConfigurationService, LabelSetsModule, STFConfigModule, STFPipes
 import { PaToastModule, SPRITE_CACHE_VERSION } from '@guillotinaweb/pastanaga-angular';
 import { provideTranslateService, TranslatePipe } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
-import { FarewellModule } from '@nuclia/user';
+
 import { AngularSvgIconModule } from 'angular-svg-icon';
 import { AppRoutingModule } from './app/app-routing.module';
 import { AppTitleStrategy } from './app/app-title.strategy';
@@ -43,7 +43,6 @@ bootstrapApplication(AppComponent, {
       STFPipesModule,
       TopbarModule,
       AppRoutingModule,
-      FarewellModule,
       SelectAccountKbModule,
       EntitiesModule,
       LabelSetsModule,

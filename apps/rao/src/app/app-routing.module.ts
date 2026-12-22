@@ -41,7 +41,7 @@ import {
   WorkflowsListComponent,
 } from '@flaps/common';
 import { authGuard, redirectToSignUp } from '@flaps/core';
-import { AppLoginComponent, CallbackComponent, FarewellComponent, RedirectComponent } from '@nuclia/user';
+import { AppLoginComponent, CallbackComponent, FarewellComponent } from '@progress/pdp-auth';
 
 const routes: Routes = [
   {
@@ -54,10 +54,10 @@ const routes: Routes = [
         component: EmptyComponent,
         canActivate: [rootGuard],
       },
-      {
-        path: 'redirect',
-        component: RedirectComponent,
-      },
+      // {
+      //   path: 'redirect',
+      //   component: RedirectComponent,
+      // },
       {
         path: `at/:account`,
         component: DashboardLayoutComponent,
