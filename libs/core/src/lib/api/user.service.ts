@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { DOCUMENT, inject, Injectable } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Welcome } from '@nuclia/core';
 import { SDKService } from '@progress/pdp-app-core';
@@ -10,9 +10,10 @@ import { getPathWithoutBase } from '../utils/base-path';
   providedIn: 'root',
 })
 export class UserService {
-  private route = inject(ActivatedRoute);
-  private sdk = inject(SDKService);
-  private authService = inject(AuthService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly sdk = inject(SDKService);
+  private readonly authService = inject(AuthService);
+  private readonly document = inject(DOCUMENT);
 
   private userInfoSubject = new BehaviorSubject<Welcome | undefined>(undefined);
   readonly userInfo = this.userInfoSubject.asObservable();
@@ -33,8 +34,12 @@ export class UserService {
   updateWelcome(): Observable<void> {
     return this.sdk.nuclia.db.getWelcome().pipe(
       catchError((error) => {
-        this.authService.setNextParams(this.route.snapshot.queryParams);
-        this.authService.setNextUrl(getPathWithoutBase(window.location.href));
+        // Don't save redirect state when /user/welcome fails on auth callback
+        const path = getPathWithoutBase(this.document.location.href, this.document.baseURI);
+        if (path !== '/user/callback' && path !== '/user/callbacks/saml') {
+          this.authService.setNextParams(this.route.snapshot.queryParams);
+          this.authService.setNextUrl(path);
+        }
         if (error?.status === 401) {
           // TODO: This code is unreachable because CORS headers are missing in 401 responses
           this.sdk.nuclia.auth.logout();
