@@ -10,7 +10,8 @@ import {
 } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import { FeaturesService, LabelModule, ResourceListService, SDKService, SearchModes, UploadService } from '@flaps/core';
+import { FeaturesService, LabelModule, ResourceListService, SearchModes, UploadService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ControlModel,
   DropdownComponent,
@@ -91,6 +92,7 @@ import { ResourcesTableComponent } from './resources-table/resources-table.compo
   ],
 })
 export class ResourceListComponent implements OnDestroy {
+  private sdk = inject(SDKService);
   protected readonly pageStatus = inject(DataPageStatusService, { optional: true });
   @ViewChild('statusFilters')
   set statusFilters(template: TemplateRef<unknown> | undefined) {
@@ -169,7 +171,6 @@ export class ResourceListComponent implements OnDestroy {
   }
 
   constructor(
-    private sdk: SDKService,
     private uploadService: UploadService,
     private resourceListService: ResourceListService,
     private features: FeaturesService,

@@ -1,12 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import {
-  BackendConfigurationService,
-  ColoredLabel,
-  FeaturesService,
-  NotificationService,
-  SDKService,
-} from '@flaps/core';
+import { inject, Injectable } from '@angular/core';
+import { ColoredLabel, FeaturesService, NotificationService } from '@flaps/core';
 import {
   BrowseOptions,
   ExternalConnection,
@@ -21,6 +15,7 @@ import {
   SyncConfigurationUpdate,
   WritableKnowledgeBox,
 } from '@nuclia/core';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { compareDesc } from 'date-fns';
 import { BehaviorSubject, catchError, filter, forkJoin, map, Observable, of, switchMap, take, tap } from 'rxjs';
 import { ConfluenceConnector } from './connectors/confluence';
@@ -32,6 +27,7 @@ import { S3Impl } from './connectors/s3';
 import { SharepointImpl } from './connectors/sharepoint';
 import { SitefinityConnector } from './connectors/sitefinity';
 import { SitemapConnector } from './connectors/sitemap';
+import { SitemapCloudConnector } from './connectors/sitemap-cloud';
 import {
   baseLogoPath,
   ConnectorDefinition,
@@ -41,7 +37,6 @@ import {
   SearchResults,
   SyncBasicData,
 } from './models';
-import { SitemapCloudConnector } from './connectors/sitemap-cloud';
 
 export type SyncServerType = 'desktop' | 'server' | 'cloud';
 export const LOCAL_SYNC_SERVER = 'http://localhost:8090';
@@ -50,6 +45,7 @@ export const SYNC_SERVER_TYPE_KEY = 'NUCLIA_SYNC_SERVER_TYPE';
 
 @Injectable({ providedIn: 'root' })
 export class SyncService {
+  private sdk = inject(SDKService);
   connectors: {
     [id: string]: {
       definition: ConnectorDefinition;
@@ -198,7 +194,6 @@ export class SyncService {
   useCloudSync = this._useCloudSync.asObservable();
 
   constructor(
-    private sdk: SDKService,
     private http: HttpClient,
     private config: BackendConfigurationService,
     private notificationService: NotificationService,

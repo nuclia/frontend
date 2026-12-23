@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, Input, OnInit } from '@angular/core';
-import { NavigationService, SDKService, ZoneService } from '@flaps/core';
+import { NavigationService, ZoneService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaTableModule, PaTogglesModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { CustomModel, ModelType } from '@nuclia/core';

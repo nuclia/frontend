@@ -1,10 +1,10 @@
-import type { Mock } from 'vitest';
 import { TestBed } from '@angular/core/testing';
 import { Account } from '@nuclia/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { BehaviorSubject, firstValueFrom, of, throwError } from 'rxjs';
+import type { Mock } from 'vitest';
 import { FeaturesService } from '../analytics/features.service';
 import { BillingService } from './billing.service';
-import { SDKService } from './sdk.service';
 
 describe('BillingService Context Box activation', () => {
   const account: Account = {

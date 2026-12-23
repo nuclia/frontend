@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, inject, Output } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { SDKService, STFUtils } from '@flaps/core';
+import { STFUtils } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaTextFieldModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Account, AuthTokens } from '@nuclia/core';

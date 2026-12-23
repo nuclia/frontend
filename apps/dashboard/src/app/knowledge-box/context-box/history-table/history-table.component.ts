@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, output, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaDropdownModule, PaIconModule, PaTableModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import {

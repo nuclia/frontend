@@ -6,11 +6,11 @@ import {
   BillingService,
   FeaturesService,
   HintComponent,
-  SDKService,
   UnauthorizedFeatureDirective,
   UserService,
   ZoneService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalRef,
   OptionModel,
@@ -47,6 +47,7 @@ const DEFAULT_TOKENS_LIMIT = 50_000;
   ],
 })
 export class ClientDialogComponent implements OnInit {
+  private sdkService = inject(SDKService);
   private billingService = inject(BillingService);
   private accountService = inject(AccountService);
 
@@ -118,7 +119,6 @@ export class ClientDialogComponent implements OnInit {
     public modal: ModalRef<ClientDialogData>,
     private userService: UserService,
     private nua: AccountNUAService,
-    private sdkService: SDKService,
     private cdr: ChangeDetectorRef,
     private zoneService: ZoneService,
     private features: FeaturesService,

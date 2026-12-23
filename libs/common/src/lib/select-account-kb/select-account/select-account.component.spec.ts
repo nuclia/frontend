@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
-import { BackendConfigurationService, SDKService, SelectAccountKbService } from '@flaps/core';
+import { SelectAccountKbService } from '@flaps/core';
 import { PaButtonModule } from '@guillotinaweb/pastanaga-angular';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { SvgIconRegistryService } from 'angular-svg-icon';
 import { MockModule, MockProvider } from 'ng-mocks';
 import { of } from 'rxjs';

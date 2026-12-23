@@ -21,7 +21,8 @@ import {
   tap,
   timer,
 } from 'rxjs';
-import { getAppBaseUrl, SDKService } from '@flaps/core';
+import { getAppBaseUrl } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { Account, FullAccountUser, FullKbUser, InviteKbData, KBRoles, WritableKnowledgeBox } from '@nuclia/core';
 import { SisModalService, SisToastService } from '@nuclia/sistema';
 import { SORTED_KB_ROLES } from '../utils';

@@ -1,8 +1,7 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { getPathWithoutBase, SDKService } from '@progress/pdp-app-core';
+import { AuthService } from '@progress/pdp-auth';
 import { Observable } from 'rxjs';
-import { SDKService } from '../api';
-import { getPathWithoutBase } from '../utils/base-path';
-import { AuthService } from './auth.service';
 
 export const PENDING_ACCOUNT_DELETE_KEY = 'PENDING_ACCOUNTS_DELETE';
 const REAUTH_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
@@ -15,10 +14,8 @@ type PendingDeleteMap = Record<string, number>;
   providedIn: 'root',
 })
 export class AccountVerificationService {
-  constructor(
-    private sdk: SDKService,
-    private authService: AuthService,
-  ) {}
+  private sdk = inject(SDKService);
+  constructor(private authService: AuthService) {}
 
   getLastVerifiedAt(): number | null {
     const user = this.sdk.nuclia.auth.getJWTUser();

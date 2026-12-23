@@ -12,6 +12,6 @@
     "package": {
       "@progress/pdp-ui": "/frontend-angular/libs/ui/src/lib/ui-components"
     },
-    "branch": "main"
+    "branch": "PDPS-3637-migrate-auth-app-to-data-platform"
   }
 }

@@ -1,6 +1,7 @@
 import { AsyncPipe, DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
-import { SDKService, UserService } from '@flaps/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy } from '@angular/core';
+import { UserService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   PaButtonModule,
   PaExpanderModule,
@@ -85,6 +86,7 @@ const chatColumns = [
   ],
 })
 export class ActivityDownloadComponent implements OnDestroy {
+  private sdk = inject(SDKService);
   unsubscribeAll = new Subject<void>();
   activityTabs: ActivityTab[] = [
     EventType.PROCESSED,
@@ -119,7 +121,6 @@ export class ActivityDownloadComponent implements OnDestroy {
   );
 
   constructor(
-    private sdk: SDKService,
     private user: UserService,
     private cdr: ChangeDetectorRef,
     private toaster: SisToastService,

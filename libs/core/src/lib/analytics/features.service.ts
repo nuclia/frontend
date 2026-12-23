@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { AccountTypes } from '@nuclia/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { combineLatest, map, Observable } from 'rxjs';
-import { SDKService } from '../api';
 import { FeatureFlagService } from './feature-flag.service';
 
 const UPGRADABLE_ACCOUNT_TYPES: Set<AccountTypes> = new Set(['stash-trial']);

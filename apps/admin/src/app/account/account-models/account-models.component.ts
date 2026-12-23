@@ -7,10 +7,10 @@ import {
   BedrockService,
   BedrockStatus,
   FeaturesService,
-  SDKService,
   Zone,
   ZoneService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalConfig,
   PaButtonModule,

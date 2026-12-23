@@ -11,7 +11,8 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { MetricsService } from '@flaps/common';
-import { AccountService, FeaturesService, NavigationService, SDKService, ZoneService } from '@flaps/core';
+import { AccountService, FeaturesService, NavigationService, ZoneService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaIconModule, PaTooltipModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IKnowledgeBoxItem, NUAClient, Project, UsagePoint, UsageType } from '@nuclia/core';

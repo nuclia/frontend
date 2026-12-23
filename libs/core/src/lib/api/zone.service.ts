@@ -1,11 +1,11 @@
-import { Injectable } from '@angular/core';
-import { Zone } from '../models';
+import { inject, Injectable } from '@angular/core';
+import { setZoneInRegionalUrl } from '@nuclia/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { catchError, map, Observable, of, shareReplay, switchMap, take, tap } from 'rxjs';
 import { FeatureFlagService } from '../analytics/feature-flag.service';
-import { SDKService } from './sdk.service';
-import { BillingService } from './billing.service';
+import { Zone } from '../models';
 import { AwsAccountSubscription } from '../models/billing.model';
-import { setZoneInRegionalUrl } from '@nuclia/core';
+import { BillingService } from './billing.service';
 
 const ZONES = 'zones';
 const ISRAEL_ONLY_AWS_PRODUCT_CODE = '6wzshxho7p76djrciqtz577dy';
@@ -14,8 +14,8 @@ const ISRAEL_ONLY_AWS_PRODUCT_CODE = '6wzshxho7p76djrciqtz577dy';
   providedIn: 'root',
 })
 export class ZoneService {
+  private sdk = inject(SDKService);
   constructor(
-    private sdk: SDKService,
     private featureFlagService: FeatureFlagService,
     private billingService: BillingService,
   ) {}

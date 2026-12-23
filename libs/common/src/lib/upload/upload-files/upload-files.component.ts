@@ -19,11 +19,11 @@ import {
   HintComponent,
   LabelModule,
   NavigationService,
-  SDKService,
   STFPipesModule,
   STFUtils,
   UploadService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaModalModule, PaTextFieldModule, PaTogglesModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Classification, FileWithMetadata, ICreateResource } from '@nuclia/core';

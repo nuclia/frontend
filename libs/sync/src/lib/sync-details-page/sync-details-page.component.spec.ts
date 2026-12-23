@@ -1,7 +1,8 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter } from '@angular/router';
-import { NavigationService, SDKService } from '@flaps/core';
+import { NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { ITranslateService, Language, TranslateService } from '@ngx-translate/core';
 import { SisModalService, SisToastService } from '@nuclia/sistema';
 import { SvgIconRegistryService } from 'angular-svg-icon';

@@ -4,10 +4,10 @@ import {
   AccountEntryContextService,
   BillingService,
   NavigationService,
-  SDKService,
   StripeCustomer,
   UserService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService } from '@ngx-translate/core';
 import { SisModalService, SisToastService } from '@nuclia/sistema';
 import { EMPTY, Observable, of, Subject, throwError } from 'rxjs';

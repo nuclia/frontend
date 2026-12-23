@@ -1,11 +1,12 @@
 import { inject, Injectable } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { BackendConfigurationService, SDKService, STFUtils } from '@flaps/core';
+import { STFUtils } from '@flaps/core';
 import { ModalConfig } from '@guillotinaweb/pastanaga-angular';
 import { LOCAL_STORAGE } from '@ng-web-apis/common';
 import { TranslateService } from '@ngx-translate/core';
 import { getWidgetParameters, NUCLIA_STANDARD_SEARCH_CONFIG, Widget } from '@nuclia/core';
 import { SisModalService, SisToastService } from '@nuclia/sistema';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { delay, filter, forkJoin, map, Observable, Subject, switchMap, take } from 'rxjs';
 import { catchError, debounceTime, tap } from 'rxjs/operators';
 import { ResourceViewerService } from '../resources';

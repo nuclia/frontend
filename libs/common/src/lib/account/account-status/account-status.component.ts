@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, Inject, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, inject, Inject, Output } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { FeaturesService, NavigationService, SDKService } from '@flaps/core';
+import { FeaturesService, NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaIconModule } from '@guillotinaweb/pastanaga-angular';
 import { WINDOW } from '@ng-web-apis/common';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -19,6 +20,7 @@ const TRIAL_ALERT = 'NUCLIA_TRIAL_ALERT';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountStatusComponent {
+  private sdk = inject(SDKService);
   @Output() upgradeClick = new EventEmitter<void>();
 
   isTrial = this.features.isTrial;
@@ -46,7 +48,6 @@ export class AccountStatusComponent {
   canUpgrade = this.features.canUpgrade;
 
   constructor(
-    private sdk: SDKService,
     private navigation: NavigationService,
     private modalService: SisModalService,
     private features: FeaturesService,

@@ -1,13 +1,8 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, inject, Output } from '@angular/core';
 import { Router } from '@angular/router';
-import {
-  AccountEntryContextService,
-  BackendConfigurationService,
-  NavigationService,
-  SDKService,
-  UserService,
-} from '@flaps/core';
+import { AccountEntryContextService, NavigationService, UserService } from '@flaps/core';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { map, of, switchMap, take } from 'rxjs';
 import { KbSwitchComponent } from './kb-switch/kb-switch.component';
 import { PlanStatusComponent } from './plan-status/plan-status.component';
@@ -21,6 +16,7 @@ import { UserMenuComponent } from './user-menu/user-menu.component';
   imports: [KbSwitchComponent, PlanStatusComponent, UserMenuComponent, AsyncPipe],
 })
 export class TopbarComponent {
+  private sdk = inject(SDKService);
   @Output() openNotificationPanel = new EventEmitter<void>();
 
   userInfo = this.userService.userInfo;
@@ -47,7 +43,6 @@ export class TopbarComponent {
     private router: Router,
     private userService: UserService,
     private navigationService: NavigationService,
-    private sdk: SDKService,
   ) {}
 
   goToHome(): void {

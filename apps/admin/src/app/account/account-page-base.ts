@@ -1,7 +1,8 @@
 import { AfterViewInit, DestroyRef, Directive, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AccountEntryContextService, NavigationService, SDKService } from '@flaps/core';
+import { AccountEntryContextService, NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { filter, fromEvent, of } from 'rxjs';
 
 /**

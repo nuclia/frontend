@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { NavigationService, SDKService } from '@flaps/core';
+import { NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalService,
   PaButtonModule,

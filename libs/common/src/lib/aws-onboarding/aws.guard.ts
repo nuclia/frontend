@@ -1,6 +1,7 @@
 import { CanActivateFn, Router, UrlTree } from '@angular/router';
 import { inject } from '@angular/core';
-import { NavigationService, SDKService } from '@flaps/core';
+import { NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { AuthTokens } from '@nuclia/core';
 import { catchError, map, Observable, of, switchMap } from 'rxjs';
 

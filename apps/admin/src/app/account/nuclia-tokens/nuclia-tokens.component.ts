@@ -4,6 +4,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   EventEmitter,
+  inject,
   Input,
   OnDestroy,
   Output,
@@ -11,7 +12,7 @@ import {
   ViewChildren,
 } from '@angular/core';
 import { MetricsService, NUCLIA_TOKENS_BILLED_METRIC } from '@flaps/common';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   AccordionBodyDirective,
   AccordionComponent,
@@ -87,6 +88,7 @@ interface NucliaTokensDetailsEnhanced extends NucliaTokensDetails {
   ],
 })
 export class NucliaTokensComponent implements OnDestroy {
+  private sdk = inject(SDKService);
   private unsubscribeAll = new Subject<void>();
 
   @Input() set usage(value: { [key: string]: UsagePoint[] } | undefined) {
@@ -221,7 +223,6 @@ export class NucliaTokensComponent implements OnDestroy {
   );
 
   constructor(
-    private sdk: SDKService,
     private metrics: MetricsService,
     private translate: TranslateService,
   ) {

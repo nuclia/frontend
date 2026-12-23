@@ -1,7 +1,8 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
-import { FeaturesService, NavigationService, SDKService, SelectAccountKbService } from '@flaps/core';
+import { FeaturesService, NavigationService, SelectAccountKbService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaIconModule, PaTooltipModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { IKnowledgeBoxItem, IRetrievalAgentItem } from '@nuclia/core';
@@ -25,6 +26,7 @@ import { map } from 'rxjs/operators';
   ],
 })
 export class SelectKbComponent implements OnDestroy {
+  private sdk = inject(SDKService);
   unsubscribeAll = new Subject<void>();
 
   kbs: Observable<IKnowledgeBoxItem[] | null> = this.sdk.kbList.pipe(shareReplay());
@@ -53,7 +55,6 @@ export class SelectKbComponent implements OnDestroy {
     private navigation: NavigationService,
     private selectService: SelectAccountKbService,
     private router: Router,
-    private sdk: SDKService,
     private modalService: SisModalService,
     private features: FeaturesService,
   ) {}

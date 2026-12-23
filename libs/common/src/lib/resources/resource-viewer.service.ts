@@ -1,7 +1,8 @@
 import { Location } from '@angular/common';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { FeaturesService, getPathWithoutBase, NavigationService, SDKService } from '@flaps/core';
+import { FeaturesService, getPathWithoutBase, NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService } from '@ngx-translate/core';
 import { FieldFullId } from '@nuclia/core';
 import { SisModalService } from '@nuclia/sistema';
@@ -11,11 +12,11 @@ import { filter, fromEvent, map, Observable, switchMap, take } from 'rxjs';
   providedIn: 'root',
 })
 export class ResourceViewerService {
+  private sdk = inject(SDKService);
   private widgetSelector?: string;
 
   constructor(
     private router: Router,
-    private sdk: SDKService,
     private translation: TranslateService,
     private modalService: SisModalService,
     private features: FeaturesService,

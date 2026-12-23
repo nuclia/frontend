@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DOCUMENT,
+  inject,
   Inject,
   OnDestroy,
   OnInit,
@@ -13,11 +14,9 @@ import { AsyncPipe } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { ChatAdviceBubbleComponent, FeaturesModalComponent } from '@flaps/common';
 import {
-  BackendConfigurationService,
   FeaturesService,
   LabelsService,
   PendoService,
-  SDKService,
   STFSplashScreenService,
   STFUtils,
   UserService,
@@ -25,6 +24,7 @@ import {
 import { TranslateService as PaTranslateService, TranslationEntries } from '@guillotinaweb/pastanaga-angular';
 import { TranslateService } from '@ngx-translate/core';
 import { SisModalService } from '@nuclia/sistema';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -40,6 +40,7 @@ const PENDING_NEW_CONNECTOR_KEY = 'PENDING_NEW_CONNECTOR';
   imports: [RouterOutlet, ChatAdviceBubbleComponent, AsyncPipe],
 })
 export class AppComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   @ViewChild('toastsContainer', { read: ViewContainerRef, static: true }) toastsContainer?: ViewContainerRef;
 
   private unsubscribeAll: Subject<void>;
@@ -53,7 +54,6 @@ export class AppComponent implements OnInit, OnDestroy {
     private splashScreenService: STFSplashScreenService,
     private config: BackendConfigurationService,
     private ngxTranslate: TranslateService,
-    private sdk: SDKService,
     private labelService: LabelsService,
     private paTranslate: PaTranslateService,
     private modalService: SisModalService,

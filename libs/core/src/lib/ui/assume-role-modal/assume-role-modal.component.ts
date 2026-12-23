@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { BedrockService } from '../../api/bedrock.service';
-import { SDKService } from '../../api/sdk.service';
 import {
   AccordionBodyDirective,
   AccordionComponent,
@@ -14,7 +12,9 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 import { AssumeRoleInfo } from '@nuclia/core';
 import { SisModalService, SisToastService } from '@nuclia/sistema';
+import { SDKService } from '@progress/pdp-app-core';
 import { filter } from 'rxjs';
+import { BedrockService } from '../../api/bedrock.service';
 
 @Component({
   imports: [

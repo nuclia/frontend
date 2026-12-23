@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EulaModalComponent } from '@flaps/common';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { SisModalService } from '@nuclia/sistema';
 import { forkJoin, switchMap } from 'rxjs';
 

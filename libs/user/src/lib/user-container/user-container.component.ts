@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { booleanAttribute, ChangeDetectionStrategy, Component, inject, Input } from '@angular/core';
-import { BackendConfigurationService } from '@flaps/core';
+import { BackendConfigurationService } from '@progress/pdp-app-core';
 
 @Component({
   selector: 'nus-user-container',

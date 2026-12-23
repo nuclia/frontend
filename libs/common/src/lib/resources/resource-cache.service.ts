@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { SDKService, UploadService } from '@flaps/core';
+import { UploadService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { Search } from '@nuclia/core';
 import {
   BehaviorSubject,

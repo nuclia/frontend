@@ -1,6 +1,7 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { NavigationService, SDKService, ZoneService } from '@flaps/core';
+import { NavigationService, ZoneService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { ModalRef, PaButtonModule, PaModalModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { map, shareReplay, switchMap, take } from 'rxjs';

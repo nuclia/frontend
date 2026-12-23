@@ -1,10 +1,11 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject, switchMap, take } from 'rxjs';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { NUAClientEditPayload, NUAClientPayload } from '@nuclia/core';
 
 @Injectable({ providedIn: 'root' })
 export class AccountNUAService {
+  private sdk = inject(SDKService);
   private account = this.sdk.currentAccount;
 
   private onUpdate = new BehaviorSubject<void>(undefined);
@@ -13,8 +14,6 @@ export class AccountNUAService {
     switchMap(() => this.account),
     switchMap((account) => this.sdk.nuclia.db.getNUAClients(account.id)),
   );
-
-  constructor(private sdk: SDKService) {}
 
   updateClients() {
     this.onUpdate.next();

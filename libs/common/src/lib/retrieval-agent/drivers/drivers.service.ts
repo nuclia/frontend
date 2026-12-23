@@ -1,5 +1,6 @@
 import { inject, Injectable, signal, computed } from '@angular/core';
-import { SDKService, STFUtils } from '@flaps/core';
+import { STFUtils } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService } from '@ngx-translate/core';
 import { SisModalService, SisToastService } from '@nuclia/sistema';
 import { ARAGSchemas, Driver } from '@nuclia/core';

@@ -11,16 +11,10 @@ import {
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
-import {
-  BackendConfigurationService,
-  PendoService,
-  SDKService,
-  STFSplashScreenService,
-  STFUtils,
-  UserService,
-} from '@flaps/core';
+import { PendoService, STFSplashScreenService, STFUtils, UserService } from '@flaps/core';
 import { TranslateService as PaTranslateService, TranslationEntries } from '@guillotinaweb/pastanaga-angular';
 import { TranslateService } from '@ngx-translate/core';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 
 @Component({
   selector: 'app-root',
@@ -30,6 +24,7 @@ import { TranslateService } from '@ngx-translate/core';
   imports: [RouterOutlet],
 })
 export class AppComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   @ViewChild('toastsContainer', { read: ViewContainerRef, static: true }) toastsContainer?: ViewContainerRef;
 
   private destroyRef = inject(DestroyRef);
@@ -44,7 +39,6 @@ export class AppComponent implements OnInit, OnDestroy {
     private config: BackendConfigurationService,
     private paTranslate: PaTranslateService,
     private ngxTranslate: TranslateService,
-    private sdk: SDKService,
     private pendo: PendoService,
   ) {
     this.initTranslate();

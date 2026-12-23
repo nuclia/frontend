@@ -1,9 +1,10 @@
-import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
-import { SyncService } from './sync.service';
+import { TestBed } from '@angular/core/testing';
+import { FeaturesService, NotificationService } from '@flaps/core';
+import { BackendConfigurationService } from '@progress/pdp-app-core';
 import { MockProvider } from 'ng-mocks';
-import { BackendConfigurationService, FeaturesService, NotificationService } from '@flaps/core';
 import { of } from 'rxjs';
+import { SyncService } from './sync.service';
 
 describe('SyncService', () => {
   let service: SyncService;

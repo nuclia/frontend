@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SDKService, ZoneService } from '@flaps/core';
+import { ZoneService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalConfig,
   ModalRef,

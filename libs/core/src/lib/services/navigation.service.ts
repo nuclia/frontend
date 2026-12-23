@@ -1,15 +1,9 @@
-import { Inject, Injectable } from '@angular/core';
+import { DOCUMENT, inject, Injectable } from '@angular/core';
 import { NavigationEnd, Router, UrlTree } from '@angular/router';
-import { WINDOW } from '@ng-web-apis/common';
 // eslint-disable-next-line @nx/enforce-module-boundaries
-import {
-  AccountEntryContextService,
-  AccountEntryOriginClient,
-  AuthService,
-  OAuthService,
-  SDKService,
-  StaticEnvironmentConfiguration,
-} from '@flaps/core';
+import { AccountEntryContextService, AccountEntryOriginClient } from '@flaps/core';
+import { BackendConfigurationService, SDKService, STATIC_ENVIRONMENT } from '@progress/pdp-app-core';
+import { AuthService, OAuthService } from '@progress/pdp-auth';
 import {
   BehaviorSubject,
   combineLatest,
@@ -24,7 +18,6 @@ import {
   startWith,
   take,
 } from 'rxjs';
-import { BackendConfigurationService } from '../config/backend-config.service';
 import { cutTrailingSlash, isAbsoluteUrl } from '../utils';
 
 const IN_ARAG = /at\/[^/]+\/[^/]+\/arag/;
@@ -33,22 +26,20 @@ const IN_ARAG = /at\/[^/]+\/[^/]+\/arag/;
   providedIn: 'root',
 })
 export class NavigationService {
+  private readonly router = inject(Router);
+  private readonly authService = inject(AuthService);
+  private readonly oAuthService = inject(OAuthService);
+  private readonly entryContext = inject(AccountEntryContextService);
+  private readonly backendConfig = inject(BackendConfigurationService);
+  private readonly sdk = inject(SDKService);
+  private readonly environment = inject(STATIC_ENVIRONMENT);
+  private readonly document = inject(DOCUMENT);
+
   inAdminApp = this.environment.client === 'admin';
   inRaoApp = this.environment.client === 'rao';
   inDashboard = this.environment.client === 'dashboard';
 
   contextBoxMode = new BehaviorSubject(false);
-
-  constructor(
-    private router: Router,
-    private authService: AuthService,
-    private oAuthService: OAuthService,
-    private sdk: SDKService,
-    private entryContext: AccountEntryContextService,
-    private backendConfig: BackendConfigurationService,
-    @Inject(WINDOW) private window: Window,
-    @Inject('staticEnvironmentConfiguration') private environment: StaticEnvironmentConfiguration,
-  ) {}
 
   fromApp(app: AccountEntryOriginClient): boolean {
     return this.resolvedFromApp === app;
@@ -93,7 +84,7 @@ export class NavigationService {
 
   isPDP =
     this.environment.client === 'auth'
-      ? this.oAuthService.cameFrom.pipe(map((cameFrom) => cameFrom?.includes('https://platform')))
+      ? this.oAuthService.cameFrom$.pipe(map((cameFrom) => cameFrom?.includes('https://platform')))
       : this.environment.client === 'admin'
         ? of(this.entryContext.get()?.originClient === 'platform')
         : of(false);
@@ -206,10 +197,10 @@ export class NavigationService {
       const target = new URL(url);
       Object.entries(queryParams || {}).forEach(([key, value]) => target.searchParams.set(key, value));
       if (withFromApp) {
-        target.searchParams.set('from', this.window.location.href);
+        target.searchParams.set('from', this.document.location.href);
         target.searchParams.set('app', this.environment.client);
       }
-      this.window.location.href = target.toString();
+      this.document.location.href = target.toString();
     } else if (queryParams) {
       this.router.navigate([url], { queryParams });
     } else {

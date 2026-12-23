@@ -358,32 +358,6 @@ export class Authentication implements IAuthentication {
   }
 
   /**
-   * Sets the current user’s password.
-   *
-   * Example:
-    ```ts
-    nuclia.auth.setPassword(password).subscribe({
-      next: (success) => {
-        this.passwordError = success ? '' : 'Error';
-        console.log('password set', success);
-      },
-      error: (error) => {
-        this.passwordError = 'Error';
-        console.error(error);
-      },
-      complete: () => {
-        this.pending = false;
-      },
-    });
-    ```
-   */
-  setPassword(password: string): Observable<boolean> {
-    return this.fetch<AuthTokens>(`${this.getAuthUrl()}/setpassword`, { password }).pipe(
-      map((tokens) => this.authenticate(tokens)),
-    );
-  }
-
-  /**
    * Deletes current user account and removes stored tokens.
    *
    * Example:

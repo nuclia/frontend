@@ -1,7 +1,8 @@
 import { AsyncPipe, CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { AccountEntryContextService, BillingService, NavigationService, SDKService } from '@flaps/core';
+import { AccountEntryContextService, BillingService, NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaIconModule, PaTogglesModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { InfoCardComponent, SisModalService, SpinnerComponent } from '@nuclia/sistema';

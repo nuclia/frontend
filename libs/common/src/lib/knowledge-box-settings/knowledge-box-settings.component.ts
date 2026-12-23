@@ -11,7 +11,8 @@ import {
 } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ParametersTableComponent, SDKService, STFUtils } from '@flaps/core';
+import { ParametersTableComponent, STFUtils } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   IErrorMessages,
   PaButtonModule,
@@ -46,6 +47,7 @@ import { Sluggable } from '../validators';
   ],
 })
 export class KnowledgeBoxSettingsComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   private route = inject(ActivatedRoute);
   embedded = !!this.route.snapshot.data['embedded'];
   unsubscribeAll = new Subject<void>();
@@ -104,7 +106,6 @@ export class KnowledgeBoxSettingsComponent implements OnInit, OnDestroy {
   isArag = this.sdk.isArag;
 
   constructor(
-    private sdk: SDKService,
     private cdr: ChangeDetectorRef,
     private translate: TranslateService,
     private router: Router,

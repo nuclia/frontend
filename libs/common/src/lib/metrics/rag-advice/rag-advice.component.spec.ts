@@ -2,7 +2,7 @@ import type { Mock } from 'vitest';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ModalConfig, ModalRef } from '@guillotinaweb/pastanaga-angular';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { MockProvider } from 'ng-mocks';
 import { of } from 'rxjs';
 import { SearchWidgetService } from '../../search-widget';

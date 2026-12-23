@@ -18,8 +18,8 @@ import {
   LabelModule,
   LabelsService,
   ParametersTableComponent,
-  SDKService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalConfig,
   OptionModel,

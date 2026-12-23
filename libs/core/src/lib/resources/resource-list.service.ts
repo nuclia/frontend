@@ -11,6 +11,7 @@ import {
   SortOption,
 } from '@nuclia/core';
 import { SisToastService } from '@nuclia/sistema';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   BehaviorSubject,
   catchError,
@@ -34,7 +35,6 @@ import {
   take,
   tap,
 } from 'rxjs';
-import { SDKService } from '../api';
 import { LabelsService } from '../label';
 import { FormatETAPipe } from '../ui';
 import { UploadService } from '../upload';

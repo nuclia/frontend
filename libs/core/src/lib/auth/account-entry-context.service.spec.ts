@@ -1,8 +1,7 @@
 import { TestBed } from '@angular/core/testing';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { MockProvider } from 'ng-mocks';
-import { SDKService } from '../api';
-import { BackendConfigurationService } from '../config';
-import { AccountEntryContextService, ACCOUNT_ENTRY_CONTEXT_KEY } from './account-entry-context.service';
+import { ACCOUNT_ENTRY_CONTEXT_KEY, AccountEntryContextService } from './account-entry-context.service';
 
 describe('AccountEntryContextService', () => {
   let service: AccountEntryContextService;

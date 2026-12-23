@@ -2,7 +2,8 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UserKeysComponent, UserKeysForm } from '@flaps/common';
-import { FeaturesService, NavigationService, SDKService, Zone } from '@flaps/core';
+import { FeaturesService, NavigationService, Zone } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalRef,
   OptionModel,

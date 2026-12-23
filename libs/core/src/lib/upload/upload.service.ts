@@ -43,7 +43,7 @@ import {
 import { debounceTime, delay, tap } from 'rxjs/operators';
 import SparkMD5 from 'spark-md5';
 
-import { SDKService } from '../api';
+import { SDKService } from '@progress/pdp-app-core';
 import { LabelsService } from '../label';
 import { NotificationService } from '../notifications';
 import { mergeExistingAndNewLabels } from '../resources/edit-resource.helpers';

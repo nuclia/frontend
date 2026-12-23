@@ -1,9 +1,9 @@
 import { inject, Injectable } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { deDuplicateList } from '@nuclia/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { BehaviorSubject, combineLatest, filter, Observable, switchMap, take } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { SDKService } from '../api';
 import { getPathWithoutBase } from '../utils/base-path';
 import { ResourceListParams, searchResources } from './resource-list.model';
 

@@ -1,5 +1,6 @@
-import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FeaturesService, SDKService } from '@flaps/core';
+import { Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { FeaturesService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { SisToastService } from '@nuclia/sistema';
 import { catchError, distinctUntilKeyChanged, filter, map, of, Subject, switchMap, take, takeUntil } from 'rxjs';
 import { addDays } from 'date-fns';
@@ -11,10 +12,10 @@ import { RouterOutlet } from '@angular/router';
   imports: [RouterOutlet],
 })
 export class KnowledgeBoxComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   private unsubscribeAll = new Subject<void>();
 
   constructor(
-    private sdk: SDKService,
     private features: FeaturesService,
     private toaster: SisToastService,
   ) {}

@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { FeaturesService, NavigationService, SDKService, STFUtils } from '@flaps/core';
+import { FeaturesService, NavigationService, STFUtils } from '@flaps/core';
 import {
   ModalService,
   PaButtonModule,
@@ -13,6 +13,7 @@ import {
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Account, IRetrievalAgentItem, RetrievalAgent, RetrievalAgentCreation } from '@nuclia/core';
 import { BadgeComponent, InfoCardComponent, SisToastService, SpinnerComponent } from '@nuclia/sistema';
+import { SDKService } from '@progress/pdp-app-core';
 import { forkJoin, Subject, throwError } from 'rxjs';
 import { catchError, filter, map, switchMap, take } from 'rxjs/operators';
 import { CreateAragComponent } from '../create-arag/create-arag.component';

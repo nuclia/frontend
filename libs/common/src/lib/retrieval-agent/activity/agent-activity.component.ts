@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
-import { SDKService, UserService } from '@flaps/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy } from '@angular/core';
+import { UserService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaExpanderModule, PaIconModule, PaTooltipModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { SisToastService, SpinnerComponent } from '@nuclia/sistema';
@@ -46,6 +47,7 @@ type ActivityDownload = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AgentActivityComponent implements OnDestroy {
+  private sdk = inject(SDKService);
   unsubscribeAll = new Subject<void>();
 
   downloads: { [month: string]: ActivityDownload } = {};
@@ -67,7 +69,6 @@ export class AgentActivityComponent implements OnDestroy {
   );
 
   constructor(
-    private sdk: SDKService,
     private user: UserService,
     private cdr: ChangeDetectorRef,
     private toaster: SisToastService,

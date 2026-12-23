@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, viewChildren } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { AccordionBodyDirective, AccordionComponent, AccordionItemComponent } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AragAnswer, AragModule, Driver, IKnowledgeBoxItem, NucliaDBDriver } from '@nuclia/core';

@@ -1,3 +1,8 @@
+# 1.35.0 (2027-01-04)
+
+- Cleanup obsolete MagicActions
+- Remove obsolete `setPassword` method
+
 # 1.34.4 (2026-12-21)
 
 - Fix `deleteAuthenticatedUser()` to remove the stored token without emitting `isAuthenticated(false)` after a successful `DELETE /user`.

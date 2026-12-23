@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { FeatureFlagService, FeaturesService, NavigationService, SDKService, ZoneService } from '@flaps/core';
+import { FeatureFlagService, FeaturesService, NavigationService, ZoneService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { Widget } from '@nuclia/core';
 import { SvgIconRegistryService } from 'angular-svg-icon';
 import { of } from 'rxjs';

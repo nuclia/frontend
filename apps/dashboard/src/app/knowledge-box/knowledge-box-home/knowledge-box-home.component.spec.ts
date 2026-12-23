@@ -12,12 +12,12 @@ import {
 import {
   FeaturesService,
   NavigationService,
-  SDKService,
   STFPipesModule,
   UploadEventService,
   UploadService,
   ZoneService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   PaButtonModule,
   PaDropdownModule,

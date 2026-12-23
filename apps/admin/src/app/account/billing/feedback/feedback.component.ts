@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { BillingService, CancellationFeedback, NavigationService, SDKService } from '@flaps/core';
+import { BillingService, CancellationFeedback, NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaTextFieldModule, PaTogglesModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { SisToastService, SpinnerComponent } from '@nuclia/sistema';
@@ -22,12 +23,12 @@ import { map, switchMap, take } from 'rxjs';
   ],
 })
 export class FeedbackComponent {
+  private sdk = inject(SDKService);
   feedback?: CancellationFeedback;
   comment = '';
   loading = false;
 
   constructor(
-    private sdk: SDKService,
     private toaster: SisToastService,
     private billingService: BillingService,
     private route: ActivatedRoute,

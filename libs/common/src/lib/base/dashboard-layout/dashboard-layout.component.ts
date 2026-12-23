@@ -5,11 +5,11 @@ import {
   NavigationService,
   PENDING_RESOURCES_LIMIT,
   ResourceHandlingBannerComponent,
-  SDKService,
   SentryService,
   UploadEventService,
   UploadService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { InfoCardComponent, SisModalService } from '@nuclia/sistema';
 import { combineLatest, map, startWith, take } from 'rxjs';

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import {
   ExtractionSelectComponent,
@@ -7,9 +7,9 @@ import {
   LabelModule,
   ParametersTableComponent,
   PENDING_RESOURCES_LIMIT,
-  SDKService,
   UploadService,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalRef,
   PaButtonModule,
@@ -51,6 +51,7 @@ import { SitemapSelectComponent } from './sitemap-select/sitemap-select.componen
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UploadSitemapComponent {
+  private sdk = inject(SDKService);
   isUploading = false;
   pendingResourcesLimit = PENDING_RESOURCES_LIMIT;
 
@@ -73,7 +74,6 @@ export class UploadSitemapComponent {
 
   constructor(
     public modal: ModalRef,
-    private sdk: SDKService,
     private uploadService: UploadService,
     private cdr: ChangeDetectorRef,
     private features: FeaturesService,

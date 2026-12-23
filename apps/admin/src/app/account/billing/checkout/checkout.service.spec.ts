@@ -1,6 +1,7 @@
 import type { Mock } from 'vitest';
 import { TestBed } from '@angular/core/testing';
-import { BillingService, NavigationService, SDKService, StripeCustomer, UserService } from '@flaps/core';
+import { BillingService, NavigationService, StripeCustomer, UserService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService } from '@ngx-translate/core';
 import { SisModalService, SisToastService } from '@nuclia/sistema';
 import { lastValueFrom, of } from 'rxjs';

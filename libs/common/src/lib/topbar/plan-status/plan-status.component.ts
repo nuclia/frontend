@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { BillingService, FeaturesService, NavigationService, SDKService } from '@flaps/core';
+import { BillingService, FeaturesService, NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaChipsModule, PaTooltipModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AccountTypes } from '@nuclia/core';

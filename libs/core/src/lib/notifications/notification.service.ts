@@ -1,9 +1,9 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { WritableKnowledgeBox } from '@nuclia/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { differenceInSeconds } from 'date-fns';
 import { BehaviorSubject, combineLatest, filter, map, Observable, of, Subject, switchMap, tap } from 'rxjs';
 import { catchError, take, takeUntil } from 'rxjs/operators';
-import { SDKService } from '../api';
 import { NavigationService } from '../services';
 import { NotificationData, NotificationUI } from './notification.model';
 
@@ -11,6 +11,7 @@ import { NotificationData, NotificationUI } from './notification.model';
   providedIn: 'root',
 })
 export class NotificationService {
+  private sdk = inject(SDKService);
   private _currentKb?: WritableKnowledgeBox;
   private _notifications = new BehaviorSubject<NotificationUI[]>([]);
   private _hasNewResourceOperationNotifications = new Subject<boolean>();
@@ -22,7 +23,6 @@ export class NotificationService {
   );
 
   constructor(
-    private sdk: SDKService,
     private navigationService: NavigationService,
   ) {}
 

@@ -1,7 +1,7 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaDateTimeModule, PaTableModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Account, NUAClient } from '@nuclia/core';
@@ -18,6 +18,7 @@ import { Activity, NuaActivityService } from './nua-activity.service';
   imports: [PaButtonModule, RouterLink, PaTableModule, PaDateTimeModule, AsyncPipe, TranslatePipe],
 })
 export class NuaActivityComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   private _terminator = new Subject<void>();
 
   client: Observable<NUAClient | undefined> = this.activatedRoute.params.pipe(
@@ -31,7 +32,6 @@ export class NuaActivityComponent implements OnInit, OnDestroy {
   hasMore: Observable<boolean> = this.nuaActivity.hasMore;
 
   constructor(
-    private sdk: SDKService,
     private activatedRoute: ActivatedRoute,
     private nua: AccountNUAService,
     private nuaActivity: NuaActivityService,

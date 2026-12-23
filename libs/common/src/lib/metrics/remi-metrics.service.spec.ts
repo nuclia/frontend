@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { SDKService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { TranslateService } from '@ngx-translate/core';
 import { MockProvider } from 'ng-mocks';
 import { firstValueFrom, of } from 'rxjs';

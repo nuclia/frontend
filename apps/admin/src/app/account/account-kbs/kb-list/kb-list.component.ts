@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FeaturesService, NavigationService, SDKService } from '@flaps/core';
+import { FeaturesService, NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { PaButtonModule, PaTooltipModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Account, IKnowledgeBoxItem, WritableKnowledgeBox } from '@nuclia/core';
@@ -18,6 +19,7 @@ import { UsersDialogComponent } from '../users-dialog/users-dialog.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class KbListComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   isLoading = false;
   account?: Account;
   knowledgeBoxes: IKnowledgeBoxItem[] | undefined;
@@ -31,7 +33,6 @@ export class KbListComponent implements OnInit, OnDestroy {
     protected navigation: NavigationService,
     private cdr: ChangeDetectorRef,
     private toaster: SisToastService,
-    private sdk: SDKService,
     private modalService: SisModalService,
     private features: FeaturesService,
   ) {}

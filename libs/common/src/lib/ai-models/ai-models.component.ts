@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { FeaturesService, SDKService, UnauthorizedFeatureDirective } from '@flaps/core';
+import { FeaturesService, UnauthorizedFeatureDirective } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   PaButtonModule,
   PaExpanderModule,
@@ -46,6 +47,7 @@ import { SummarizationComponent } from './summarization/summarization.component'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AiModelsComponent implements OnInit {
+  private sdk = inject(SDKService);
   private unsubscribeAll = new Subject<void>();
 
   selectedTab: 'anonymization' | 'answer-generation' | 'semantic-model' | 'summarization' | 'extraction' =
@@ -62,7 +64,6 @@ export class AiModelsComponent implements OnInit {
   extractConfigEnabled = this.features.authorized.extractConfig;
 
   constructor(
-    private sdk: SDKService,
     private cdr: ChangeDetectorRef,
     private features: FeaturesService,
   ) {}

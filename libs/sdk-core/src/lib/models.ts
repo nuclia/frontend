@@ -69,7 +69,6 @@ export interface IAuthentication {
   getToken(force?: boolean): string;
   getRefreshToken(): string;
   authenticate(tokens: AuthTokens): boolean;
-  setPassword(password: string): Observable<boolean>;
   deleteAuthenticatedUser(): Observable<void>;
   requestEmailOtp(): Observable<void>;
   getJWTUser(): JwtUser | null;

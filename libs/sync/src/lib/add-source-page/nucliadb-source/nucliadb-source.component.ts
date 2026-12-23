@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormControl, FormGroup, NG_VALIDATORS, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
-import { FilterExpressionModalComponent, SDKService } from '@flaps/core';
+import { FilterExpressionModalComponent } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { ModalConfig, PaTextFieldModule } from '@guillotinaweb/pastanaga-angular';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FilterExpression } from '@nuclia/core';

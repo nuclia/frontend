@@ -5,12 +5,10 @@ import { Router } from '@angular/router';
 import {
   AccountService,
   AccountVerificationService,
-  BackendConfigurationService,
   BillingService,
   FeaturesService,
   NavigationService,
   NotificationService,
-  SDKService,
 } from '@flaps/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
@@ -31,6 +29,7 @@ import {
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Welcome } from '@nuclia/core';
 import { SisModalService } from '@nuclia/sistema';
+import { BackendConfigurationService, SDKService } from '@progress/pdp-app-core';
 import { HlmAvatarImports } from '@progress/pdp-ui-spartan/avatar';
 import { HlmDropdownMenuImports } from '@progress/pdp-ui-spartan/dropdown-menu';
 import { take } from 'rxjs/operators';

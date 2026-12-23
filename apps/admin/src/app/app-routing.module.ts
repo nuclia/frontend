@@ -14,19 +14,12 @@ import {
   selectAccountManageGuard,
   setAccountGuard,
 } from '@flaps/common';
-import { authGuard, fallbackRedirectGuard, redirectToSignUp } from '@flaps/core';
-import {
-  AppLoginComponent,
-  CallbackComponent,
-  FarewellComponent,
-  RedirectComponent,
-  SetAccessMethodComponent,
-  TemporaryContextBoxSignupComponent,
-  TestingAppSignupComponent,
-} from '@nuclia/user';
+import { authGuard, fallbackRedirectGuard, redirectToSignUp } from '@progress/pdp-auth';
+
+import { AppLoginComponent, CallbackComponent, FarewellComponent, SetAccessMethodComponent } from '@progress/pdp-auth';
 import { FeedbackComponent } from './account/billing/feedback/feedback.component';
-import { captureEntryContextGuard } from './capture-entry-context.guard';
 import { EulaComponent } from './account/eula/eula.component';
+import { captureEntryContextGuard } from './capture-entry-context.guard';
 
 const routes: Routes = [
   {
@@ -39,10 +32,11 @@ const routes: Routes = [
         component: EmptyComponent,
         canActivate: [rootGuard],
       },
-      {
-        path: 'redirect',
-        component: RedirectComponent,
-      },
+      // TODO: check with Carles if it's still required for AWS marketplace
+      // {
+      //   path: 'redirect',
+      //   component: RedirectComponent,
+      // },
       {
         path: 'eula',
         component: EulaComponent,
@@ -90,8 +84,6 @@ const routes: Routes = [
   // Remove once those clients are updated to use the auth app's URL
   { path: 'user/callbacks/saml', component: CallbackComponent, data: { saml: true } },
   { path: 'user/signup', component: PageNotFoundComponent, canActivate: [redirectToSignUp] },
-  { path: 'user/test-signup', component: TestingAppSignupComponent },
-  { path: 'user/contextbox-signup', component: TemporaryContextBoxSignupComponent },
   { path: 'user/set-password', component: SetAccessMethodComponent },
   {
     path: 'user/login',

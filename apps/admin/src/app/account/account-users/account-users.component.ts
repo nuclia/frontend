@@ -1,7 +1,8 @@
 import { AsyncPipe, KeyValuePipe } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { getAppBaseUrl, LowerCaseInputDirective, NavigationService, SDKService } from '@flaps/core';
+import { getAppBaseUrl, LowerCaseInputDirective, NavigationService } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   PaButtonModule,
   PaDropdownModule,
@@ -45,6 +46,7 @@ import { catchError, filter, map, switchMap, takeUntil, tap } from 'rxjs/operato
   ],
 })
 export class AccountUsersComponent implements OnDestroy, OnInit {
+  private sdk = inject(SDKService);
   account?: Account;
   users: FullAccountUser[] = [];
   invitations: PendingInvitation[] = [];
@@ -76,7 +78,6 @@ export class AccountUsersComponent implements OnDestroy, OnInit {
 
   constructor(
     private translate: TranslateService,
-    private sdk: SDKService,
     private navigation: NavigationService,
     private toaster: SisToastService,
     private cdr: ChangeDetectorRef,

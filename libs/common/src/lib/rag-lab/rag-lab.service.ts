@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { renderMarkdown, SDKService } from '@flaps/core';
+import { renderMarkdown } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import { ModalConfig, ModalRef, ModalService } from '@guillotinaweb/pastanaga-angular';
 import { TranslateService } from '@ngx-translate/core';
 import {

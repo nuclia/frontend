@@ -23,9 +23,9 @@ import {
   ParagraphWithTextAndImage,
   renderMarkdown,
   ResourceNavigationService,
-  SDKService,
   Thumbnail,
 } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalConfig,
   PaButtonModule,
@@ -121,6 +121,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
   ],
 })
 export class PreviewComponent implements OnInit, OnDestroy {
+  private sdk = inject(SDKService);
   private route: ActivatedRoute = inject(ActivatedRoute);
   private router: Router = inject(Router);
   private labelsService = inject(LabelsService);
@@ -340,7 +341,6 @@ export class PreviewComponent implements OnInit, OnDestroy {
     private editResource: EditResourceService,
     private paragraphService: ParagraphService,
     private editResourceService: EditResourceService,
-    private sdk: SDKService,
     private cdr: ChangeDetectorRef,
     private resourceNavigation: ResourceNavigationService,
     private previewService: PreviewService,

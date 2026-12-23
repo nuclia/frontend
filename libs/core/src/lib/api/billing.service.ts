@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { AccountTypes, UsageType } from '@nuclia/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   BehaviorSubject,
   catchError,
@@ -32,12 +33,12 @@ import {
   StripeSubscriptionCancellation,
   StripeSubscriptionCreation,
 } from '../models/billing.model';
-import { SDKService } from './sdk.service';
 
 export const DEFAULT_TRIAL_TOKEN_BUDGET = 20_000;
 
 @Injectable({ providedIn: 'root' })
 export class BillingService {
+  private sdk = inject(SDKService);
   private _accountSubscriptionCache = new BehaviorSubject<AccountSubscription | null>(null);
   private _accountSubscriptionInit = false;
   private features = inject(FeaturesService);
@@ -76,8 +77,6 @@ export class BillingService {
   isInternalAccount: Observable<boolean> = combineLatest([this.subscriptionProvider, this.sdk.currentAccount]).pipe(
     map(([provider, account]) => provider === 'CLOUD_ZERO' && account.type === 'v3growth'),
   );
-
-  constructor(private sdk: SDKService) {}
 
   getCustomer(): Observable<StripeCustomer | null> {
     return this.sdk.currentAccount.pipe(

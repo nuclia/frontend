@@ -12,7 +12,8 @@ import {
   ViewChild,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ColoredLabel, LabelsService, ParametersTableComponent, SDKService } from '@flaps/core';
+import { ColoredLabel, LabelsService, ParametersTableComponent } from '@flaps/core';
+import { SDKService } from '@progress/pdp-app-core';
 import {
   ModalConfig,
   ModalService,

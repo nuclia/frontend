@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService, FeaturesService, NavigationService, SDKService, STFUtils, UserService } from '@flaps/core';
+import { FeaturesService, NavigationService, STFUtils, UserService } from '@flaps/core';
 import {
   Account,
   AccountModification,
@@ -14,6 +14,8 @@ import {
   WritableKnowledgeBox,
 } from '@nuclia/core';
 import { SisToastService } from '@nuclia/sistema';
+import { SDKService, SIGNUP_DATA } from '@progress/pdp-app-core';
+import { AuthService } from '@progress/pdp-auth';
 import * as Sentry from '@sentry/angular';
 import { addDays } from 'date-fns/addDays';
 import { BehaviorSubject, catchError, map, Observable, of, switchMap, take, tap } from 'rxjs';
@@ -26,6 +28,14 @@ const COWORK_STEPS = [1, 3, 4, 5];
   providedIn: 'root',
 })
 export class OnboardingService {
+  private sdk = inject(SDKService);
+  private router = inject(Router);
+  private toaster = inject(SisToastService);
+  private user = inject(UserService);
+  private navigation = inject(NavigationService);
+  private features = inject(FeaturesService);
+  private authService = inject(AuthService);
+
   private _onboardingStep: BehaviorSubject<number> = new BehaviorSubject<number>(1);
   private _onboardingState = new BehaviorSubject<OnboardingStatus>({
     creating: false,
@@ -45,16 +55,6 @@ export class OnboardingService {
     map((canChooseWorkflow) => (canChooseWorkflow ? STEPS : CLASSIC_STEPS)),
   );
   raoSteps = of([1, 4, 5]);
-
-  constructor(
-    private sdk: SDKService,
-    private router: Router,
-    private toaster: SisToastService,
-    private user: UserService,
-    private navigation: NavigationService,
-    private features: FeaturesService,
-    private authService: AuthService,
-  ) {}
 
   nextStep() {
     (this.navigation.inRaoApp ? this.raoSteps : this.dashboardSteps).pipe(take(1)).subscribe((steps) => {
@@ -98,7 +98,7 @@ export class OnboardingService {
     const signupToken = this.authService.getSignUpToken();
     if (signupToken) {
       // Single use: the signup info is kept in memory from here on.
-      this.authService.removeSignUpToken();
+      localStorage.removeItem(SIGNUP_DATA);
       return this.sdk.nuclia.db.getSignupInfo(signupToken).pipe(
         catchError((error) => {
           return of(null);
