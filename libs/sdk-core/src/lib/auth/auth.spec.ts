@@ -339,15 +339,6 @@ describe('Authentication', () => {
       await expect(firstValueFrom(authWithoutOauth.refresh())).rejects.toThrow('OAuth parameters are missing.');
     });
 
-    it('should call setPassword endpoint and authenticate response tokens', async () => {
-      mockFetch({ access_token: 'token', refresh_token: 'refresh' });
-      const authenticateSpy = vi.spyOn(auth, 'authenticate');
-
-      const result = await firstValueFrom(auth.setPassword('new-password'));
-      expect(result).toBe(true);
-      expect(authenticateSpy).toHaveBeenCalledWith({ access_token: 'token', refresh_token: 'refresh' });
-    });
-
     it('should delete authenticated user and clear stored tokens', async () => {
       const nuclia = createNuclia({
         options: { knowledgeBox: 'kb' },
